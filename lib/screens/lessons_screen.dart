@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../models/progress.dart';
 import '../ui/widgets.dart';
 import 'lesson_screen.dart';
+import 'aj_screens.dart';
 import 'library_screen.dart';
 
 class LessonsScreen extends StatelessWidget {
@@ -24,6 +25,28 @@ class LessonsScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Card(
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.school),
+                    title: const Text(
+                      'Effortless English · AJ Hoge',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    subtitle: Text(
+                      app.currentAjUnit == null
+                          ? '5 khóa, 126 bài: nghe, mini-story, chấm đọc, kiểm tra nghe'
+                          : 'Học tiếp: ${app.currentAjUnit!.title}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const AjLibraryScreen(),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Card(
                   color: Theme.of(context).colorScheme.secondaryContainer,
                   child: ListTile(

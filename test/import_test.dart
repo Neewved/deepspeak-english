@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,52 +10,11 @@ import 'package:deepspeak/screens/library_screen.dart';
 import 'package:deepspeak/screens/lessons_screen.dart';
 import 'package:archive/archive_io.dart';
 import 'package:deepspeak/services/clip_voice.dart';
-import 'package:deepspeak/services/lesson_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
-
-class FakePlayer implements LessonPlayer {
-  final pos = StreamController<Duration>.broadcast();
-  final playing = StreamController<bool>.broadcast();
-  final done = StreamController<void>.broadcast();
-  bool isPlaying = false;
-  double speed = 1;
-  Duration at = Duration.zero;
-
-  @override
-  Future<Duration?> load(String path) async => const Duration(minutes: 3);
-  @override
-  Stream<Duration> get position => pos.stream;
-  @override
-  Stream<bool> get playingStream => playing.stream;
-  @override
-  Stream<void> get completed => done.stream;
-  @override
-  Future<void> play() async {
-    isPlaying = true;
-    playing.add(true);
-  }
-
-  @override
-  Future<void> pause() async {
-    isPlaying = false;
-    playing.add(false);
-  }
-
-  @override
-  Future<void> seek(Duration to) async {
-    at = to;
-    pos.add(to);
-  }
-
-  @override
-  Future<void> setSpeed(double s) async => speed = s;
-  @override
-  Future<void> dispose() async {}
-}
 
 void _touch(Directory root, String rel, [String body = 'x']) {
   final f = File('${root.path}/$rel');

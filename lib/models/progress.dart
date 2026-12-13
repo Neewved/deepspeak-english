@@ -57,7 +57,7 @@ class ScoreEntry {
 
   final DateTime time;
 
-  /// read | dict | repeat | mini | talk
+  /// read | dict | repeat | mini | talk | listen (self-check) | gap
   final String kind;
   final String lessonId;
 
@@ -129,6 +129,12 @@ class Progress {
   Settings settings = Settings();
   String? currentLessonId;
 
+  /// The AJ Hoge unit the learner is working on.
+  String? ajUnitId;
+
+  /// Listens per AJ Hoge track id.
+  Map<String, int> ajTrackListens = {};
+
   /// Adaptive dictation speed: rises when the learner hears well.
   double dictationSpeed = 0.8;
 
@@ -172,7 +178,10 @@ class Progress {
     final good = history
         .where(
           (e) =>
-              (e.kind == 'dict' || e.kind == 'repeat') &&
+              (e.kind == 'dict' ||
+                  e.kind == 'repeat' ||
+                  e.kind == 'listen' ||
+                  e.kind == 'gap') &&
               e.value >= 85 &&
               e.wpm > 0,
         )
@@ -190,6 +199,8 @@ class Progress {
     'cards': cards.values.map((c) => c.toJson()).toList(),
     'settings': settings.toJson(),
     'current': currentLessonId,
+    'ajUnit': ajUnitId,
+    'ajTracks': ajTrackListens,
     'dictSpeed': dictationSpeed,
   };
 
@@ -215,6 +226,10 @@ class Progress {
     final s = j['settings'] as Map<String, dynamic>?;
     if (s != null) p.settings.load(s);
     p.currentLessonId = j['current'] as String?;
+    p.ajUnitId = j['ajUnit'] as String?;
+    (j['ajTracks'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.ajTrackListens[k] = (v as num).toInt();
+    });
     p.dictationSpeed = (j['dictSpeed'] as num?)?.toDouble() ?? 0.8;
     return p;
   }

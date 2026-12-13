@@ -23,6 +23,7 @@ Future<void> main() async {
   );
   await state.applyVoiceSettings();
   runApp(DeepSpeakApp(state: state));
+  if (progress.ajUnitId != null) state.loadAj(rootBundle).ignore();
 }
 
 class DeepSpeakApp extends StatelessWidget {

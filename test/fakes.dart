@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
 import 'package:flutter/foundation.dart';
 
@@ -59,4 +62,51 @@ class FakeEar implements Ear {
   Future<void> stop() async {}
   @override
   Future<void> cancel() async {}
+}
+
+class FakePlayer implements LessonPlayer {
+  final pos = StreamController<Duration>.broadcast();
+  final playing = StreamController<bool>.broadcast();
+  final done = StreamController<void>.broadcast();
+  bool isPlaying = false;
+  double speed = 1;
+  Duration at = Duration.zero;
+
+  @override
+  Future<Duration?> load(String path) async => const Duration(minutes: 3);
+  String? url;
+  @override
+  Future<Duration?> loadUrl(String url) async {
+    this.url = url;
+    return const Duration(minutes: 3);
+  }
+
+  @override
+  Stream<Duration> get position => pos.stream;
+  @override
+  Stream<bool> get playingStream => playing.stream;
+  @override
+  Stream<void> get completed => done.stream;
+  @override
+  Future<void> play() async {
+    isPlaying = true;
+    playing.add(true);
+  }
+
+  @override
+  Future<void> pause() async {
+    isPlaying = false;
+    playing.add(false);
+  }
+
+  @override
+  Future<void> seek(Duration to) async {
+    at = to;
+    pos.add(to);
+  }
+
+  @override
+  Future<void> setSpeed(double s) async => speed = s;
+  @override
+  Future<void> dispose() async {}
 }

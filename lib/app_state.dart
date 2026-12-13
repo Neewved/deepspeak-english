@@ -6,9 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/srs.dart';
 import 'logic/text_tools.dart';
+import 'models/aj.dart';
 import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
+import 'services/aj_audio.dart';
 import 'services/speech.dart';
 
 /// Activity ids used for the daily plan.
@@ -30,8 +32,78 @@ class AppState extends ChangeNotifier {
     required this.lessons,
     Progress? progress,
     List<ImportedCourse>? courses,
+    this.aj,
+    AjAudioStore? ajAudio,
   }) : progress = progress ?? Progress(),
-       courses = courses ?? [];
+       courses = courses ?? [],
+       ajAudio = ajAudio ?? AjAudioStore();
+
+  /// AJ Hoge courses; loaded the first time the learner opens them.
+  AjLibrary? aj;
+
+  /// Downloaded AJ Hoge recordings.
+  final AjAudioStore ajAudio;
+
+  Future<AjLibrary>? _ajLoading;
+
+  /// Loads the AJ Hoge catalog once; screens waiting on it rebuild after.
+  Future<AjLibrary> loadAj(AssetBundle bundle) {
+    final ready = aj;
+    if (ready != null) return Future.value(ready);
+    return _ajLoading ??= AjLibrary.load(bundle).then((lib) {
+      aj = lib;
+      notifyListeners();
+      return lib;
+    });
+  }
+
+  AjUnit? get currentAjUnit {
+    final id = progress.ajUnitId;
+    return id == null ? null : aj?.unit(id);
+  }
+
+  void setCurrentAj(AjUnit u) {
+    if (progress.ajUnitId == u.id) return;
+    progress.ajUnitId = u.id;
+    changed();
+  }
+
+  int ajListens(AjTrack t) => progress.ajTrackListens[t.id] ?? 0;
+
+  /// One full listen of a track. Listens to any part of a unit count toward
+  /// the unit's days of deep listening.
+  void recordAjListen(AjUnit u, AjTrack t) {
+    progress.ajTrackListens[t.id] = ajListens(t) + 1;
+    final lp = progress.lesson(u.id);
+    if (t.kind == AjKind.pov) {
+      lp.povListens++;
+    } else {
+      lp.listens++;
+    }
+    lp.listenDays.add(dayKey(DateTime.now()));
+    progress.ajUnitId = u.id;
+    markActivity(t.kind == AjKind.pov ? Act.pov : Act.listen);
+  }
+
+  /// How much of a listen the learner understood, at the speed they heard it.
+  void recordAjUnderstanding(
+    AjUnit u,
+    AjTrack t, {
+    required double percent,
+    required double speed,
+  }) {
+    final w = t.wpm;
+    record(
+      ScoreEntry(
+        time: DateTime.now(),
+        kind: 'listen',
+        lessonId: u.id,
+        value: percent,
+        wpm: w == null ? 0 : w * speed,
+        speed: speed,
+      ),
+    );
+  }
 
   static const _key = 'deepspeak_progress_v1';
   static const _libraryKey = 'deepspeak_library_v1';
@@ -173,6 +245,7 @@ class AppState extends ChangeNotifier {
         markActivity(Act.shadow);
       case 'dict':
       case 'repeat':
+      case 'gap':
         if (e.value > lp.dictBest) lp.dictBest = e.value;
         markActivity(Act.dict);
       case 'mini':

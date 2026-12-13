@@ -5,6 +5,9 @@ import 'package:just_audio/just_audio.dart';
 /// Plays one audio file. An interface so screens can be tested without audio.
 abstract class LessonPlayer {
   Future<Duration?> load(String path);
+
+  /// Plays straight from the internet while the file is not on the phone.
+  Future<Duration?> loadUrl(String url);
   Stream<Duration> get position;
   Stream<bool> get playingStream;
 
@@ -30,6 +33,8 @@ class DeviceLessonPlayer implements LessonPlayer {
 
   @override
   Future<Duration?> load(String path) => _p.setFilePath(path);
+  @override
+  Future<Duration?> loadUrl(String url) => _p.setUrl(url);
   @override
   Stream<Duration> get position => _p.positionStream;
   @override
