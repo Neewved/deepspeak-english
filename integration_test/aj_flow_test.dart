@@ -175,7 +175,7 @@ void main() {
     // Lessons tab -> AJ library.
     await t.tap(find.text('Bài học').last);
     await pumpFor(t, const Duration(seconds: 1));
-    await tapText(t, 'Effortless English · AJ Hoge');
+    await t.tap(find.text('Effortless English · AJ Hoge').hitTestable().first);
     await waitForText(t, 'Các khóa', timeout: const Duration(seconds: 30));
     final lib = state.aj!;
     expect(lib.courses.length, 5);

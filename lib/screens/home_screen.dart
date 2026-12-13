@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/scoring.dart';
 import '../models/progress.dart';
 import '../ui/widgets.dart';
+import 'aj_screens.dart';
 import 'dictation_screen.dart';
 import 'lesson_screen.dart';
 import 'listen_screen.dart';
@@ -201,6 +202,31 @@ class HomeScreen extends StatelessWidget {
                       const Icon(Icons.chevron_right),
                     ],
                   ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.school),
+                title: Text(
+                  app.currentAjUnit == null
+                      ? 'Effortless English · AJ Hoge'
+                      : 'AJ Hoge: ${app.currentAjUnit!.title}',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: Text(
+                  app.currentAjUnit == null
+                      ? '126 bài gốc của AJ Hoge: nghe, mini-story, chấm đọc, kiểm tra nghe'
+                      : 'Lặp sâu ${app.progress.lesson(app.currentAjUnit!.id).deepDays}/$deepDaysTarget ngày · bấm để học tiếp',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _push(
+                  context,
+                  app.currentAjUnit == null
+                      ? const AjLibraryScreen()
+                      : AjUnitScreen(unitId: app.currentAjUnit!.id),
                 ),
               ),
             ),

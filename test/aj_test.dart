@@ -8,33 +8,11 @@ import 'package:deepspeak/screens/aj_screens.dart';
 import 'package:deepspeak/screens/aj_track_screen.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart';
 import 'package:deepspeak/screens/lessons_screen.dart';
-import 'package:deepspeak/services/aj_audio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
-
-/// Never touches the disk or network: tracks in [have] count as downloaded.
-class FakeAjStore extends AjAudioStore {
-  FakeAjStore({this.have = const {}});
-  final Set<String> have;
-  final fetched = <String>[];
-
-  @override
-  Future<bool> has(AjTrack t) async => have.contains(t.id);
-  @override
-  Future<File> fileFor(AjTrack t) async => File('/tmp/aj/${t.id}.mp3');
-  @override
-  Future<File> fetch(AjTrack t, {void Function(double)? onProgress}) async {
-    fetched.add(t.id);
-    onProgress?.call(1);
-    return File('/tmp/aj/${t.id}.mp3');
-  }
-
-  @override
-  Future<int> usedBytes() async => 0;
-}
 
 final AjLibrary _lib = AjLibrary.parse(
   File('assets/ajhoge.json').readAsStringSync(),
