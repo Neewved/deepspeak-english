@@ -15,12 +15,16 @@ learner opens it. Only text (transcripts, glosses, mini-story Q&A) is bundled.
 
 import html
 import json
+import os
 import re
 import subprocess
 import sys
 import unicodedata
 from collections import OrderedDict, defaultdict
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asr_merge  # noqa: E402
 
 RAW = 'https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/'
 
@@ -374,6 +378,7 @@ def mini_items(paras):
 
 def main():
     src, filelist, durations_path, out_path = sys.argv[1:5]
+    asr = asr_merge.load(sys.argv[5] if len(sys.argv) > 5 else None)
     try:
         durations = json.load(open(durations_path))
     except FileNotFoundError:
@@ -456,14 +461,36 @@ def main():
                     for _, p, _ in tx:
                         paras += drop_title(p, title)
                 secs = durations.get(path)
+                tid = f'{uid}:{slug(name.rsplit(".", 1)[0])}'
+                cues, machine = [], False
+                rec = asr.get(tid)
+                if rec:
+                    if paras:
+                        cues = asr_merge.align([x for p in paras for x in sentences(p)], rec['words'],
+                                               round(secs * 1000) if secs else None)
+                        stats['cues_aligned'] += len(cues)
+                        stats['sentences_pdf'] += sum(len(sentences(p)) for p in paras)
+                    else:
+                        sents = asr_merge.asr_sentences(rec['words'])
+                        paras = asr_merge.asr_paragraphs(sents)
+                        cues = [list(c) for c in sents]
+                        machine = bool(paras)
+                        stats['tracks_machine_text'] += machine
+                else:
+                    stats['tracks_without_asr'] += 1
                 nwords = sum(len(words(p)) for p in paras)
                 label = KIND_VI[k] + (f' {part}' if part else '')
-                tracks.append({
-                    'id': f'{uid}:{slug(name.rsplit(".", 1)[0])}',
+                tr = {
+                    'id': tid,
                     'kind': k, 'title': label, 'url': RAW + quote(path),
                     'bytes': size, 'seconds': round(secs) if secs else None,
                     'words': nwords, 'text': paras,
-                })
+                }
+                if cues:
+                    tr['cues'] = cues
+                if machine:
+                    tr['asr'] = True
+                tracks.append(tr)
                 stats['tracks'] += 1
                 if paras:
                     stats['tracks_with_text'] += 1

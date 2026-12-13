@@ -8,7 +8,8 @@ import '../models/imported.dart';
 import 'speech.dart';
 
 /// Plays the original recording for a sentence when the transcript has
-/// timings (.srt/.vtt), and falls back to the phone's voice otherwise.
+/// timings (.srt/.vtt, or recognised from the audio), and falls back to the
+/// phone's voice otherwise. [audioPath] may be a file path or an https URL.
 class ClipVoice implements Voice {
   ClipVoice({
     required this.audioPath,
@@ -47,10 +48,37 @@ class ClipVoice implements Voice {
     for (var i = 0; i < cues.length; i++) {
       if (_keys[i] == k) return cues[i];
     }
-    for (var i = 0; i < cues.length; i++) {
-      if (_keys[i].contains(k)) return cues[i];
+    if (k.split(' ').length >= 3) {
+      for (var i = 0; i < cues.length; i++) {
+        if (' ${_keys[i]} '.contains(' $k ')) return cues[i];
+      }
     }
-    return null;
+    // Several timed lines in a row that together make up the text.
+    for (var i = 0; i < cues.length; i++) {
+      if (_keys[i].isEmpty || !k.startsWith(_keys[i])) continue;
+      var joined = _keys[i];
+      for (var j = i + 1; j < cues.length && joined.length < k.length; j++) {
+        joined = '$joined ${_keys[j]}';
+        if (joined == k) return Cue(cues[i].start, cues[j].end, text);
+        if (!k.startsWith(joined)) break;
+      }
+    }
+    // Close enough: most words shared (the recognised text may differ a bit).
+    final want = k.split(' ').toSet();
+    if (want.length < 3) return null;
+    Cue? best;
+    var bestScore = 0.0;
+    for (var i = 0; i < cues.length; i++) {
+      final have = _keys[i].split(' ').toSet();
+      final common = want.intersection(have).length;
+      final score =
+          common / (want.length > have.length ? want.length : have.length);
+      if (score > bestScore) {
+        bestScore = score;
+        best = cues[i];
+      }
+    }
+    return bestScore >= 0.7 ? best : null;
   }
 
   @override
@@ -68,7 +96,11 @@ class ClipVoice implements Voice {
     final sw = Stopwatch()..start();
     StreamSubscription<ProcessingState>? sub;
     try {
-      await p.setFilePath(audioPath);
+      if (audioPath.startsWith('http')) {
+        await p.setUrl(audioPath);
+      } else {
+        await p.setFilePath(audioPath);
+      }
       await p.setClip(start: cue.start, end: cue.end);
       await p.setSpeed(speed.clamp(0.5, 2.0));
       sub = p.processingStateStream.listen((s) {

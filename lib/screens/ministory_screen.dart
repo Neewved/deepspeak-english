@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../logic/answer_check.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
+import '../services/speech.dart';
 import '../ui/widgets.dart';
 
 class _Turn {
@@ -27,8 +28,16 @@ class _Turn {
 /// questions, listens to the spoken answer, checks it and gives the model
 /// answer. Fast answers build speaking reflexes.
 class MiniStoryScreen extends StatefulWidget {
-  const MiniStoryScreen({super.key, required this.lesson, this.onlyItems});
+  const MiniStoryScreen({
+    super.key,
+    required this.lesson,
+    this.onlyItems,
+    this.voice,
+  });
   final Lesson lesson;
+
+  /// Tells the story and asks the questions; the phone's voice when null.
+  final Voice? voice;
 
   /// When set, only these items are practised (used for "try the misses again").
   final List<MiniItem>? onlyItems;
@@ -70,6 +79,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
     _running = false;
     final app = appState;
     app.voice.stop();
+    widget.voice?.stop();
     app.ear.cancel();
     _scroll.dispose();
     super.dispose();
@@ -109,7 +119,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
       final item = _items[_pos];
       _add(_Turn.teacher(item.text, question: item.isQuestion));
       setState(() => _hint = item.isQuestion ? 'Nghe câu hỏi…' : 'Nghe…');
-      await app.voice.speak(item.text, speed: _speed);
+      await (widget.voice ?? app.voice).speak(item.text, speed: _speed);
       if (!_running || !mounted) break;
       if (!item.isQuestion) {
         await Future.delayed(const Duration(milliseconds: 450));
@@ -141,7 +151,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
         final self = await _wait('Trả lời to, rồi bấm Hiện đáp án để tự chấm.');
         if (!_running || !mounted) break;
         _add(_Turn.answer(item.answer));
-        await app.voice.speak(item.answer, speed: _speed);
+        await (widget.voice ?? app.voice).speak(item.answer, speed: _speed);
         final mark = self ?? await _wait('Bạn trả lời đúng không?');
         if (!_running || !mounted) break;
         ok = mark == true;
@@ -154,7 +164,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
       }
       if (_micOk == true) {
         _add(_Turn.answer(item.answer));
-        await app.voice.speak(item.answer, speed: _speed);
+        await (widget.voice ?? app.voice).speak(item.answer, speed: _speed);
       }
       if (!_running || !mounted) break;
       _pos++;
@@ -193,6 +203,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
     _open(null);
     final app = AppScope.read(context);
     await app.voice.stop();
+    await widget.voice?.stop();
     await app.ear.cancel();
     if (mounted) {
       setState(() => _hint = 'Đã tạm dừng. Bấm Tiếp tục để chạy tiếp.');
