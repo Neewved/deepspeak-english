@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/srs.dart';
 import 'logic/text_tools.dart';
+import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
 import 'services/speech.dart';
@@ -28,9 +29,15 @@ class AppState extends ChangeNotifier {
     required this.ear,
     required this.lessons,
     Progress? progress,
-  }) : progress = progress ?? Progress();
+    List<ImportedCourse>? courses,
+  }) : progress = progress ?? Progress(),
+       courses = courses ?? [];
 
   static const _key = 'deepspeak_progress_v1';
+  static const _libraryKey = 'deepspeak_library_v1';
+
+  /// Audio courses the learner imported from their phone.
+  final List<ImportedCourse> courses;
 
   final Voice voice;
   final Ear ear;
@@ -55,6 +62,47 @@ class AppState extends ChangeNotifier {
     } catch (_) {
       return Progress();
     }
+  }
+
+  static Future<List<ImportedCourse>> loadCourses() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_libraryKey);
+    if (raw == null) return [];
+    try {
+      return [
+        for (final c in (jsonDecode(raw) as List).cast<Map<String, dynamic>>())
+          ImportedCourse.fromJson(c),
+      ];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveCourses() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _libraryKey,
+      jsonEncode([for (final c in courses) c.toJson()]),
+    );
+  }
+
+  void addCourse(ImportedCourse c) {
+    courses.insert(0, c);
+    notifyListeners();
+    saveCourses();
+  }
+
+  void removeCourse(ImportedCourse c) {
+    courses.remove(c);
+    notifyListeners();
+    saveCourses();
+  }
+
+  void recordImportedListen(String lessonId) {
+    final lp = progress.lesson(lessonId);
+    lp.listens++;
+    lp.listenDays.add(dayKey(DateTime.now()));
+    markActivity(Act.listen);
   }
 
   Future<void> save() async {

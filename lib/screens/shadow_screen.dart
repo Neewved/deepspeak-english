@@ -12,8 +12,11 @@ import '../ui/widgets.dart';
 /// Listen to a sentence, read it aloud, see which words came through.
 /// Also measures reading speed in words per minute.
 class ShadowScreen extends StatefulWidget {
-  const ShadowScreen({super.key, required this.lesson});
+  const ShadowScreen({super.key, required this.lesson, this.voice});
   final Lesson lesson;
+
+  /// Plays the model sentence; the phone's voice when null.
+  final Voice? voice;
 
   @override
   State<ShadowScreen> createState() => _ShadowScreenState();
@@ -38,6 +41,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
   void dispose() {
     final app = appState;
     app.voice.stop();
+    widget.voice?.stop();
     app.ear.cancel();
     if (_trouble.isNotEmpty) {
       final words = Set.of(_trouble), id = widget.lesson.id;
@@ -48,7 +52,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
 
   Future<void> _listenModel() async {
     final app = AppScope.read(context);
-    await app.voice.speak(_items[_index], speed: _speed);
+    await (widget.voice ?? app.voice).speak(_items[_index], speed: _speed);
   }
 
   Future<void> _read() async {
@@ -58,6 +62,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
       return;
     }
     await app.voice.stop();
+    await widget.voice?.stop();
     setState(() {
       _busy = true;
       _score = null;
@@ -117,6 +122,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
 
   void _go(int i) {
     AppScope.read(context).voice.stop();
+    widget.voice?.stop();
     setState(() {
       _index = i.clamp(0, _items.length - 1);
       _score = null;

@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../models/progress.dart';
 import '../ui/widgets.dart';
 import 'lesson_screen.dart';
+import 'library_screen.dart';
 
 class LessonsScreen extends StatelessWidget {
   const LessonsScreen({super.key});
@@ -19,12 +20,35 @@ class LessonsScreen extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(height: 10),
         itemBuilder: (context, i) {
           if (i == 0) {
-            return const Padding(
-              padding: EdgeInsets.only(bottom: 4),
-              child: Text(
-                'Mỗi bài có bài nghe chính, cụm từ, mini-story hỏi đáp, câu chuyện kể ở góc nhìn khác, '
-                'luyện phát âm và nghe chép. Hãy ở lại một bài khoảng 7 ngày trước khi sang bài mới.',
-              ),
+            final n = app.courses.fold<int>(0, (a, c) => a + c.lessons.length);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Card(
+                  color: Theme.of(context).colorScheme.secondaryContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.library_music),
+                    title: const Text(
+                      'Bài nghe của bạn',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    subtitle: Text(
+                      n == 0
+                          ? 'Nhập file nghe và lời từ máy để luyện'
+                          : '${app.courses.length} khóa · $n bài',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const LibraryScreen()),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Mỗi bài có bài nghe chính, cụm từ, mini-story hỏi đáp, câu chuyện kể ở góc nhìn khác, '
+                  'luyện phát âm và nghe chép. Hãy ở lại một bài khoảng 7 ngày trước khi sang bài mới.',
+                ),
+              ],
             );
           }
           final l = app.lessons[i - 1];

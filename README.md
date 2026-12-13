@@ -10,3 +10,22 @@ Nội dung bài học là bài viết mới (không dùng tài liệu có bản 
 
 Chạy thử: `flutter pub get && flutter test && flutter run`.
 Bài học sinh từ `tool/build_lessons.py` ra `assets/lessons.json`.
+
+## Nhập bài nghe của bạn
+
+Tab Bài học > Bài nghe của bạn. Ba cách: file .zip (khuyên dùng), chọn thư mục trên máy (cần quyền "Truy cập mọi tệp"), hoặc chọn nhiều file.
+
+```
+Khoa hoc/
+  01 Bai mot/
+    01 Main story.mp3
+    01 Main story.txt      (hoặc .srt / .vtt)
+    02 Mini story.mp3
+    02 Mini story.srt
+  02 Bai hai/
+    ...
+```
+
+- Mỗi file nghe (mp3, m4a, wav, aac, ogg, flac) là một bài; mỗi thư mục con là một phần; xếp theo số trong tên.
+- Lời: file .txt/.srt/.vtt cùng tên (không phân biệt hoa thường, dấu cách, gạch dưới), để cạnh file nghe hoặc ở thư mục khác trong khóa. Thư mục chỉ có 1 file nghe và 1 file lời thì tự ghép.
+- Có lời thì mở được Đọc theo (chấm phát âm, tốc độ) và Nghe chép. Lời .srt/.vtt cho phép nghe chép bằng giọng gốc từng câu.

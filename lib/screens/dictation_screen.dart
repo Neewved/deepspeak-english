@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/scoring.dart';
 import '../logic/text_tools.dart';
 import '../models/lesson.dart';
+import '../services/speech.dart';
 import '../models/progress.dart';
 import '../ui/widgets.dart';
 
@@ -11,8 +12,11 @@ import '../ui/widgets.dart';
 /// or say it back (listen and repeat). The speed adapts: hear well and it
 /// gets faster, struggle and it slows down.
 class DictationScreen extends StatefulWidget {
-  const DictationScreen({super.key, required this.lesson});
+  const DictationScreen({super.key, required this.lesson, this.voice});
   final Lesson lesson;
+
+  /// Plays the model sentence; the phone's voice when null.
+  final Voice? voice;
 
   @override
   State<DictationScreen> createState() => _DictationScreenState();
@@ -33,6 +37,7 @@ class _DictationScreenState extends State<DictationScreen> with PracticeClock {
   void dispose() {
     final app = appState;
     app.voice.stop();
+    widget.voice?.stop();
     app.ear.cancel();
     _input.dispose();
     super.dispose();
@@ -43,10 +48,11 @@ class _DictationScreenState extends State<DictationScreen> with PracticeClock {
   Future<void> _play({bool slow = false}) async {
     final app = AppScope.read(context);
     final text = _items[_index];
-    await app.voice.speak(text, speed: slow ? 0.6 : _speed);
+    final voice = widget.voice ?? app.voice;
+    await voice.speak(text, speed: slow ? 0.6 : _speed);
     if (!mounted) return;
     final words = normalizeWords(text).length;
-    final d = app.voice.lastDuration;
+    final d = voice.lastDuration;
     setState(() {
       _plays++;
       if (!slow && d.inMilliseconds > 500) {
@@ -125,6 +131,7 @@ class _DictationScreenState extends State<DictationScreen> with PracticeClock {
 
   void _next() {
     AppScope.read(context).voice.stop();
+    widget.voice?.stop();
     setState(() {
       _index = (_index + 1) % _items.length;
       _plays = 0;

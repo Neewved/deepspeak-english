@@ -13,7 +13,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final lessons = await AppState.loadLessons(rootBundle);
   final progress = await AppState.loadProgress();
+  final courses = await AppState.loadCourses();
   final state = AppState(
+    courses: courses,
     voice: DeviceVoice(),
     ear: DeviceEar(),
     lessons: lessons,
