@@ -144,7 +144,12 @@ def align(sentence_texts, words, total_ms=None):
             t += d
         k = j
     cues = [[times[k][0], times[k][1], s] for k, s in enumerate(sentence_texts)]
+    # Starts never go back. A sentence the speaker skipped ends up with no
+    # time of its own (start == end); the app reads it with the phone voice.
+    for i in range(1, len(cues)):
+        cues[i][0] = max(cues[i][0], cues[i - 1][0])
+        cues[i][1] = max(cues[i][1], cues[i][0])
     for i in range(len(cues) - 1):
         if cues[i][1] > cues[i + 1][0]:
-            cues[i][1] = max(cues[i][0] + 200, cues[i + 1][0])
+            cues[i][1] = max(cues[i][0], cues[i + 1][0])
     return cues
