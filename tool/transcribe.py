@@ -24,7 +24,19 @@ def safe(name):
 def main():
     manifest, shard, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     os.makedirs(out, exist_ok=True)
-    items = [i for i in json.load(open(manifest)) if i['shard'] == shard]
+    items = json.load(open(manifest))
+    only = os.environ.get('ONLY_MODEL')  # re-run just the tracks of this model
+    if only:
+        picked = sorted((i for i in items if i['model'] == only),
+                        key=lambda i: -i['seconds'])
+        n = int(os.environ.get('SHARDS', '20'))
+        # Snake order keeps the shards' total length even.
+        items = [i for k, i in enumerate(picked)
+                 if (k % (2 * n) if k % (2 * n) < n else 2 * n - 1 - k % (2 * n)) == shard]
+        for i in items:
+            i['model'] = os.environ.get('MODEL', i['model'])
+    else:
+        items = [i for i in items if i['shard'] == shard]
     print(f'shard {shard}: {len(items)} tracks, '
           f'{sum(i["seconds"] for i in items) / 3600:.1f} h', flush=True)
     models = {}
