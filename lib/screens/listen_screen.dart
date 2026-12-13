@@ -1,0 +1,338 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_state.dart';
+import '../models/lesson.dart';
+import '../ui/widgets.dart';
+
+/// Plays the main story (or the point-of-view story) sentence by sentence,
+/// highlighting each word as it is spoken.
+class ListenScreen extends StatefulWidget {
+  const ListenScreen({super.key, required this.lesson, this.pov = false});
+  final Lesson lesson;
+  final bool pov;
+
+  @override
+  State<ListenScreen> createState() => _ListenScreenState();
+}
+
+class _ListenScreenState extends State<ListenScreen> with PracticeClock {
+  late final List<String> _sentences = widget.pov
+      ? widget.lesson.pov.sentences
+      : widget.lesson.sentences;
+  late final List<List<int>> _paragraphStarts = _paraIndex();
+  int _index = 0;
+  bool _playing = false;
+  bool _loop = false;
+  int _repeatEach = 1;
+  double _speed = 1.0;
+  bool? _showText;
+  final Set<int> _heard = {};
+  int _passes = 0;
+  final _scroll = ScrollController();
+  final Map<int, GlobalKey> _keys = {};
+
+  List<List<int>> _paraIndex() {
+    final paras = widget.pov
+        ? widget.lesson.pov.paragraphs
+        : widget.lesson.paragraphs;
+    final out = <List<int>>[];
+    var k = 0;
+    for (final p in paras) {
+      final n = Lesson.fromParagraphCount(p);
+      out.add([for (var i = 0; i < n; i++) k + i]);
+      k += n;
+    }
+    return out;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final app = AppScope.read(context);
+    _speed = app.settings.listenSpeed;
+    _showText ??=
+        !(app.settings.hideTextFirst &&
+            (widget.pov
+                ? app.progress.lesson(widget.lesson.id).povListens == 0
+                : app.progress.lesson(widget.lesson.id).listens == 0));
+  }
+
+  @override
+  void dispose() {
+    _playing = false;
+    appState.voice.stop();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _play({int? from}) async {
+    final app = AppScope.read(context);
+    if (from != null) {
+      await app.voice.stop();
+      _index = from;
+    }
+    setState(() => _playing = true);
+    while (_playing && mounted) {
+      _ensureVisible(_index);
+      for (var r = 0; r < _repeatEach && _playing; r++) {
+        await app.voice.speak(_sentences[_index], speed: _speed);
+        if (r < _repeatEach - 1) {
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
+      }
+      if (!_playing || !mounted) break;
+      _heard.add(_index);
+      if (_index < _sentences.length - 1) {
+        setState(() => _index++);
+        await Future.delayed(const Duration(milliseconds: 250));
+      } else {
+        _finishPass(app);
+        if (_loop) {
+          setState(() => _index = 0);
+          await Future.delayed(const Duration(milliseconds: 1200));
+        } else {
+          setState(() => _playing = false);
+        }
+      }
+    }
+  }
+
+  void _finishPass(AppState app) {
+    if (_heard.length >= (_sentences.length * 0.8).ceil()) {
+      _passes++;
+      app.recordListen(widget.lesson, pov: widget.pov);
+      if (mounted) {
+        showSnack(
+          context,
+          'Xong một lượt nghe. Hôm nay bạn đã nghe $_passes lượt. Nghe thêm một lần nữa nhé!',
+        );
+      }
+    }
+    _heard.clear();
+  }
+
+  Future<void> _pause() async {
+    setState(() => _playing = false);
+    await AppScope.read(context).voice.stop();
+  }
+
+  void _ensureVisible(int i) {
+    final key = _keys[i];
+    final ctx = key?.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 300),
+        alignment: 0.3,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final lp = app.progress.lesson(widget.lesson.id);
+    final cs = Theme.of(context).colorScheme;
+    final title = widget.pov
+        ? 'Góc nhìn: ${widget.lesson.pov.title}'
+        : widget.lesson.title;
+    final showText = _showText ?? true;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          IconButton(
+            tooltip: showText ? 'Ẩn chữ' : 'Hiện chữ',
+            icon: Icon(showText ? Icons.visibility : Icons.visibility_off),
+            onPressed: () => setState(() => _showText = !showText),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Text(
+              widget.pov
+                  ? '${widget.lesson.pov.tense}. Cùng câu chuyện, kể theo cách khác. Đã nghe ${lp.povListens} lần.'
+                  : 'Lần đầu hãy nghe mà không nhìn chữ. Đã nghe ${lp.listens} lần trong ${lp.deepDays} ngày.',
+              style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
+            ),
+          ),
+          Expanded(
+            child: ImageFiltered(
+              enabled: !showText,
+              imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: ListView(
+                controller: _scroll,
+                padding: const EdgeInsets.all(16),
+                children: [
+                  for (final para in _paragraphStarts)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Wrap(
+                        children: [
+                          for (final i in para)
+                            if (i < _sentences.length)
+                              _SentenceView(
+                                key: _keys.putIfAbsent(i, GlobalKey.new),
+                                text: _sentences[i],
+                                active: i == _index,
+                                playing: _playing && i == _index,
+                                onTap: () => _play(from: i),
+                              ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          _controls(cs),
+        ],
+      ),
+    );
+  }
+
+  Widget _controls(ColorScheme cs) {
+    return Material(
+      color: cs.surfaceContainer,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              LinearProgressIndicator(
+                value: _sentences.isEmpty
+                    ? 0
+                    : (_index + 1) / _sentences.length,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              const SizedBox(height: 8),
+              SpeedPicker(
+                value: _speed,
+                onChanged: (v) => setState(() => _speed = v),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  IconButton(
+                    tooltip: 'Lặp lại mỗi câu',
+                    onPressed: () =>
+                        setState(() => _repeatEach = _repeatEach % 3 + 1),
+                    icon: Badge(
+                      label: Text('×$_repeatEach'),
+                      child: const Icon(Icons.repeat_one),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Câu trước',
+                    onPressed: _index > 0
+                        ? () => _play(from: _index - 1)
+                        : null,
+                    icon: const Icon(Icons.skip_previous_rounded, size: 32),
+                  ),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      shape: const CircleBorder(),
+                      padding: const EdgeInsets.all(18),
+                    ),
+                    onPressed: _playing ? _pause : () => _play(),
+                    child: Icon(
+                      _playing ? Icons.pause : Icons.play_arrow,
+                      size: 34,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Câu sau',
+                    onPressed: _index < _sentences.length - 1
+                        ? () => _play(from: _index + 1)
+                        : null,
+                    icon: const Icon(Icons.skip_next_rounded, size: 32),
+                  ),
+                  IconButton(
+                    tooltip: 'Nghe lặp cả bài',
+                    isSelected: _loop,
+                    onPressed: () => setState(() => _loop = !_loop),
+                    icon: const Icon(Icons.repeat),
+                    selectedIcon: Icon(Icons.repeat_on, color: cs.primary),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SentenceView extends StatelessWidget {
+  const _SentenceView({
+    super.key,
+    required this.text,
+    required this.active,
+    required this.playing,
+    required this.onTap,
+  });
+  final String text;
+  final bool active;
+  final bool playing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final app = AppScope.of(context);
+    final style = TextStyle(
+      fontSize: 20,
+      height: 1.5,
+      color: active ? cs.onSurface : cs.onSurface.withValues(alpha: 0.65),
+      fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+    );
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(right: 4, bottom: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: BoxDecoration(
+          color: active ? cs.primaryContainer.withValues(alpha: 0.6) : null,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: !playing
+            ? Text(text, style: style)
+            : ValueListenableBuilder<(int, int)?>(
+                valueListenable: app.voice.wordRange,
+                builder: (context, r, _) {
+                  if (r == null || r.$2 > text.length || r.$1 >= r.$2) {
+                    return Text(text, style: style);
+                  }
+                  return Text.rich(
+                    TextSpan(
+                      style: style,
+                      children: [
+                        TextSpan(text: text.substring(0, r.$1)),
+                        TextSpan(
+                          text: text.substring(r.$1, r.$2),
+                          style: TextStyle(
+                            backgroundColor: brandA.withValues(alpha: 0.25),
+                            color: cs.primary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        TextSpan(text: text.substring(r.$2)),
+                      ],
+                    ),
+                  );
+                },
+              ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,99 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app_state.dart';
+import 'screens/home_screen.dart';
+import 'screens/lessons_screen.dart';
+import 'screens/progress_screen.dart';
+import 'screens/review_screen.dart';
+import 'services/speech.dart';
+import 'ui/widgets.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final lessons = await AppState.loadLessons(rootBundle);
+  final progress = await AppState.loadProgress();
+  final state = AppState(
+    voice: DeviceVoice(),
+    ear: DeviceEar(),
+    lessons: lessons,
+    progress: progress,
+  );
+  await state.applyVoiceSettings();
+  runApp(DeepSpeakApp(state: state));
+}
+
+class DeepSpeakApp extends StatelessWidget {
+  const DeepSpeakApp({super.key, required this.state});
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      state: state,
+      child: MaterialApp(
+        title: 'DeepSpeak',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        home: const Shell(),
+      ),
+    );
+  }
+}
+
+class Shell extends StatefulWidget {
+  const Shell({super.key});
+
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final due = app.dueCards().length;
+    final pages = [
+      HomeScreen(onOpenTab: (i) => setState(() => _tab = i)),
+      const LessonsScreen(),
+      const ReviewScreen(),
+      const ProgressScreen(),
+    ];
+    return Scaffold(
+      body: IndexedStack(index: _tab, children: pages),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: [
+          const NavigationDestination(
+            icon: Icon(Icons.wb_sunny_outlined),
+            selectedIcon: Icon(Icons.wb_sunny),
+            label: 'Hôm nay',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.headphones_outlined),
+            selectedIcon: Icon(Icons.headphones),
+            label: 'Bài học',
+          ),
+          NavigationDestination(
+            icon: Badge(
+              isLabelVisible: due > 0,
+              label: Text('$due'),
+              child: const Icon(Icons.style_outlined),
+            ),
+            selectedIcon: const Icon(Icons.style),
+            label: 'Ôn tập',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.insights_outlined),
+            selectedIcon: Icon(Icons.insights),
+            label: 'Tiến bộ',
+          ),
+        ],
+      ),
+    );
+  }
+}

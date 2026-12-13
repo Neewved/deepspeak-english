@@ -1,0 +1,1452 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "id": "ears",
+   "title": "Learning With Your Ears",
+   "titleVi": "Học bằng đôi tai",
+   "level": 1,
+   "summaryVi": "Bài mở đầu: vì sao học bằng tai, nghe lặp lại nhiều lần và nói thoải mái giúp bạn nói được tiếng Anh.",
+   "paragraphs": [
+    "Most people learn English with their eyes. They read textbooks. They study grammar rules. They memorize long lists of words. After many years, they can pass a test, but they cannot speak. They feel nervous. They think too much before every sentence.",
+    "Children learn a language in a different way. They learn with their ears. A baby listens to her mother every day for many months. She hears the same words again and again. She does not study grammar. She does not take tests. One day she starts to speak, and her speech is natural.",
+    "You can learn like that too. Listen to easy English every day. Choose stories that you understand and enjoy. Listen to the same story many times, maybe every day for a week. Each time, you notice something new. Slowly the words and phrases move from your head into your body.",
+    "Speak, but do not worry about mistakes. Answer questions quickly with short answers. Feel relaxed and energetic when you practice. Smile. Move your body. When you feel good, your brain learns faster.",
+    "Learning English is not a school subject. It is a skill, like riding a bike. So stop studying. Start listening, start enjoying, and start speaking."
+   ],
+   "vocab": [
+    {
+     "phrase": "with your ears",
+     "meaning": "bằng đôi tai",
+     "example": "Children learn a language with their ears."
+    },
+    {
+     "phrase": "again and again",
+     "meaning": "lặp đi lặp lại",
+     "example": "She hears the same words again and again."
+    },
+    {
+     "phrase": "memorize",
+     "meaning": "học thuộc lòng",
+     "example": "They memorize long lists of words."
+    },
+    {
+     "phrase": "feel nervous",
+     "meaning": "cảm thấy lo lắng, hồi hộp",
+     "example": "I feel nervous before every test."
+    },
+    {
+     "phrase": "notice something new",
+     "meaning": "nhận ra điều gì đó mới",
+     "example": "Each time, you notice something new."
+    },
+    {
+     "phrase": "worry about mistakes",
+     "meaning": "lo lắng về lỗi sai",
+     "example": "Do not worry about mistakes."
+    },
+    {
+     "phrase": "relaxed and energetic",
+     "meaning": "thư thái và tràn đầy năng lượng",
+     "example": "Feel relaxed and energetic when you practice."
+    },
+    {
+     "phrase": "a skill, like riding a bike",
+     "meaning": "một kỹ năng, giống như đi xe đạp",
+     "example": "English is a skill, like riding a bike."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "There was a student named Ben."
+    },
+    {
+     "type": "question",
+     "text": "Was there a student?",
+     "answer": "Yes, there was. There was a student named Ben.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "yep",
+       "sure",
+       "ben",
+       "student"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Ben wanted to speak English."
+    },
+    {
+     "type": "question",
+     "text": "Did Ben want to speak Chinese?",
+     "answer": "No, he didn't. He wanted to speak English.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "english"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "What did Ben want to speak?",
+     "answer": "English. He wanted to speak English.",
+     "keywords": [
+      [
+       "english"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Ben studied grammar for ten years."
+    },
+    {
+     "type": "question",
+     "text": "How long did Ben study grammar?",
+     "answer": "Ten years. He studied grammar for ten years.",
+     "keywords": [
+      [
+       "ten",
+       "10"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Did Ben study grammar for ten days?",
+     "answer": "No, not ten days. Ten years!",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "years",
+       "year"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "After ten years, Ben still could not speak."
+    },
+    {
+     "type": "question",
+     "text": "Could Ben speak after ten years?",
+     "answer": "No, he couldn't. He still could not speak.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "couldn't",
+       "could not"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Ben was very sad. He was so sad that he cried for three hours."
+    },
+    {
+     "type": "question",
+     "text": "Was Ben happy?",
+     "answer": "No, he wasn't happy. He was very sad.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "sad"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How long did Ben cry?",
+     "answer": "Three hours. He cried for three hours.",
+     "keywords": [
+      [
+       "three",
+       "3"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Then Ben met a little girl named Anna. Anna was only five years old, but she spoke English perfectly."
+    },
+    {
+     "type": "question",
+     "text": "Who did Ben meet?",
+     "answer": "A little girl named Anna.",
+     "keywords": [
+      [
+       "anna",
+       "girl",
+       "ana"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How old was Anna?",
+     "answer": "Five. She was five years old.",
+     "keywords": [
+      [
+       "five",
+       "5"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Did Anna speak English badly?",
+     "answer": "No! She spoke English perfectly.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "perfect",
+       "perfectly",
+       "well"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Anna said, \"Ben, stop reading. Use your ears!\""
+    },
+    {
+     "type": "question",
+     "text": "What did Anna tell Ben to use?",
+     "answer": "His ears. She told him to use his ears.",
+     "keywords": [
+      [
+       "ear",
+       "ears"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "So Ben listened to English stories every day. Six months later, he spoke English easily and happily."
+    },
+    {
+     "type": "question",
+     "text": "What did Ben listen to?",
+     "answer": "English stories.",
+     "keywords": [
+      [
+       "story",
+       "stories"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How does Ben speak English now?",
+     "answer": "Easily and happily.",
+     "keywords": [
+      [
+       "easily",
+       "easy",
+       "happily",
+       "happy",
+       "well",
+       "good",
+       "great"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "Ben kể lại",
+    "tense": "Quá khứ, ngôi thứ nhất",
+    "paragraphs": [
+     "Last year, I learned English with my eyes. I read textbooks. I studied grammar rules. I memorized long lists of words. I passed my tests, but I could not speak. I felt nervous. I thought too much before every sentence.",
+     "Then I noticed how my little niece learned. She learned with her ears. She listened to her mother every day. She heard the same words again and again. One day she started to speak, and her speech was natural.",
+     "So I changed. I listened to easy stories every day. I listened to the same story many times. I answered questions quickly, and I did not worry about mistakes. I felt relaxed and energetic. Now English is not a school subject for me. It is a skill, and I use it every day."
+    ]
+   },
+   "speakPrompts": [
+    "How did you learn English at school?",
+    "What kind of stories do you enjoy?",
+    "Why do you want to speak English?"
+   ]
+  },
+  {
+   "id": "coffee",
+   "title": "The Wrong Coffee",
+   "titleVi": "Ly cà phê nhầm",
+   "level": 1,
+   "summaryVi": "Lan gọi cà phê đen nhưng nhân viên mới mang nhầm trà sữa. Một lỗi nhỏ mang lại cho cô món mới và một người bạn mới.",
+   "paragraphs": [
+    "Every morning, Lan goes to a small coffee shop near her office. She always orders the same drink: a hot black coffee with no sugar. The coffee shop is warm and quiet, and it smells wonderful.",
+    "One Monday morning, the shop is very busy. There is a new barista behind the counter. His name is David, and he looks nervous. Lan orders her black coffee, pays, and sits down by the window.",
+    "A few minutes later, David brings her drink. Lan takes a sip, and her eyes open wide. It is not black coffee. It is a sweet iced milk tea with lots of sugar!",
+    "David's face turns red. \"I'm so sorry,\" he says. \"It's my first day. I'll make you a new one right now.\"",
+    "Lan laughs. \"Don't worry,\" she says. \"Actually, this is delicious. Maybe I need a change.\"",
+    "Now, every morning, Lan orders a sweet iced milk tea. David remembers her order, and they always chat for a minute. A small mistake gave Lan a new favorite drink and a new friend."
+   ],
+   "vocab": [
+    {
+     "phrase": "orders the same drink",
+     "meaning": "gọi cùng một món đồ uống",
+     "example": "She always orders the same drink."
+    },
+    {
+     "phrase": "smells wonderful",
+     "meaning": "có mùi thơm tuyệt vời",
+     "example": "The coffee shop smells wonderful."
+    },
+    {
+     "phrase": "behind the counter",
+     "meaning": "phía sau quầy",
+     "example": "There is a new barista behind the counter."
+    },
+    {
+     "phrase": "takes a sip",
+     "meaning": "nhấp một ngụm",
+     "example": "Lan takes a sip of her drink."
+    },
+    {
+     "phrase": "her eyes open wide",
+     "meaning": "mắt cô ấy mở to",
+     "example": "She takes a sip, and her eyes open wide."
+    },
+    {
+     "phrase": "his face turns red",
+     "meaning": "mặt anh ấy đỏ lên",
+     "example": "David's face turns red."
+    },
+    {
+     "phrase": "right now",
+     "meaning": "ngay bây giờ",
+     "example": "I'll make you a new one right now."
+    },
+    {
+     "phrase": "a new favorite drink",
+     "meaning": "một món đồ uống yêu thích mới",
+     "example": "A small mistake gave her a new favorite drink."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "Lan loves coffee. She drinks ten cups of coffee every day."
+    },
+    {
+     "type": "question",
+     "text": "Does Lan love tea?",
+     "answer": "No, she doesn't. She loves coffee.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "coffee"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How many cups of coffee does Lan drink every day?",
+     "answer": "Ten cups.",
+     "keywords": [
+      [
+       "ten",
+       "10"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "One day, Lan goes to a coffee shop on the moon."
+    },
+    {
+     "type": "question",
+     "text": "Where is the coffee shop?",
+     "answer": "On the moon.",
+     "keywords": [
+      [
+       "moon"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the coffee shop in Hanoi?",
+     "answer": "No, it isn't. It's on the moon.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "moon"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "The barista is a big green robot. His name is David."
+    },
+    {
+     "type": "question",
+     "text": "Who is the barista?",
+     "answer": "A big green robot named David.",
+     "keywords": [
+      [
+       "robot",
+       "david"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "What color is the robot?",
+     "answer": "Green.",
+     "keywords": [
+      [
+       "green"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the robot small?",
+     "answer": "No, he isn't small. He's big.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "big"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Lan orders a black coffee, but David gives her a bowl of noodles."
+    },
+    {
+     "type": "question",
+     "text": "What does Lan order?",
+     "answer": "A black coffee.",
+     "keywords": [
+      [
+       "coffee"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does David give her coffee?",
+     "answer": "No, he doesn't. He gives her a bowl of noodles.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "noodle",
+       "noodles"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "What does David give her?",
+     "answer": "A bowl of noodles.",
+     "keywords": [
+      [
+       "noodle",
+       "noodles"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Lan is surprised, but she eats the noodles. They are delicious!"
+    },
+    {
+     "type": "question",
+     "text": "Does Lan eat the noodles?",
+     "answer": "Yes, she does.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "eat",
+       "eats"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Are the noodles terrible?",
+     "answer": "No, they aren't. They're delicious.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "delicious",
+       "good"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Now Lan goes to the moon every day for noodles, not coffee."
+    },
+    {
+     "type": "question",
+     "text": "Why does Lan go to the moon every day?",
+     "answer": "For noodles.",
+     "keywords": [
+      [
+       "noodle",
+       "noodles"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "David kể lại",
+    "tense": "Quá khứ, ngôi thứ nhất",
+    "paragraphs": [
+     "Last Monday was my first day as a barista. The coffee shop was very busy, and I was nervous. A woman named Lan ordered a hot black coffee with no sugar. I made her drink and brought it to her table by the window.",
+     "She took a sip, and her eyes opened wide. Oh no! I gave her a sweet iced milk tea with lots of sugar. My face turned red. I said, \"I'm so sorry. It's my first day. I'll make you a new one right now.\"",
+     "But Lan laughed. She said the tea was delicious and maybe she needed a change. Now she orders a sweet iced milk tea every morning. I always remember her order, and we chat for a minute. That small mistake gave me a new friend."
+    ]
+   },
+   "speakPrompts": [
+    "What do you usually drink in the morning?",
+    "Tell me about a small mistake that turned out well.",
+    "Describe your favorite coffee shop."
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "The Phone in the Taxi",
+   "titleVi": "Chiếc điện thoại trên taxi",
+   "level": 1,
+   "summaryVi": "Nam bỏ quên điện thoại trên taxi trước cuộc họp quan trọng. Bác tài xế mang trả và chỉ xin anh tử tế với người khác.",
+   "paragraphs": [
+    "Nam is late for an important meeting. He runs out of his apartment and jumps into a taxi. During the ride, he answers emails on his phone. When the taxi stops, he pays quickly and runs into the building.",
+    "At the meeting, Nam reaches into his pocket. His phone is not there. His heart starts to beat fast. All his photos, his contacts, and his work are on that phone. He left it in the taxi!",
+    "After the meeting, Nam borrows a phone from a coworker and calls his own number. It rings and rings. Finally, a calm voice answers. \"Hello, this is Hung, the taxi driver. I found your phone on the back seat.\"",
+    "Hung drives all the way back across the city. He hands Nam the phone with a big smile. Nam tries to give him some money, but Hung shakes his head. \"Just be kind to someone else today,\" he says.",
+    "That evening, Nam helps an old woman carry her heavy bags up the stairs. He smiles. Kindness, he thinks, is like a phone call. It travels from person to person."
+   ],
+   "vocab": [
+    {
+     "phrase": "late for an important meeting",
+     "meaning": "trễ một cuộc họp quan trọng",
+     "example": "Nam is late for an important meeting."
+    },
+    {
+     "phrase": "jumps into a taxi",
+     "meaning": "nhảy lên một chiếc taxi",
+     "example": "He runs out and jumps into a taxi."
+    },
+    {
+     "phrase": "reaches into his pocket",
+     "meaning": "thò tay vào túi",
+     "example": "Nam reaches into his pocket."
+    },
+    {
+     "phrase": "his heart starts to beat fast",
+     "meaning": "tim anh ấy bắt đầu đập nhanh",
+     "example": "His phone is gone, and his heart starts to beat fast."
+    },
+    {
+     "phrase": "borrows a phone from a coworker",
+     "meaning": "mượn điện thoại của đồng nghiệp",
+     "example": "He borrows a phone from a coworker."
+    },
+    {
+     "phrase": "it rings and rings",
+     "meaning": "chuông đổ mãi",
+     "example": "He calls his number. It rings and rings."
+    },
+    {
+     "phrase": "shakes his head",
+     "meaning": "lắc đầu",
+     "example": "Hung smiles and shakes his head."
+    },
+    {
+     "phrase": "be kind to someone else",
+     "meaning": "tử tế với người khác",
+     "example": "Just be kind to someone else today."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "Nam has a very special phone. It is made of gold."
+    },
+    {
+     "type": "question",
+     "text": "What is Nam's phone made of?",
+     "answer": "Gold. It's made of gold.",
+     "keywords": [
+      [
+       "gold"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is Nam's phone made of plastic?",
+     "answer": "No, it isn't. It's made of gold.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "gold"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "One day, Nam leaves his gold phone in a taxi."
+    },
+    {
+     "type": "question",
+     "text": "Where does Nam leave his phone?",
+     "answer": "In a taxi.",
+     "keywords": [
+      [
+       "taxi",
+       "cab"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Nam is so worried that he runs around the city for six hours."
+    },
+    {
+     "type": "question",
+     "text": "Is Nam relaxed?",
+     "answer": "No, he isn't. He's very worried.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "worried"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How long does Nam run around the city?",
+     "answer": "Six hours.",
+     "keywords": [
+      [
+       "six",
+       "6"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Finally, a dog calls Nam. The dog is the taxi driver!"
+    },
+    {
+     "type": "question",
+     "text": "Who calls Nam?",
+     "answer": "A dog. The taxi driver is a dog.",
+     "keywords": [
+      [
+       "dog"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the taxi driver a man?",
+     "answer": "No, he isn't. The taxi driver is a dog.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "dog"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "The dog says, \"I found your phone. I will give it back for one big bone.\""
+    },
+    {
+     "type": "question",
+     "text": "What does the dog want?",
+     "answer": "One big bone.",
+     "keywords": [
+      [
+       "bone"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does the dog want money?",
+     "answer": "No, he doesn't. He wants a bone.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "bone"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Nam buys the biggest bone in the city and gives it to the dog."
+    },
+    {
+     "type": "question",
+     "text": "Does Nam give the dog a bone?",
+     "answer": "Yes, he does. He gives him the biggest bone in the city.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "bone"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does Nam get his phone back?",
+     "answer": "Yes, he does.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "does"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Now the dog and Nam are best friends."
+    },
+    {
+     "type": "question",
+     "text": "Who are best friends?",
+     "answer": "The dog and Nam.",
+     "keywords": [
+      [
+       "dog"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "Ngày mai của Nam",
+    "tense": "Tương lai (will)",
+    "paragraphs": [
+     "Tomorrow, Nam will be late for an important meeting. He will run out of his apartment and jump into a taxi. During the ride, he will answer emails on his phone. When the taxi stops, he will pay quickly and run into the building.",
+     "At the meeting, he will reach into his pocket, and his phone will not be there. His heart will start to beat fast. After the meeting, he will borrow a phone from a coworker and call his own number. A calm voice will answer. It will be Hung, the taxi driver.",
+     "Hung will drive all the way back across the city and hand Nam the phone with a big smile. He will not take any money. He will just say, \"Be kind to someone else today.\" And that evening, Nam will help an old woman carry her heavy bags up the stairs."
+    ]
+   },
+   "speakPrompts": [
+    "Have you ever lost something important?",
+    "Tell me about a kind stranger you met.",
+    "What would you do if you found a phone in a taxi?"
+   ]
+  },
+  {
+   "id": "rain",
+   "title": "Running in the Rain",
+   "titleVi": "Chạy bộ dưới mưa",
+   "level": 2,
+   "summaryVi": "Thu luôn hẹn \"mai sẽ tập\". Một sáng mưa, bạn rủ đi chạy và cô học được rằng không cần thấy sẵn sàng, chỉ cần bắt đầu.",
+   "paragraphs": [
+    "For years, Thu said the same thing every morning: \"I'll start exercising tomorrow.\" Tomorrow never came. She was always too tired, too busy, or too cold.",
+    "One rainy Saturday, her friend Mai sent her a message. \"Let's go running. Meet me at the lake in ten minutes.\" Thu looked out the window at the gray sky and the heavy rain. Every part of her wanted to stay in bed. But something inside her said, \"Just go.\"",
+    "She put on her old shoes and walked to the lake. Mai was already there, completely wet and laughing. They started to run slowly. After five minutes, Thu's legs hurt and she could not breathe well. She wanted to stop.",
+    "\"Don't think about the whole run,\" Mai said. \"Just think about the next tree.\" So Thu ran to the next tree, and then the next one, and then the next one. The rain fell on her face, and suddenly she started to laugh too.",
+    "That day, Thu ran three kilometers. It was not fast and it was not pretty, but it was a beginning. Now she runs every Saturday, rain or sun. She learned something simple: you don't need to feel ready. You just need to start."
+   ],
+   "vocab": [
+    {
+     "phrase": "tomorrow never came",
+     "meaning": "ngày mai không bao giờ đến",
+     "example": "She said \"tomorrow\", but tomorrow never came."
+    },
+    {
+     "phrase": "every part of her wanted to stay in bed",
+     "meaning": "cả người cô chỉ muốn nằm lì trên giường",
+     "example": "Every part of her wanted to stay in bed."
+    },
+    {
+     "phrase": "completely wet",
+     "meaning": "ướt sũng",
+     "example": "Mai was already there, completely wet."
+    },
+    {
+     "phrase": "could not breathe well",
+     "meaning": "khó thở",
+     "example": "After five minutes, she could not breathe well."
+    },
+    {
+     "phrase": "think about the next tree",
+     "meaning": "chỉ nghĩ đến cái cây tiếp theo",
+     "example": "Don't think about the whole run. Just think about the next tree."
+    },
+    {
+     "phrase": "rain or sun",
+     "meaning": "dù mưa hay nắng",
+     "example": "Now she runs every Saturday, rain or sun."
+    },
+    {
+     "phrase": "it was a beginning",
+     "meaning": "đó là một sự khởi đầu",
+     "example": "It was not fast, but it was a beginning."
+    },
+    {
+     "phrase": "you don't need to feel ready",
+     "meaning": "bạn không cần cảm thấy sẵn sàng",
+     "example": "You don't need to feel ready. You just need to start."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "Thu wants to run a marathon, but she hates running."
+    },
+    {
+     "type": "question",
+     "text": "What does Thu want to run?",
+     "answer": "A marathon.",
+     "keywords": [
+      [
+       "marathon"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does Thu love running?",
+     "answer": "No, she doesn't. She hates running.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "hate",
+       "hates"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Every morning, Thu sleeps until noon."
+    },
+    {
+     "type": "question",
+     "text": "When does Thu wake up?",
+     "answer": "At noon. She sleeps until noon.",
+     "keywords": [
+      [
+       "noon",
+       "twelve",
+       "12"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "One day, a giant duck knocks on her door. The duck says, \"Let's go running!\""
+    },
+    {
+     "type": "question",
+     "text": "Who knocks on her door?",
+     "answer": "A giant duck.",
+     "keywords": [
+      [
+       "duck"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the duck small?",
+     "answer": "No, it isn't. It's a giant duck.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "giant",
+       "big"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "What does the duck say?",
+     "answer": "\"Let's go running!\"",
+     "keywords": [
+      [
+       "run",
+       "running"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Thu and the duck run in the rain for ten kilometers."
+    },
+    {
+     "type": "question",
+     "text": "How far do they run?",
+     "answer": "Ten kilometers.",
+     "keywords": [
+      [
+       "ten",
+       "10"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Do they run in the sun?",
+     "answer": "No, they don't. They run in the rain.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "rain"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "The duck loves the rain because ducks love water."
+    },
+    {
+     "type": "question",
+     "text": "Why does the duck love the rain?",
+     "answer": "Because ducks love water.",
+     "keywords": [
+      [
+       "water"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Every day, the duck comes back, and Thu runs a little more."
+    },
+    {
+     "type": "question",
+     "text": "Does the duck come back?",
+     "answer": "Yes, it does. It comes back every day.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "every"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "One year later, Thu runs her marathon. The duck is waiting at the finish line."
+    },
+    {
+     "type": "question",
+     "text": "Who is waiting at the finish line?",
+     "answer": "The duck.",
+     "keywords": [
+      [
+       "duck"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does Thu finish the marathon?",
+     "answer": "Yes, she does.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "does"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "Thu kể lại",
+    "tense": "Hiện tại, ngôi thứ nhất",
+    "paragraphs": [
+     "For years, I say the same thing every morning: \"I'll start exercising tomorrow.\" But tomorrow never comes. I am always too tired, too busy, or too cold.",
+     "One rainy Saturday, my friend Mai sends me a message. She wants to go running at the lake. I look out the window at the heavy rain. Every part of me wants to stay in bed. But something inside me says, \"Just go.\"",
+     "I put on my old shoes and walk to the lake. Mai is already there, completely wet and laughing. After five minutes, my legs hurt and I cannot breathe well. Mai tells me to think about the next tree. So I run to the next tree, and then the next one. The rain falls on my face, and suddenly I start to laugh too. I run three kilometers. It is a beginning."
+    ]
+   },
+   "speakPrompts": [
+    "What habit do you want to start?",
+    "Do you like rainy days? Why?",
+    "Tell me about a time you started something without feeling ready."
+   ]
+  },
+  {
+   "id": "presentation",
+   "title": "The Big Presentation",
+   "titleVi": "Buổi thuyết trình lớn",
+   "level": 2,
+   "summaryVi": "Kevin sợ nói tiếng Anh trước khách hàng. Quản lý khuyên anh bỏ tờ giấy và nói từ ý tưởng của mình. Giao tiếp tốt là thông điệp rõ và cảm xúc thật.",
+   "paragraphs": [
+    "Kevin works at a technology company in Da Nang. He is smart and hardworking, but he has one big fear: speaking English in front of people. Next Friday, he must give a presentation to a team of clients from Australia.",
+    "For the first three days, Kevin writes every word of his speech on paper. He practices reading it again and again. But each time he reads it out loud, his voice shakes and he forgets his place.",
+    "On Wednesday, his manager, Trang, finds him in an empty meeting room, staring at his notes. \"Kevin,\" she says, \"the clients don't want a perfect speech. They want to understand your idea. Put the paper down and just tell me about the project.\"",
+    "So Kevin talks. He tells her why the project matters, what problem it solves, and how it helps real people. His sentences are simple. His grammar is not perfect. But his voice is strong, because he believes in the idea.",
+    "On Friday, Kevin stands in front of the clients without any paper. He makes a few small mistakes, and nobody cares. At the end, the clients ask many questions and smile. Kevin realizes that good communication is not about perfect English. It is about a clear message and real feeling."
+   ],
+   "vocab": [
+    {
+     "phrase": "one big fear",
+     "meaning": "một nỗi sợ lớn",
+     "example": "He has one big fear: speaking in public."
+    },
+    {
+     "phrase": "give a presentation",
+     "meaning": "thuyết trình",
+     "example": "He must give a presentation on Friday."
+    },
+    {
+     "phrase": "out loud",
+     "meaning": "thành tiếng",
+     "example": "He reads his speech out loud."
+    },
+    {
+     "phrase": "his voice shakes",
+     "meaning": "giọng anh ấy run run",
+     "example": "When he is nervous, his voice shakes."
+    },
+    {
+     "phrase": "forgets his place",
+     "meaning": "quên mất mình đang đọc tới đâu",
+     "example": "He reads too fast and forgets his place."
+    },
+    {
+     "phrase": "put the paper down",
+     "meaning": "đặt tờ giấy xuống",
+     "example": "Put the paper down and just talk."
+    },
+    {
+     "phrase": "believes in the idea",
+     "meaning": "tin vào ý tưởng",
+     "example": "His voice is strong because he believes in the idea."
+    },
+    {
+     "phrase": "a clear message",
+     "meaning": "một thông điệp rõ ràng",
+     "example": "Good communication is about a clear message."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "Kevin has to give a presentation to one thousand penguins."
+    },
+    {
+     "type": "question",
+     "text": "Who does Kevin give a presentation to?",
+     "answer": "To one thousand penguins.",
+     "keywords": [
+      [
+       "penguin",
+       "penguins"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How many penguins are there?",
+     "answer": "One thousand.",
+     "keywords": [
+      [
+       "thousand",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Kevin is so nervous that his knees are shaking like jelly."
+    },
+    {
+     "type": "question",
+     "text": "Is Kevin calm?",
+     "answer": "No, he isn't. He's very nervous.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "nervous"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "What are his knees shaking like?",
+     "answer": "Like jelly.",
+     "keywords": [
+      [
+       "jelly"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "He writes his speech on a piece of paper that is fifty meters long."
+    },
+    {
+     "type": "question",
+     "text": "How long is the paper?",
+     "answer": "Fifty meters long.",
+     "keywords": [
+      [
+       "fifty",
+       "50"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Suddenly, a strong wind blows the paper into the sea."
+    },
+    {
+     "type": "question",
+     "text": "What happens to the paper?",
+     "answer": "The wind blows it into the sea.",
+     "keywords": [
+      [
+       "sea",
+       "ocean",
+       "wind",
+       "water"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does Kevin still have his paper?",
+     "answer": "No, he doesn't. The wind blows it into the sea.",
+     "keywords": [
+      [
+       "no",
+       "not"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Kevin has no choice. He speaks from his heart."
+    },
+    {
+     "type": "question",
+     "text": "Does Kevin read from paper?",
+     "answer": "No, he doesn't. He speaks from his heart.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "heart"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "The penguins love his speech. They clap their wings for twenty minutes."
+    },
+    {
+     "type": "question",
+     "text": "Do the penguins hate the speech?",
+     "answer": "No, they don't. They love it.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "love"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "How long do the penguins clap?",
+     "answer": "For twenty minutes.",
+     "keywords": [
+      [
+       "twenty",
+       "20"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Now Kevin gives presentations every week, but only to penguins."
+    },
+    {
+     "type": "question",
+     "text": "Who does Kevin give presentations to now?",
+     "answer": "Only to penguins.",
+     "keywords": [
+      [
+       "penguin",
+       "penguins"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "Trang kể lại",
+    "tense": "Quá khứ, góc nhìn người quản lý",
+    "paragraphs": [
+     "Last month, my team member Kevin had to give a presentation to clients from Australia. Kevin was smart and hardworking, but he was afraid of speaking English in front of people.",
+     "For three days, he wrote every word of his speech on paper and read it again and again. On Wednesday, I found him in an empty meeting room, staring at his notes. His voice was shaking. I told him that the clients did not want a perfect speech. They wanted to understand his idea.",
+     "So he put the paper down and talked to me about the project. His sentences were simple, and his grammar was not perfect, but his voice was strong. On Friday, he spoke without any paper. He made a few small mistakes, and nobody cared. The clients asked many questions and smiled. I was very proud of him."
+    ]
+   },
+   "speakPrompts": [
+    "Tell me about your job or your studies.",
+    "What makes you nervous when you speak English?",
+    "Explain one project you believe in."
+   ]
+  },
+  {
+   "id": "soup",
+   "title": "Grandma's Recipe",
+   "titleVi": "Công thức của bà",
+   "level": 2,
+   "summaryVi": "Hoa nhớ nhà nên gọi bà để học nấu canh gà. Nồi thứ ba mới đúng vị tuổi thơ, và giờ chủ nhật nào cô cũng nấu mời bạn bè.",
+   "paragraphs": [
+    "When Hoa was a child, she spent every summer at her grandmother's house in the countryside. Every Sunday, her grandmother cooked a big pot of chicken soup with ginger and green onions. The whole house smelled warm and sweet.",
+    "Hoa always asked, \"Grandma, how do you make it?\" And her grandmother always answered with a smile, \"A little of this, a little of that, and a lot of love.\"",
+    "Years later, Hoa moved to a big city for work. She was busy and often lonely. One cold evening, she felt homesick, so she called her grandmother. \"Grandma, please teach me your soup,\" she said.",
+    "This time, her grandmother explained every step. Hoa wrote everything down. She bought fresh chicken, ginger, onions, and rice at the market. She cooked slowly, tasting the soup again and again.",
+    "The first pot was too salty. The second pot was too plain. But the third pot tasted exactly like her childhood. Hoa closed her eyes and smiled. Now she cooks the soup every Sunday and invites her friends from work. Her apartment smells warm and sweet, just like her grandmother's house."
+   ],
+   "vocab": [
+    {
+     "phrase": "in the countryside",
+     "meaning": "ở vùng quê",
+     "example": "Her grandmother's house is in the countryside."
+    },
+    {
+     "phrase": "a big pot of chicken soup",
+     "meaning": "một nồi canh gà lớn",
+     "example": "She cooked a big pot of chicken soup."
+    },
+    {
+     "phrase": "a little of this, a little of that",
+     "meaning": "một chút cái này, một chút cái kia",
+     "example": "A little of this, a little of that, and a lot of love."
+    },
+    {
+     "phrase": "felt homesick",
+     "meaning": "thấy nhớ nhà",
+     "example": "One cold evening, she felt homesick."
+    },
+    {
+     "phrase": "explained every step",
+     "meaning": "giải thích từng bước",
+     "example": "This time, her grandmother explained every step."
+    },
+    {
+     "phrase": "too salty",
+     "meaning": "mặn quá",
+     "example": "The first pot was too salty."
+    },
+    {
+     "phrase": "too plain",
+     "meaning": "nhạt quá",
+     "example": "The second pot was too plain."
+    },
+    {
+     "phrase": "tasted exactly like her childhood",
+     "meaning": "có vị y hệt tuổi thơ",
+     "example": "The third pot tasted exactly like her childhood."
+    }
+   ],
+   "miniStory": [
+    {
+     "type": "statement",
+     "text": "Hoa's grandmother makes the best soup in the world."
+    },
+    {
+     "type": "question",
+     "text": "Who makes the best soup in the world?",
+     "answer": "Hoa's grandmother.",
+     "keywords": [
+      [
+       "grandmother",
+       "grandma"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does she make the worst soup?",
+     "answer": "No, she doesn't. She makes the best soup in the world.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "best"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Her soup is so delicious that people fly from Paris to eat it."
+    },
+    {
+     "type": "question",
+     "text": "Where do people fly from?",
+     "answer": "From Paris.",
+     "keywords": [
+      [
+       "paris"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Why do they fly from Paris?",
+     "answer": "To eat her soup.",
+     "keywords": [
+      [
+       "soup",
+       "eat"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "The secret ingredient is a magic banana."
+    },
+    {
+     "type": "question",
+     "text": "What is the secret ingredient?",
+     "answer": "A magic banana.",
+     "keywords": [
+      [
+       "banana"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the secret ingredient an apple?",
+     "answer": "No, it isn't. It's a magic banana.",
+     "keywords": [
+      [
+       "no",
+       "not",
+       "banana"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "One day, a cat steals the magic banana."
+    },
+    {
+     "type": "question",
+     "text": "Who steals the banana?",
+     "answer": "A cat.",
+     "keywords": [
+      [
+       "cat"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Without the banana, the soup tastes like old socks."
+    },
+    {
+     "type": "question",
+     "text": "What does the soup taste like?",
+     "answer": "Like old socks.",
+     "keywords": [
+      [
+       "sock",
+       "socks"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Is the soup delicious now?",
+     "answer": "No, it isn't. It tastes like old socks.",
+     "keywords": [
+      [
+       "no",
+       "not"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Hoa finds the cat and trades the banana for a fish."
+    },
+    {
+     "type": "question",
+     "text": "What does Hoa give the cat?",
+     "answer": "A fish.",
+     "keywords": [
+      [
+       "fish"
+      ]
+     ]
+    },
+    {
+     "type": "question",
+     "text": "Does Hoa get the banana back?",
+     "answer": "Yes, she does.",
+     "keywords": [
+      [
+       "yes",
+       "yeah",
+       "does"
+      ]
+     ]
+    },
+    {
+     "type": "statement",
+     "text": "Now the soup is delicious again, and the cat comes every Sunday for fish."
+    },
+    {
+     "type": "question",
+     "text": "When does the cat come?",
+     "answer": "Every Sunday.",
+     "keywords": [
+      [
+       "sunday"
+      ]
+     ]
+    }
+   ],
+   "pov": {
+    "title": "Hoa ngày nhỏ",
+    "tense": "Hiện tại, ngôi thứ ba",
+    "paragraphs": [
+     "Hoa is a child, and she spends every summer at her grandmother's house in the countryside. Every Sunday, her grandmother cooks a big pot of chicken soup with ginger and green onions. The whole house smells warm and sweet.",
+     "Hoa always asks how to make it, and her grandmother always says, \"A little of this, a little of that, and a lot of love.\"",
+     "Years later, Hoa lives in a big city. She is busy and often lonely. One cold evening, she feels homesick and calls her grandmother. This time, her grandmother explains every step, and Hoa writes everything down. The first pot is too salty. The second pot is too plain. But the third pot tastes exactly like her childhood. Now Hoa cooks the soup every Sunday for her friends."
+    ]
+   },
+   "speakPrompts": [
+    "What food reminds you of your childhood?",
+    "Who taught you to cook?",
+    "Describe a family tradition you love."
+   ]
+  }
+ ]
+}

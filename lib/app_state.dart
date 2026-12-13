@@ -1,0 +1,241 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'logic/srs.dart';
+import 'logic/text_tools.dart';
+import 'models/lesson.dart';
+import 'models/progress.dart';
+import 'services/speech.dart';
+
+/// Activity ids used for the daily plan.
+class Act {
+  static const peak = 'peak';
+  static const listen = 'listen';
+  static const mini = 'mini';
+  static const pov = 'pov';
+  static const shadow = 'shadow';
+  static const dict = 'dict';
+  static const review = 'review';
+  static const talk = 'talk';
+}
+
+class AppState extends ChangeNotifier {
+  AppState({
+    required this.voice,
+    required this.ear,
+    required this.lessons,
+    Progress? progress,
+  }) : progress = progress ?? Progress();
+
+  static const _key = 'deepspeak_progress_v1';
+
+  final Voice voice;
+  final Ear ear;
+  final List<Lesson> lessons;
+  final Progress progress;
+
+  static Future<List<Lesson>> loadLessons(AssetBundle bundle) async {
+    final raw = await bundle.loadString('assets/lessons.json');
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    return [
+      for (final l in (j['lessons'] as List).cast<Map<String, dynamic>>())
+        Lesson.fromJson(l),
+    ];
+  }
+
+  static Future<Progress> loadProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_key);
+    if (raw == null) return Progress();
+    try {
+      return Progress.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return Progress();
+    }
+  }
+
+  Future<void> save() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_key, jsonEncode(progress.toJson()));
+  }
+
+  void changed() {
+    notifyListeners();
+    save();
+  }
+
+  Settings get settings => progress.settings;
+
+  Lesson get currentLesson {
+    final id = progress.currentLessonId;
+    return lessons.firstWhere((l) => l.id == id, orElse: () => lessons.first);
+  }
+
+  Lesson lessonById(String id) =>
+      lessons.firstWhere((l) => l.id == id, orElse: () => lessons.first);
+
+  void setCurrent(Lesson l) {
+    progress.currentLessonId = l.id;
+    changed();
+  }
+
+  Future<void> applyVoiceSettings() =>
+      voice.configure(accent: settings.accent, pitch: settings.pitch);
+
+  void addSeconds(int s) {
+    if (s <= 0) return;
+    final k = dayKey(DateTime.now());
+    progress.dailySeconds[k] =
+        (progress.dailySeconds[k] ?? 0) + s.clamp(0, 1800);
+    changed();
+  }
+
+  void markActivity(String act) {
+    final k = dayKey(DateTime.now());
+    progress.dailyActivities.putIfAbsent(k, () => {}).add(act);
+    changed();
+  }
+
+  bool doneToday(String act) =>
+      progress.activitiesOn(DateTime.now()).contains(act);
+
+  void recordListen(Lesson l, {bool pov = false}) {
+    final lp = progress.lesson(l.id);
+    if (pov) {
+      lp.povListens++;
+    } else {
+      lp.listens++;
+      lp.listenDays.add(dayKey(DateTime.now()));
+    }
+    markActivity(pov ? Act.pov : Act.listen);
+  }
+
+  void record(ScoreEntry e) {
+    progress.history.add(e);
+    if (progress.history.length > 3000) {
+      progress.history.removeRange(0, progress.history.length - 3000);
+    }
+    final lp = progress.lesson(e.lessonId);
+    switch (e.kind) {
+      case 'read':
+        if (e.value > lp.readBest) lp.readBest = e.value;
+        markActivity(Act.shadow);
+      case 'dict':
+      case 'repeat':
+        if (e.value > lp.dictBest) lp.dictBest = e.value;
+        markActivity(Act.dict);
+      case 'mini':
+        if (e.value > lp.miniBest) lp.miniBest = e.value;
+        markActivity(Act.mini);
+      case 'talk':
+        markActivity(Act.talk);
+    }
+    changed();
+  }
+
+  /// Puts a lesson's phrases into spaced review (once).
+  void addVocabCards(Lesson l) {
+    var added = false;
+    for (final v in l.vocab) {
+      final id = 'v:${l.id}:${v.phrase}';
+      if (progress.cards.containsKey(id)) continue;
+      progress.cards[id] = SrsCard(
+        id: id,
+        kind: 'vocab',
+        front: v.meaning,
+        back: v.phrase,
+        example: v.example,
+        lessonId: l.id,
+      );
+      added = true;
+    }
+    if (added) changed();
+  }
+
+  /// Words the learner struggled to say become pronunciation cards.
+  void addPronCards(Iterable<String> words, String lessonId) {
+    var added = false;
+    for (final w in words) {
+      if (w.length < 3) continue;
+      final id = 'p:$w';
+      if (progress.cards.containsKey(id)) {
+        // Struggled again: bring it back sooner.
+        progress.cards[id]!.due = DateTime.now();
+        continue;
+      }
+      progress.cards[id] = SrsCard(
+        id: id,
+        kind: 'pron',
+        front: w,
+        back: w,
+        lessonId: lessonId,
+      );
+      added = true;
+    }
+    if (added) changed();
+  }
+
+  List<SrsCard> dueCards() {
+    final now = DateTime.now();
+    final list = progress.cards.values.where((c) => c.isDue(now)).toList()
+      ..sort((a, b) => a.due.compareTo(b.due));
+    return list;
+  }
+
+  void grade(SrsCard c, Grade g) {
+    review(c, g, DateTime.now());
+    markActivity(Act.review);
+  }
+
+  void resetAll() {
+    final s = progress.settings;
+    progress
+      ..lessons.clear()
+      ..history.clear()
+      ..dailySeconds.clear()
+      ..dailyActivities.clear()
+      ..cards.clear()
+      ..currentLessonId = null
+      ..dictationSpeed = 0.8;
+    progress.settings = s;
+    changed();
+  }
+}
+
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
+
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
+  static AppState read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
+
+/// Adds time spent on a practice screen to today's minutes.
+mixin PracticeClock<T extends StatefulWidget> on State<T> {
+  final DateTime _openedAt = DateTime.now();
+  AppState? _app;
+
+  /// The app state, safe to use in [dispose].
+  AppState get appState => _app!;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _app ??= AppScope.read(context);
+  }
+
+  @override
+  void dispose() {
+    final secs = DateTime.now().difference(_openedAt).inSeconds;
+    final app = _app;
+    // Notify after the tree has finished unmounting this screen.
+    if (app != null) scheduleMicrotask(() => app.addSeconds(secs));
+    super.dispose();
+  }
+}
