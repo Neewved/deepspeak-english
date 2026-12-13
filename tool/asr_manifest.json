@@ -1,0 +1,3082 @@
+[
+{
+"id": "aj-original-day-of-the-dead:1-day-of-the-dead-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.1%20day_of_the_dead_lessons/1%20Day%20of%20the%20Dead%20Audio.mp3",
+"seconds": 82,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-original-day-of-the-dead:2-day-of-the-dead-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.1%20day_of_the_dead_lessons/2%20Day%20of%20the%20Dead%20Vocab.mp3",
+"seconds": 589,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-original-day-of-the-dead:3-day-of-the-dead-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.1%20day_of_the_dead_lessons/3%20Day%20of%20the%20Dead%20MS.mp3",
+"seconds": 2187,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-a-kiss:1-a-kiss-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.2%20a_kiss/1%20A%20Kiss%20Audio.mp3",
+"seconds": 84,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-a-kiss:2-a-kiss-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.2%20a_kiss/2%20A%20Kiss%20Vocab.mp3",
+"seconds": 563,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-a-kiss:3-a-kiss-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.2%20a_kiss/3%20A%20Kiss%20MS-A.mp3",
+"seconds": 757,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-original-a-kiss:4-a-kiss-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.2%20a_kiss/4%20A%20Kiss%20MS-B.mp3",
+"seconds": 910,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-original-bubba-s-food:1-bubba-s-food-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.3%20bubba_s_food_lessons/Bubba_s%20Food%20Lessons/1%20Bubba_s%20Food%20Audio.mp3",
+"seconds": 109,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-original-bubba-s-food:2-bubba-s-food-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.3%20bubba_s_food_lessons/Bubba_s%20Food%20Lessons/2%20Bubba_s%20Food%20Vocab.mp3",
+"seconds": 794,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-original-bubba-s-food:3-bubba-s-food-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.3%20bubba_s_food_lessons/Bubba_s%20Food%20Lessons/3%20Bubba_s%20Food%20MS-A.mp3",
+"seconds": 903,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-original-bubba-s-food:4-bubba-s-food-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.3%20bubba_s_food_lessons/Bubba_s%20Food%20Lessons/4%20Bubba_s%20Food%20MS-B.mp3",
+"seconds": 829,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-bubba-s-food:5-bubba-s-food-ms-c",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.3%20bubba_s_food_lessons/Bubba_s%20Food%20Lessons/5%20Bubba_s%20Food%20MS-C.mp3",
+"seconds": 912,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-changed:1-changed-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.4%20changed/1%20Changed%20Audio.mp3",
+"seconds": 61,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-original-changed:2-changed-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.4%20changed/2%20Changed%20Vocab.mp3",
+"seconds": 884,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-changed:3-changed-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.4%20changed/3%20Changed%20MS-A.mp3",
+"seconds": 946,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-original-changed:4-changed-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.4%20changed/4%20Changed%20MS-B.mp3",
+"seconds": 942,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-original-drag:1-drag-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.5%20drag/1%20Drag%20Audio.mp3",
+"seconds": 142,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-original-drag:2-drag-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.5%20drag/2%20Drag%20Vocab.mp3",
+"seconds": 927,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-original-drag:3-drag-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.5%20drag/3%20Drag%20MS-A.mp3",
+"seconds": 936,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-original-drag:4-drag-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.5%20drag/4%20Drag%20MS-B.mp3",
+"seconds": 936,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-original-intimacy:1-intimacy-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.6%20intimacy/1%20Intimacy%20Audio.mp3",
+"seconds": 123,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-intimacy:2-intimacy-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.6%20intimacy/2%20Intimacy%20Vocab.mp3",
+"seconds": 874,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-original-intimacy:3-intimacy-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.6%20intimacy/3%20Intimacy%20MS-A.mp3",
+"seconds": 912,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-original-intimacy:4-intimacy-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.6%20intimacy/4%20Intimacy%20MS-B.mp3",
+"seconds": 952,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-original-secret-love:1-secret-love-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.7%20secret_love/1%20Secret%20Love%20Audio.mp3",
+"seconds": 109,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-original-secret-love:2-secret-love-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.7%20secret_love/2%20Secret%20Love%20Vocab.mp3",
+"seconds": 846,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-original-secret-love:3-secret-love-ms-a",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.7%20secret_love/3%20Secret%20Love%20MS-A.mp3",
+"seconds": 904,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-secret-love:4-secret-love-ms-b",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/1.7%20secret_love/4%20Secret%20Love%20MS-B.mp3",
+"seconds": 924,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-bad-choices:1-bad-choices-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.1%20bad_choices/Bad%20Choices/1%20Bad%20Choices%20Audio.mp3",
+"seconds": 188,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-bad-choices:2-bad-choices-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.1%20bad_choices/Bad%20Choices/2%20Bad%20Choices%20Vocab.mp3",
+"seconds": 982,
+"model": "base.en",
+"shard": 1
+},
+{
+"id": "aj-original-bad-choices:3-bad-choices-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.1%20bad_choices/Bad%20Choices/3%20Bad%20Choices%20MS.mp3",
+"seconds": 974,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-bad-choices:4-bad-choices-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.1%20bad_choices/Bad%20Choices/4%20Bad%20Choices%20Commentary.mp3",
+"seconds": 569,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-original-bad-choices:5-bad-choices-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.1%20bad_choices/Bad%20Choices/5%20Bad%20Choices%20POV.mp3",
+"seconds": 530,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-original-double-standard:1-double-standard-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.2%20double_standard/Double%20Standard/1%20Double%20Standard%20Audio.mp3",
+"seconds": 148,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-original-double-standard:2-double-standard-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.2%20double_standard/Double%20Standard/2%20Double%20Standard%20Vocab.mp3",
+"seconds": 959,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-original-double-standard:4-double-standard-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.2%20double_standard/Double%20Standard/4%20Double%20Standard%20MS.mp3",
+"seconds": 894,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-original-double-standard:3-double-standard-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.2%20double_standard/Double%20Standard/3%20Double%20Standard%20Commentary.mp3",
+"seconds": 453,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-original-double-standard:5-double-standard-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.2%20double_standard/Double%20Standard/5%20Double%20Standard%20POV.mp3",
+"seconds": 349,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-original-greek-family:1-greek-family-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.3%20greek_family/Greek%20Family/1%20Greek%20Family%20Audio.mp3",
+"seconds": 70,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-original-greek-family:2-greek-family-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.3%20greek_family/Greek%20Family/2%20Greek%20Family%20Vocab.mp3",
+"seconds": 631,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-greek-family:4-greek-family-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.3%20greek_family/Greek%20Family/4%20Greek%20Family%20MS.mp3",
+"seconds": 902,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-original-greek-family:3-greek-family-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.3%20greek_family/Greek%20Family/3%20Greek%20Family%20Commentary.mp3",
+"seconds": 722,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-original-greek-family:5-greek-family-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.3%20greek_family/Greek%20Family/5%20Greek%20Family%20POV.mp3",
+"seconds": 318,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-longtime-affair:1-longtime-affair-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.4%20longtime_affair/Longtime%20Affair/1%20Longtime%20Affair%20Audio.mp3",
+"seconds": 72,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-original-longtime-affair:2-longtime-affair-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.4%20longtime_affair/Longtime%20Affair/2%20Longtime%20Affair%20Vocab.mp3",
+"seconds": 907,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-longtime-affair:4-longtime-affair-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.4%20longtime_affair/Longtime%20Affair/4%20Longtime%20Affair%20MS.mp3",
+"seconds": 962,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-original-longtime-affair:3-longtime-affair-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.4%20longtime_affair/Longtime%20Affair/3%20Longtime%20Affair%20Commentary.mp3",
+"seconds": 959,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-original-longtime-affair:5-longtime-affair-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.4%20longtime_affair/Longtime%20Affair/5%20Longtime%20Affair%20POV.mp3",
+"seconds": 492,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-lost-custody:1-lost-custody-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.5%20lost_custody/Lost%20Custody/1%20Lost%20Custody%20Audio.mp3",
+"seconds": 61,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-original-lost-custody:2-lost-custody-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.5%20lost_custody/Lost%20Custody/2%20Lost%20Custody%20Vocab.mp3",
+"seconds": 511,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-original-lost-custody:4-lost-custody-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.5%20lost_custody/Lost%20Custody/4%20Lost%20Custody%20MS.mp3",
+"seconds": 1024,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-lost-custody:3-lost-custody-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.5%20lost_custody/Lost%20Custody/3%20Lost%20Custody%20Commentary.mp3",
+"seconds": 925,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-lost-custody:5-lost-custody-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.5%20lost_custody/Lost%20Custody/5%20Lost%20Custody%20POV.mp3",
+"seconds": 398,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-original-meddling-motherinlaw:1-meddling-mother-in-law",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.6%20meddling_motherinlaw/Meddling%20MotherInLaw/1%20Meddling%20Mother-In-Law.mp3",
+"seconds": 67,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-original-meddling-motherinlaw:2-meddling-mother-in-law-comm",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.6%20meddling_motherinlaw/Meddling%20MotherInLaw/2%20Meddling%20Mother-In-Law%20Comm.mp3",
+"seconds": 770,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-original-meddling-motherinlaw:3-meddling-mother-in-law-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.6%20meddling_motherinlaw/Meddling%20MotherInLaw/3%20Meddling%20Mother-In-Law%20MS.mp3",
+"seconds": 812,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-meddling-motherinlaw:4-meddling-mother-in-law-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.6%20meddling_motherinlaw/Meddling%20MotherInLaw/4%20Meddling%20Mother-In-Law%20POV.mp3",
+"seconds": 523,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-original-nudist:nudist-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.7%20nudist/Nudist/Nudist%20Audio.mp3",
+"seconds": 80,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-original-nudist:nudist-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.7%20nudist/Nudist/Nudist%20Vocab.mp3",
+"seconds": 616,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-original-nudist:nudist-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.7%20nudist/Nudist/Nudist%20MS.mp3",
+"seconds": 910,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-original-nudist:nudist-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.7%20nudist/Nudist/Nudist%20Commentary.mp3",
+"seconds": 629,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-original-nudist:nudist-pov-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.7%20nudist/Nudist/Nudist%20POV-MS.mp3",
+"seconds": 315,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-original-obsessive-behavior:obsessive-behavior-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.8%20obsessive_behavior/Obsessive%20Behavior/Obsessive%20Behavior%20Audio.mp3",
+"seconds": 48,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-original-obsessive-behavior:obsessive-behavior-comment",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.8%20obsessive_behavior/Obsessive%20Behavior/Obsessive%20Behavior%20Comment.mp3",
+"seconds": 858,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-original-obsessive-behavior:obsessive-behavior-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.8%20obsessive_behavior/Obsessive%20Behavior/Obsessive%20Behavior%20Vocab.mp3",
+"seconds": 652,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-original-obsessive-behavior:obsessive-behavior-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.8%20obsessive_behavior/Obsessive%20Behavior/Obsessive%20Behavior%20MS.mp3",
+"seconds": 832,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-original-obsessive-behavior:obsessive-behavior-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/2.8%20obsessive_behavior/Obsessive%20Behavior/Obsessive%20Behavior%20POV.mp3",
+"seconds": 414,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-original-cafe-puccini:1-cafe-puccini",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.1%20cafe_puccini/Cafe%20Puccini/1%20Cafe%20Puccini.mp3",
+"seconds": 194,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-original-cafe-puccini:2-cafe-puccini-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.1%20cafe_puccini/Cafe%20Puccini/2%20Cafe%20Puccini%20Vocab.mp3",
+"seconds": 595,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-original-cafe-puccini:3-cafe-puccini-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.1%20cafe_puccini/Cafe%20Puccini/3%20Cafe%20Puccini%20Mini-Story.mp3",
+"seconds": 732,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-original-disobedience:1-disobedience",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.2%20disobedience/Disobedience/1%20Disobedience.mp3",
+"seconds": 259,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-original-disobedience:2-disobedience-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.2%20disobedience/Disobedience/2%20Disobedience-Vocab.mp3",
+"seconds": 651,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-disobedience:3-disobedience-ministory",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.2%20disobedience/Disobedience/3%20Disobedience-Ministory.mp3",
+"seconds": 718,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-original-emotionally-intel-husbands:eiq-husbands-article",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.3%20emotionally_intel_husbands/Emotionally%20Intel%20Husbands/EIQ%20Husbands%20Article.mp3",
+"seconds": 225,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-original-emotionally-intel-husbands:eiq-husbands-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.3%20emotionally_intel_husbands/Emotionally%20Intel%20Husbands/EIQ%20Husbands%20Vocab.mp3",
+"seconds": 878,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-emotionally-intel-husbands:eiq-husbands-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.3%20emotionally_intel_husbands/Emotionally%20Intel%20Husbands/EIQ%20Husbands%20MS.mp3",
+"seconds": 885,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-original-emotionally-intel-husbands:eiq-husbands-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.3%20emotionally_intel_husbands/Emotionally%20Intel%20Husbands/EIQ%20Husbands%20Commentary.mp3",
+"seconds": 741,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-emotionally-intel-husbands:eiq-husbands-ms-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.3%20emotionally_intel_husbands/Emotionally%20Intel%20Husbands/EIQ%20Husbands%20MS-POV.mp3",
+"seconds": 511,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-original-first-battle:first-battle-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.4%20first_battle/First%20Battle/First%20Battle%20Audio.mp3",
+"seconds": 342,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-original-first-battle:first-battle-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.4%20first_battle/First%20Battle/First%20Battle%20Vocab.mp3",
+"seconds": 909,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-original-first-battle:first-battle-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.4%20first_battle/First%20Battle/First%20Battle%20MS.mp3",
+"seconds": 961,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-first-battle:first-battle-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.4%20first_battle/First%20Battle/First%20Battle%20Commentary.mp3",
+"seconds": 515,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-original-first-battle:first-battle-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.4%20first_battle/First%20Battle/First%20Battle%20POV.mp3",
+"seconds": 408,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-original-jack-kerouac:jack-kerouac",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.5%20jack_kerouac_lessons/Jack%20Kerouac/Jack%20Kerouac.mp3",
+"seconds": 302,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-original-jack-kerouac:jack-kerouac-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.5%20jack_kerouac_lessons/Jack%20Kerouac/Jack%20Kerouac%20Vocab.mp3",
+"seconds": 796,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-original-jack-kerouac:jack-kerouac-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.5%20jack_kerouac_lessons/Jack%20Kerouac/Jack%20Kerouac%20Mini-Story.mp3",
+"seconds": 825,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-lifestyle-diseases:lifestyle-diseases-ministor",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.6%20lifestyle_diseases_lessons/Lifestyle%20Diseases/Lifestyle%20Diseases%20Ministor.mp3",
+"seconds": 772,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-original-lifestyle-diseases:lifestyle-diseases",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.6%20lifestyle_diseases_lessons/Lifestyle%20Diseases/Lifestyle%20Diseases.mp3",
+"seconds": 193,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-original-lifestyle-diseases:lifestyle-diseases-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.6%20lifestyle_diseases_lessons/Lifestyle%20Diseases/Lifestyle%20Diseases-Vocab.mp3",
+"seconds": 680,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-the-role-of-media-1:media-1-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.7%20the%20role%20of%20media_1/Media%201/Media%201%20Audio.mp3",
+"seconds": 114,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-original-the-role-of-media-1:media-1-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.7%20the%20role%20of%20media_1/Media%201/Media%201%20Vocab.mp3",
+"seconds": 775,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-the-role-of-media-1:media-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.7%20the%20role%20of%20media_1/Media%201/Media%201%20MS.mp3",
+"seconds": 1009,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-original-the-role-of-media-1:media-1-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.7%20the%20role%20of%20media_1/Media%201/Media%201%20Commentary.mp3",
+"seconds": 780,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-original-the-role-of-media-1:media-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.7%20the%20role%20of%20media_1/Media%201/Media%201%20POV.mp3",
+"seconds": 486,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-the-role-of-media-2:role-of-media-2-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.8%20the%20role%20of%20media_2/Media%202/Role%20of%20Media%202%20Audio.mp3",
+"seconds": 191,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-original-the-role-of-media-2:role-of-media-2-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.8%20the%20role%20of%20media_2/Media%202/Role%20of%20Media%202%20Vocab.mp3",
+"seconds": 774,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-original-the-role-of-media-2:role-of-media-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.8%20the%20role%20of%20media_2/Media%202/Role%20of%20Media%202%20MS.mp3",
+"seconds": 1016,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-the-role-of-media-2:role-of-media-2-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.8%20the%20role%20of%20media_2/Media%202/Role%20of%20Media%202%20Commentary.mp3",
+"seconds": 866,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-original-the-role-of-media-2:role-of-media-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.8%20the%20role%20of%20media_2/Media%202/Role%20of%20Media%202%20POV.mp3",
+"seconds": 470,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-original-mind-maps:mind-maps",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.9%20mind_maps/Mind%20Maps/Mind%20Maps.mp3",
+"seconds": 206,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-original-mind-maps:mind-maps-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.9%20mind_maps/Mind%20Maps/Mind%20Maps%20Vocab.mp3",
+"seconds": 683,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-original-mind-maps:mind-maps-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.9%20mind_maps/Mind%20Maps/Mind%20Maps%20Mini-Story.mp3",
+"seconds": 830,
+"model": "base.en",
+"shard": 1
+},
+{
+"id": "aj-original-mind-maps:mind-maps-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.9%20mind_maps/Mind%20Maps/Mind%20Maps%20Commentary.mp3",
+"seconds": 581,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-microsoft-censorship:ms-censorship",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.10%20microsoft_censorship/MS%20Censorship/MS%20Censorship.mp3",
+"seconds": 162,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-original-microsoft-censorship:ms-censorship-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.10%20microsoft_censorship/MS%20Censorship/MS%20Censorship%20Vocab.mp3",
+"seconds": 802,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-original-microsoft-censorship:ms-censorship-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.10%20microsoft_censorship/MS%20Censorship/MS%20Censorship%20Mini-Story.mp3",
+"seconds": 922,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-original-microsoft-censorship:ms-censorship-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.10%20microsoft_censorship/MS%20Censorship/MS%20Censorship%20Commentary.mp3",
+"seconds": 607,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-original-neo-bedouins:neo-bedouins-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.11%20neo-bedouins/Neo-Bedouins/Neo-Bedouins%20Audio.mp3",
+"seconds": 290,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-original-neo-bedouins:neo-bedouins-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.11%20neo-bedouins/Neo-Bedouins/Neo-Bedouins%20Vocab.mp3",
+"seconds": 975,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-original-neo-bedouins:neo-bedouins-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.11%20neo-bedouins/Neo-Bedouins/Neo-Bedouins%20MS.mp3",
+"seconds": 999,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-original-neo-bedouins:neo-bedouins-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.11%20neo-bedouins/Neo-Bedouins/Neo-Bedouins%20Commentary.mp3",
+"seconds": 884,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-original-neo-bedouins:neo-bedouins-pov-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.11%20neo-bedouins/Neo-Bedouins/Neo-Bedouins%20POV-MS.mp3",
+"seconds": 367,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-original-new-year-s-resolutions:new-year-s-resolutions",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.12%20new_year_s_resolutions/New%20Year_s%20Resolutions/New%20Year_s%20Resolutions.mp3",
+"seconds": 163,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-original-new-year-s-resolutions:new-year-s-res-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.12%20new_year_s_resolutions/New%20Year_s%20Resolutions/New%20Year_s%20Res%20Vocab.mp3",
+"seconds": 792,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-original-new-year-s-resolutions:new-year-s-res-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.12%20new_year_s_resolutions/New%20Year_s%20Resolutions/New%20Year_s%20Res%20Mini-Story.mp3",
+"seconds": 788,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-original-no-belief:no-belief",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.13%20no_belief/No%20Belief/No%20Belief.mp3",
+"seconds": 309,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-no-belief:no-belief-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.13%20no_belief/No%20Belief/No%20Belief%20Vocab.mp3",
+"seconds": 918,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-original-no-belief:no-belief-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.13%20no_belief/No%20Belief/No%20Belief%20Mini%20Story.mp3",
+"seconds": 935,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-original-no-belief:no-belief-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.13%20no_belief/No%20Belief/No%20Belief%20Commentary.mp3",
+"seconds": 681,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-storytelling:storytelling",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.14%20storytelling/Storytelling/Storytelling.mp3",
+"seconds": 210,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-original-storytelling:storytelling-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.14%20storytelling/Storytelling/Storytelling-Vocab.mp3",
+"seconds": 569,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-storytelling:storytelling-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.14%20storytelling/Storytelling/Storytelling%20Mini-Story.mp3",
+"seconds": 724,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-original-thriving-on-chaos:thriving-on-chaos-comment",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.15%20thriving_on_chaos/Thriving%20On%20Chaos/Thriving%20On%20Chaos%20Comment.mp3",
+"seconds": 747,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-original-thriving-on-chaos:thriving-on-chaos",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.15%20thriving_on_chaos/Thriving%20On%20Chaos/Thriving%20On%20Chaos.mp3",
+"seconds": 422,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-original-thriving-on-chaos:thriving-on-chaos-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.15%20thriving_on_chaos/Thriving%20On%20Chaos/Thriving%20On%20Chaos%20Vocab.mp3",
+"seconds": 874,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-original-thriving-on-chaos:thriving-on-chaos-ministory",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.15%20thriving_on_chaos/Thriving%20On%20Chaos/Thriving%20On%20Chaos%20MiniStory.mp3",
+"seconds": 1046,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-original-tpr-listen-first:tpr-listen-first-comment",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.16%20tpr___listen_first/TPR%20_%20Listen%20First/TPR%20_%20Listen%20First%20Comment.mp3",
+"seconds": 954,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-original-tpr-listen-first:tpr-listen-first",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.16%20tpr___listen_first/TPR%20_%20Listen%20First/TPR%20_%20Listen%20First.mp3",
+"seconds": 346,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-original-tpr-listen-first:tpr-listen-first-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.16%20tpr___listen_first/TPR%20_%20Listen%20First/TPR%20_%20Listen%20First%20Vocab.mp3",
+"seconds": 810,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-original-tpr-listen-first:tpr-listen-first-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.16%20tpr___listen_first/TPR%20_%20Listen%20First/TPR%20_%20Listen%20First%20MS.mp3",
+"seconds": 962,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-original-tpr-listen-first:tpr-listen-first-ms-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.16%20tpr___listen_first/TPR%20_%20Listen%20First/TPR%20_%20Listen%20First%20MS-POV.mp3",
+"seconds": 628,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-our-universal-journey:our-universal-journey-mini",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.17%20Our%20universal_journey/Universal%20Journey/Our%20Universal%20Journey%20Mini-.mp3",
+"seconds": 692,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-original-our-universal-journey:our-universal-journey",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.17%20Our%20universal_journey/Universal%20Journey/Our%20Universal%20Journey.mp3",
+"seconds": 219,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-original-our-universal-journey:our-universal-journey-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.17%20Our%20universal_journey/Universal%20Journey/Our%20Universal%20Journey%20Vocab.mp3",
+"seconds": 750,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-original-validation:validation-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.18%20validation/Validation/Validation%20Audio.mp3",
+"seconds": 298,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-validation:validation-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.18%20validation/Validation/Validation-Vocab.mp3",
+"seconds": 752,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-validation:validation-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.18%20validation/Validation/Validation%20Mini-Story.mp3",
+"seconds": 772,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-original-vipassana:vipassana",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.19%20vipassana/Vipassana/Vipassana.mp3",
+"seconds": 236,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-original-vipassana:vipassana-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.19%20vipassana/Vipassana/Vipassana%20Vocab.mp3",
+"seconds": 694,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-vipassana:vipassana-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.19%20vipassana/Vipassana/Vipassana%20Mini-Story.mp3",
+"seconds": 868,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-original-vipassana:vipassana-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.19%20vipassana/Vipassana/Vipassana%20Commentary.mp3",
+"seconds": 482,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-original-worthy-goals:worthy-goals",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.20%20worthy_goals/Worthy%20Goals/Worthy%20Goals.mp3",
+"seconds": 287,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-original-worthy-goals:worthy-goals-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.20%20worthy_goals/Worthy%20Goals/Worthy%20Goals-Vocab.mp3",
+"seconds": 828,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-original-worthy-goals:worthy-goals-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/3.20%20worthy_goals/Worthy%20Goals/Worthy%20Goals%20MS.mp3",
+"seconds": 299,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-original-hitch-1:hitch-1",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.1%20hitch_1_lessons/Hitch%201%20Lessons/Hitch%201.mp3",
+"seconds": 142,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-original-hitch-1:hitch-1-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.1%20hitch_1_lessons/Hitch%201%20Lessons/Hitch%201%20Vocab.mp3",
+"seconds": 574,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-hitch-1:hitch-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.1%20hitch_1_lessons/Hitch%201%20Lessons/Hitch%201%20MS.mp3",
+"seconds": 973,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-original-hitch-1:hitch-1-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.1%20hitch_1_lessons/Hitch%201%20Lessons/Hitch%201%20Commentary.mp3",
+"seconds": 875,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-original-hitch-1:hitch-1-ms-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.1%20hitch_1_lessons/Hitch%201%20Lessons/Hitch%201%20MS-POV.mp3",
+"seconds": 408,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-original-hitch-2:hitch-2",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.2%20hitch_2_lessons/Hitch%202.mp3",
+"seconds": 192,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-original-hitch-2:hitch-2-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.2%20hitch_2_lessons/Hitch%202%20Vocab.mp3",
+"seconds": 770,
+"model": "base.en",
+"shard": 1
+},
+{
+"id": "aj-original-hitch-2:hitch-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.2%20hitch_2_lessons/Hitch%202%20MS.mp3",
+"seconds": 925,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-original-hitch-2:hitch-2-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.2%20hitch_2_lessons/Hitch%202%20Commentary.mp3",
+"seconds": 859,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-original-hitch-2:hitch-2-pov-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.2%20hitch_2_lessons/Hitch%202%20POV-MS.mp3",
+"seconds": 653,
+"model": "base.en",
+"shard": 1
+},
+{
+"id": "aj-original-hitch-3:hitch-3-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.3%20hitch_3_lessons/Hitch%203%20Audio.mp3",
+"seconds": 151,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-original-hitch-3:hitch-3-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.3%20hitch_3_lessons/Hitch%203%20Vocab.mp3",
+"seconds": 882,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-original-hitch-3:hitch-3-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.3%20hitch_3_lessons/Hitch%203%20MS.mp3",
+"seconds": 996,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-original-hitch-3:hitch-3-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.3%20hitch_3_lessons/Hitch%203%20Commentary.mp3",
+"seconds": 581,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-original-hitch-3:hitch-3-pov-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/1%20Original%20Effortless%20English%20Lessons/4.3%20hitch_3_lessons/Hitch%203%20POV-MS.mp3",
+"seconds": 519,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-real-earthquakes:earthquakes-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/1%20earthquakes/Earthquakes%20Conversation.mp3",
+"seconds": 368,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-earthquakes:earthquakes-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/1%20earthquakes/Earthquakes%20Vocabulary.mp3",
+"seconds": 1509,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-earthquakes:earthquakes-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/1%20earthquakes/Earthquakes%20MS.mp3",
+"seconds": 2215,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-real-earthquakes:earthquakes-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/1%20earthquakes/Earthquakes%20POV.mp3",
+"seconds": 501,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-real-trip-to-washington:trip-to-washington-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/2%20trip_to_washington/Trip%20To%20Washington%20Conversation.mp3",
+"seconds": 365,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-real-trip-to-washington:trip-to-washington-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/2%20trip_to_washington/Trip%20To%20Washington%20Vocabulary.mp3",
+"seconds": 1826,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-trip-to-washington:trip-to-washington-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/2%20trip_to_washington/Trip%20To%20Washington%20MS.mp3",
+"seconds": 2028,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-trip-to-washington:trip-to-washington-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/2%20trip_to_washington/Trip%20To%20Washington%20POV.mp3",
+"seconds": 444,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-the-wedding:the-wedding-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/3%20the_wedding/The%20Wedding%20Conversation.mp3",
+"seconds": 362,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-the-wedding:the-wedding-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/3%20the_wedding/The%20Wedding%20Vocabulary.mp3",
+"seconds": 1640,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-the-wedding:the-wedding-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/3%20the_wedding/The%20Wedding%20MS.mp3",
+"seconds": 2026,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-real-the-wedding:the-wedding-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/3%20the_wedding/The%20Wedding%20POV.mp3",
+"seconds": 470,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-real-grateful-dead:grateful-dead-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/4%20grateful_dead/Grateful%20Dead%20Conversation.mp3",
+"seconds": 336,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-real-grateful-dead:grateful-dead-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/4%20grateful_dead/Grateful%20Dead%20Vocabulary.mp3",
+"seconds": 1536,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-real-grateful-dead:grateful-dead-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/4%20grateful_dead/Grateful%20Dead%20MS.mp3",
+"seconds": 2011,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-grateful-dead:grateful-dead-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/4%20grateful_dead/Grateful%20Dead%20POV.mp3",
+"seconds": 419,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-grandmother:grandmother-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/5%20grandmother/Grandmother%20Conversation.mp3",
+"seconds": 289,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-real-grandmother:grandmother-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/5%20grandmother/Grandmother%20Vocabulary.mp3",
+"seconds": 1610,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-grandmother:grandmother-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/5%20grandmother/Grandmother%20MS.mp3",
+"seconds": 2451,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-real-grandmother:grandmother-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/5%20grandmother/Grandmother%20POV.mp3",
+"seconds": 352,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-real-hitchhiking-in-europe:hitchhiking-in-europe-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/6%20hitchhiking_in_europe/Hitchhiking%20In%20Europe%20Conversation.mp3",
+"seconds": 320,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-hitchhiking-in-europe:hitchhiking-in-europe-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/6%20hitchhiking_in_europe/Hitchhiking%20In%20Europe%20Vocabulary.mp3",
+"seconds": 1874,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-hitchhiking-in-europe:hitchhiking-in-europe-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/6%20hitchhiking_in_europe/Hitchhiking%20In%20Europe%20MS.mp3",
+"seconds": 2302,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-hitchhiking-in-europe:hitchhiking-in-europe-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/6%20hitchhiking_in_europe/Hitchhiking%20In%20Europe%20POV.mp3",
+"seconds": 368,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-moving-as-a-child-part-1:moving-as-a-child-part-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/7%20moving_as_a_child_part_1/Moving%20As%20A%20Child%20Part%201%20Conversation.mp3",
+"seconds": 200,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-real-moving-as-a-child-part-1:moving-as-a-child-part-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/7%20moving_as_a_child_part_1/Moving%20As%20A%20Child%20Part%201%20Vocabulary.mp3",
+"seconds": 1246,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-real-moving-as-a-child-part-1:moving-as-a-child-part-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/7%20moving_as_a_child_part_1/Moving%20As%20A%20Child%20Part%201%20MS.mp3",
+"seconds": 2119,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-moving-as-a-child-part-1:moving-as-a-child-part-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/7%20moving_as_a_child_part_1/Moving%20As%20A%20Child%20Part%201%20POV.mp3",
+"seconds": 454,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-real-moving-as-a-child-part-2:moving-as-a-child-part-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/8%20moving_as_a_child_part_2/Moving%20As%20A%20Child%20Part%202%20Conversation.mp3",
+"seconds": 345,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-moving-as-a-child-part-2:moving-as-a-child-part-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/8%20moving_as_a_child_part_2/Moving%20As%20A%20Child%20Part%202%20Vocabulary.mp3",
+"seconds": 1962,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-moving-as-a-child-part-2:moving-as-a-child-part-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/8%20moving_as_a_child_part_2/Moving%20As%20A%20Child%20Part%202%20MS.mp3",
+"seconds": 2724,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-moving-as-a-child-part-2:moving-as-a-child-part-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/8%20moving_as_a_child_part_2/Moving%20As%20A%20Child%20Part%202%20POV.mp3",
+"seconds": 369,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-real-parents:parents-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/9%20parents/Parents%20Conversation.mp3",
+"seconds": 305,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-parents:parents-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/9%20parents/Parents%20Vocabulary.mp3",
+"seconds": 1603,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-parents:parents-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/9%20parents/Parents%20MS.mp3",
+"seconds": 2277,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-parents:parents-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/9%20parents/Parents%20POV.mp3",
+"seconds": 420,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-real-burning-man:burning-man-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/10%20burning_man/Burning%20Man%20Conversation.mp3",
+"seconds": 337,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-burning-man:burning-man-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/10%20burning_man/Burning%20Man%20Vocabulary.mp3",
+"seconds": 1790,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-burning-man:burning-man-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/10%20burning_man/Burning%20Man%20MS.mp3",
+"seconds": 2288,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-ticket-on-the-train:ticket-on-the-train-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/11%20ticket_on_the_train/Ticket%20On%20The%20Train%20Conversation.mp3",
+"seconds": 329,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-real-ticket-on-the-train:ticket-on-the-train-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/11%20ticket_on_the_train/Ticket%20On%20The%20Train%20Vocabulary.mp3",
+"seconds": 1759,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-ticket-on-the-train:ticket-on-the-train-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/11%20ticket_on_the_train/Ticket%20On%20The%20Train%20MS.mp3",
+"seconds": 2018,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-ticket-on-the-train:ticket-on-the-train-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/11%20ticket_on_the_train/Ticket%20On%20The%20Train%20POV.mp3",
+"seconds": 472,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-new-school-year:new-school-year-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/12%20new_school_year/New%20School%20Year%20Conversation.mp3",
+"seconds": 209,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-new-school-year:new-school-year-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/12%20new_school_year/New%20School%20Year%20Vocabulary.mp3",
+"seconds": 1215,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-real-new-school-year:new-school-year-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/12%20new_school_year/New%20School%20Year%20MS.mp3",
+"seconds": 2214,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-new-school-year:new-school-year-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/12%20new_school_year/New%20School%20Year%20POV.mp3",
+"seconds": 400,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-real-music-festival-part-1:music-festival-part-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/13%20music_festival_part_1/Music%20Festival%20Part%201%20Conversation.mp3",
+"seconds": 280,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-music-festival-part-1:music-festival-part-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/13%20music_festival_part_1/Music%20Festival%20Part%201%20Vocabulary.mp3",
+"seconds": 1872,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-music-festival-part-1:music-festival-part-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/13%20music_festival_part_1/Music%20Festival%20Part%201%20MS.mp3",
+"seconds": 1951,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-real-music-festival-part-1:music-festival-part-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/13%20music_festival_part_1/Music%20Festival%20Part%201%20POV.mp3",
+"seconds": 396,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-music-festival-part-2:music-festival-part-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/14%20music_festival_part_2/Music%20Festival%20Part%202%20Conversation.mp3",
+"seconds": 314,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-music-festival-part-2:music-festival-part-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/14%20music_festival_part_2/Music%20Festival%20Part%202%20Vocabulary.mp3",
+"seconds": 1512,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-music-festival-part-2:music-festival-part-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/14%20music_festival_part_2/Music%20Festival%20Part%202%20MS.mp3",
+"seconds": 2197,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-music-festival-part-2:music-festival-part-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/14%20music_festival_part_2/Music%20Festival%20Part%202%20POV.mp3",
+"seconds": 407,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-assisted-living:assisted-living-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/15%20assisted_living/Assisted%20Living%20Conversation.mp3",
+"seconds": 298,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-assisted-living:assisted-living-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/15%20assisted_living/Assisted%20Living%20Vocabulary.mp3",
+"seconds": 1602,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-assisted-living:assisted-living-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/15%20assisted_living/Assisted%20Living%20MS.mp3",
+"seconds": 2392,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-assisted-living:assisted-living-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/15%20assisted_living/Assisted%20Living%20POV.mp3",
+"seconds": 460,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-1:visit-to-san-francisco-part-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/16%20visit_to_san_francisco_part_1/Visit%20To%20San%20Francisco%20Part%201%20Conversation.mp3",
+"seconds": 242,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-1:visit-to-san-francisco-part-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/16%20visit_to_san_francisco_part_1/Visit%20To%20San%20Francisco%20Part%201%20Vocabulary.mp3",
+"seconds": 1470,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-1:visit-to-san-francisco-part-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/16%20visit_to_san_francisco_part_1/Visit%20To%20San%20Francisco%20Part%201%20MS.mp3",
+"seconds": 2096,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-1:visit-to-san-francisco-part-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/16%20visit_to_san_francisco_part_1/Visit%20To%20San%20Francisco%20Part%201%20POV.mp3",
+"seconds": 378,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-2:visit-to-san-francisco-part-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/17%20visit_to_san_francisco_part_2/Visit%20To%20San%20Francisco%20Part%202%20Conversation.mp3",
+"seconds": 262,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-2:visit-to-san-francisco-part-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/17%20visit_to_san_francisco_part_2/Visit%20To%20San%20Francisco%20Part%202%20Vocabulary.mp3",
+"seconds": 1692,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-2:visit-to-san-francisco-part-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/17%20visit_to_san_francisco_part_2/Visit%20To%20San%20Francisco%20Part%202%20MS.mp3",
+"seconds": 2376,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-real-visit-to-san-francisco-part-2:visit-to-san-francisco-part-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/17%20visit_to_san_francisco_part_2/Visit%20To%20San%20Francisco%20Part%202%20POV.mp3",
+"seconds": 521,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-real-las-vegas-part-1:las-vegas-part-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/18%20las_vegas_part_1/Las%20Vegas%20Part%201%20Conversation.mp3",
+"seconds": 252,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-las-vegas-part-1:las-vegas-part-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/18%20las_vegas_part_1/Las%20Vegas%20Part%201%20Vocabulary.mp3",
+"seconds": 1375,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-las-vegas-part-1:las-vegas-part-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/18%20las_vegas_part_1/Las%20Vegas%20Part%201%20MS.mp3",
+"seconds": 1915,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-las-vegas-part-1:las-vegas-part-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/18%20las_vegas_part_1/Las%20Vegas%20Part%201%20POV.mp3",
+"seconds": 445,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-real-las-vegas-part-2:las-vegas-part-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/19%20las_vegas_part_2/Las%20Vegas%20Part%202%20Conversation.mp3",
+"seconds": 344,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-las-vegas-part-2:las-vegas-part-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/19%20las_vegas_part_2/Las%20Vegas%20Part%202%20Vocabulary.mp3",
+"seconds": 1516,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-real-las-vegas-part-2:las-vegas-part-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/19%20las_vegas_part_2/Las%20Vegas%20Part%202%20MS.mp3",
+"seconds": 2095,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-las-vegas-part-2:las-vegas-part-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/19%20las_vegas_part_2/Las%20Vegas%20Part%202%20POV.mp3",
+"seconds": 364,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-real-chile:chile-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/20%20chile/Chile%20Conversation.mp3",
+"seconds": 336,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-chile:chile-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/20%20chile/Chile%20Vocabulary.mp3",
+"seconds": 1311,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-real-chile:chile-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/20%20chile/Chile%20MS.mp3",
+"seconds": 1735,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-chile:chile-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/20%20chile/Chile%20POV.mp3",
+"seconds": 379,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-real-nepal-part-1:nepal-part-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/21%20nepal_part_1/Nepal%20Part%201%20Conversation.mp3",
+"seconds": 341,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-nepal-part-1:nepal-part-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/21%20nepal_part_1/Nepal%20Part%201%20Vocabulary.mp3",
+"seconds": 1766,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-nepal-part-1:nepal-part-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/21%20nepal_part_1/Nepal%20Part%201%20MS.mp3",
+"seconds": 1988,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-nepal-part-1:nepal-part-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/21%20nepal_part_1/Nepal%20Part%201%20POV.mp3",
+"seconds": 422,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-real-nepal-part-2:nepal-part-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/22%20nepal_part_2/Nepal%20Part%202%20Conversation.mp3",
+"seconds": 349,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-nepal-part-2:nepal-part-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/22%20nepal_part_2/Nepal%20Part%202%20Vocabulary.mp3",
+"seconds": 2041,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-real-nepal-part-2:nepal-part-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/22%20nepal_part_2/Nepal%20Part%202%20MS.mp3",
+"seconds": 2022,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-nepal-part-2:nepal-part-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/22%20nepal_part_2/Nepal%20Part%202%20POV.mp3",
+"seconds": 532,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-real-dating:dating-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/23%20dating/Dating%20Conversation.mp3",
+"seconds": 346,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-real-dating:dating-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/23%20dating/Dating%20Vocabulary.mp3",
+"seconds": 2384,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-dating:dating-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/23%20dating/Dating%20MS.mp3",
+"seconds": 1735,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-dating:dating-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/23%20dating/Dating%20POV.mp3",
+"seconds": 331,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-drunk-driving:drunk-driving-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/24%20drunk_driving/Drunk%20Driving%20Conversation.mp3",
+"seconds": 329,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-real-drunk-driving:drunk-driving-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/24%20drunk_driving/Drunk%20Driving%20Vocabulary.mp3",
+"seconds": 1953,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-drunk-driving:drunk-driving-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/24%20drunk_driving/Drunk%20Driving%20MS.mp3",
+"seconds": 2150,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-drunk-driving:drunk-driving-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/24%20drunk_driving/Drunk%20Driving%20POV.mp3",
+"seconds": 400,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-teaching-teacher-1:teaching-teacher-1-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/25%20teaching-teacher_1/Teaching-Teacher%201%20Conversation.mp3",
+"seconds": 352,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-real-teaching-teacher-1:teaching-teacher-1-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/25%20teaching-teacher_1/Teaching-Teacher%201%20Vocabulary.mp3",
+"seconds": 1216,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-real-teaching-teacher-1:teaching-teacher-1-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/25%20teaching-teacher_1/Teaching-Teacher%201%20MS.mp3",
+"seconds": 1204,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-teaching-teacher-1:teaching-teacher-1-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/25%20teaching-teacher_1/Teaching-Teacher%201%20POV.mp3",
+"seconds": 418,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-teaching-teacher-2:teaching-teacher-2-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/26%20teaching-teacher_2/Teaching-Teacher%202%20Conversation.mp3",
+"seconds": 374,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-real-teaching-teacher-2:teaching-teacher-2-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/26%20teaching-teacher_2/Teaching-Teacher%202%20Vocabulary.mp3",
+"seconds": 600,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-teaching-teacher-2:teaching-teacher-2-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/26%20teaching-teacher_2/Teaching-Teacher%202%20MS.mp3",
+"seconds": 1392,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-teaching-teacher-2:teaching-teacher-2-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/26%20teaching-teacher_2/Teaching-Teacher%202%20POV.mp3",
+"seconds": 365,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-lookout-mountain:lookout-mountain-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/27%20lookout_mountain/Lookout%20Mountain%20Conversation.mp3",
+"seconds": 340,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-real-lookout-mountain:lookout-mountain-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/27%20lookout_mountain/Lookout%20Mountain%20Vocabulary.mp3",
+"seconds": 797,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-lookout-mountain:lookout-mountain-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/27%20lookout_mountain/Lookout%20Mountain%20MS.mp3",
+"seconds": 925,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-real-lookout-mountain:lookout-mountain-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/27%20lookout_mountain/Lookout%20Mountain%20POV.mp3",
+"seconds": 563,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-vegetarian:vegetarian-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/28%20vegetarian/Vegetarian%20Conversation.mp3",
+"seconds": 367,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-real-vegetarian:vegetarian-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/28%20vegetarian/Vegetarian%20Vocabulary.mp3",
+"seconds": 1187,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-real-vegetarian:vegetarian-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/28%20vegetarian/Vegetarian%20MS.mp3",
+"seconds": 940,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-vegetarian:vegetarian-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/28%20vegetarian/Vegetarian%20POV.mp3",
+"seconds": 487,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-real-vegan:vegan-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/29%20vegan/Vegan%20Conversation.mp3",
+"seconds": 403,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-vegan:vegan-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/29%20vegan/Vegan%20Vocabulary.mp3",
+"seconds": 1427,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-vegan:vegan-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/29%20vegan/Vegan%20MS.mp3",
+"seconds": 858,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-real-vegan:vegan-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/29%20vegan/Vegan%20POV.mp3",
+"seconds": 453,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-real-health-care:health-care-conversation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/30%20health_care/Health%20Care%20Conversation.mp3",
+"seconds": 333,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-real-health-care:health-care-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/30%20health_care/Health%20Care%20Vocabulary.mp3",
+"seconds": 1349,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-real-health-care:health-care-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/30%20health_care/Health%20Care%20MS.mp3",
+"seconds": 881,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-real-health-care:healthcare-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/30%20health_care/Healthcare%20POV.mp3",
+"seconds": 468,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-real-welcome-guide:intro",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/2%20Real%20English%20Effortless%20lesson/welcome_guide/Intro.mp3",
+"seconds": 158,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-flow-mama-s-boys:mama-s-boys-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/1%20Mama%27s%20Boys%20Lessons/Mama%27s%20Boys%20Audio.mp3",
+"seconds": 202,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-flow-mama-s-boys:mama-s-boys-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/1%20Mama%27s%20Boys%20Lessons/Mama%27s%20Boys%20MS.mp3",
+"seconds": 3125,
+"model": "base.en",
+"shard": 1
+},
+{
+"id": "aj-flow-mama-s-boys:commentary-mama-s-boys",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Flow%20English%20Commentaries/Commentary%20%28Mama%27s%20Boys%29.mp3",
+"seconds": 929,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-flow-evil-english-teacher:evil-english-teacher-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/1_evil_english_teacher_lessons/Evil%20English%20Teacher%20Lessons/Evil%20English%20Teacher%20Audio.mp3",
+"seconds": 194,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-flow-evil-english-teacher:evil-english-teacher-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/1_evil_english_teacher_lessons/Evil%20English%20Teacher%20Lessons/Evil%20English%20Teacher%20MS.mp3",
+"seconds": 3265,
+"model": "base.en",
+"shard": 0
+},
+{
+"id": "aj-flow-baseball-pig:baseball-pig-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Baseball%20Pig%20Lessons/Baseball%20Pig%20Audio.mp3",
+"seconds": 133,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-flow-baseball-pig:baseball-pig-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Baseball%20Pig%20Lessons/Baseball%20Pig%20MS.mp3",
+"seconds": 2605,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-flow-cafe-puccini:cafe-puccini",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Cafe%20Puccini/Cafe%20Puccini.mp3",
+"seconds": 254,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-flow-cafe-puccini:cafe-puccini-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Cafe%20Puccini/Cafe%20Puccini%20Vocab.mp3",
+"seconds": 637,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-flow-cafe-puccini:cafe-puccini-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Cafe%20Puccini/Cafe%20Puccini%20Mini-Story.mp3",
+"seconds": 752,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-flow-eat-your-vegetables:eat-your-vegetables",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Eat%20Your%20Vegetables/Eat%20Your%20Vegetables.mp3",
+"seconds": 161,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-flow-eat-your-vegetables:eat-your-vegetables-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Eat%20Your%20Vegetables/Eat%20Your%20Vegetables%20MS.mp3",
+"seconds": 2377,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-flow-fat-man:fat-man-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Fat%20Man%20Lessons/Fat%20Man%20Audio.mp3",
+"seconds": 146,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-flow-fat-man:fat-man-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Fat%20Man%20Lessons/Fat%20Man%20MS.mp3",
+"seconds": 2711,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-flow-female-seeks-male:female-seeks-male",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Female%20Seeks%20Male/Female%20Seeks%20Male.mp3",
+"seconds": 136,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-flow-female-seeks-male:female-seeks-male-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Female%20Seeks%20Male/Female%20Seeks%20Male%20MS.mp3",
+"seconds": 2268,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-flow-goats-being-hired:goats-being-hired",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Goats%20Being%20Hired%20Lessons/Goats%20Being%20Hired.mp3",
+"seconds": 138,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-flow-goats-being-hired:goats-being-hired-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Goats%20Being%20Hired%20Lessons/Goats%20Being%20Hired%20MS.mp3",
+"seconds": 3039,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-flow-green-peanut-butter:green-peanut-butter-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Green%20Peanut%20Butter/Green%20Peanut%20Butter%20Audio.mp3",
+"seconds": 186,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-flow-green-peanut-butter:green-peanut-butter-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Green%20Peanut%20Butter/Green%20Peanut%20Butter%20MS.mp3",
+"seconds": 2544,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-flow-green-tea:green-tea-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Green%20Tea%20Lessons/Green%20Tea%20Audio.mp3",
+"seconds": 137,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-flow-green-tea:green-tea-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Green%20Tea%20Lessons/Green%20Tea%20MS.mp3",
+"seconds": 2959,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-flow-hitch-intro:hitch-intro",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Hitch%20Intro/Hitch%20Intro.mp3",
+"seconds": 142,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-flow-hitch-intro:hitch-intro-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Hitch%20Intro/Hitch%20Intro%20Vocab.mp3",
+"seconds": 628,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-flow-hitch-intro:hitch-intro-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Hitch%20Intro/Hitch%20Intro%20MS.mp3",
+"seconds": 973,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-flow-hitch-intro:hitch-intro-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Hitch%20Intro/Hitch%20Intro%20Commentary.mp3",
+"seconds": 875,
+"model": "base.en",
+"shard": 10
+},
+{
+"id": "aj-flow-hitch-intro:hitch-intro-ms-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Hitch%20Intro/Hitch%20Intro%20MS-POV.mp3",
+"seconds": 518,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-flow-lemon-dog-part-1:lemon-dog",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Lemon%20Dog%20Part%201/Lemon%20Dog.mp3",
+"seconds": 126,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-flow-lemon-dog-part-1:lemon-dog-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Lemon%20Dog%20Part%201/Lemon%20Dog%20MS.mp3",
+"seconds": 3079,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-flow-lemon-dog-part-1:commentary-lemon-dog",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Flow%20English%20Commentaries/Commentary%20%28Lemon%20Dog%29.mp3",
+"seconds": 713,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-flow-lemon-dog-pt-2:lemon-dog-part-2",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Lemon%20Dog%20pt%202/Lemon%20Dog%20Part%202.mp3",
+"seconds": 182,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-flow-lemon-dog-pt-2:lemon-dog-ms-pt-2",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Lemon%20Dog%20pt%202/Lemon%20Dog%20MS%20pt%202.mp3",
+"seconds": 3110,
+"model": "base.en",
+"shard": 2
+},
+{
+"id": "aj-flow-man-injured:man-injured-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Man%20Injured%20Lessons/Man%20Injured%20Audio.mp3",
+"seconds": 104,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-flow-man-injured:man-injured-ms-i",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Man%20Injured%20Lessons/Man%20Injured%20MS%20I.mp3",
+"seconds": 649,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-flow-man-injured:man-injured-ms-ii",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Man%20Injured%20Lessons/Man%20Injured%20MS%20II.mp3",
+"seconds": 746,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-flow-mosquitos:mosquitos-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Mosquitos%20Lessons/Mosquitos%20Audio.mp3",
+"seconds": 143,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-flow-mosquitos:mosquitos-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Mosquitos%20Lessons/Mosquitos%20MS.mp3",
+"seconds": 2688,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-flow-movie-star:movie-star-msi",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Movie%20Star/Movie%20Star%20MSI.mp3",
+"seconds": 2490,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-flow-movie-star:movie-star-msii",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Movie%20Star/Movie%20Star%20MSII.mp3",
+"seconds": 2857,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-flow-movie-star:movie-star",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Movie%20Star/Movie%20Star.mp3",
+"seconds": 239,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-flow-roach-vacation:roach-vacation-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Roach%20Vacation%20Lessons/Roach%20Vacation%20Audio.mp3",
+"seconds": 170,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-flow-roach-vacation:roach-vacation-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Roach%20Vacation%20Lessons/Roach%20Vacation%20MS.mp3",
+"seconds": 2565,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-flow-roach-vacation:commentary-roach-vacation",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Flow%20English%20Commentaries/Commentary%20%28Roach%20Vacation%29.mp3",
+"seconds": 940,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-flow-sick-in-india:sick-in-india-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Sick%20In%20India%20Lessons/Sick%20In%20India%20Audio.mp3",
+"seconds": 209,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-flow-sick-in-india:sick-in-india-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Sick%20In%20India%20Lessons/Sick%20In%20India%20MS.mp3",
+"seconds": 2970,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-flow-sick-in-india:commentary-india",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Flow%20English%20Commentaries/Commentary%20%28India%29.mp3",
+"seconds": 933,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-flow-starving-bug:starving-bug-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Starving%20Bug%20Lessons/Starving%20Bug%20Audio.mp3",
+"seconds": 235,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-flow-starving-bug:starving-bug-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Starving%20Bug%20Lessons/Starving%20Bug%20MS.mp3",
+"seconds": 2644,
+"model": "base.en",
+"shard": 10
+},
+{
+"id": "aj-flow-super-cow:super-cow",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Super%20Cow%20Lessons/Super%20Cow.mp3",
+"seconds": 151,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-flow-super-cow:super-cow-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Super%20Cow%20Lessons/Super%20Cow%20MS.mp3",
+"seconds": 3035,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-flow-sweet-dreams:sweet-dreams-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Sweet%20Dreams%20Lessons/Sweet%20Dreams%20Audio.mp3",
+"seconds": 52,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-flow-sweet-dreams:sweet-dream-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/3%20Flow%20English%20Lessons/Sweet%20Dreams%20Lessons/Sweet%20Dream%20MS.mp3",
+"seconds": 2083,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-business-effortless-success-chapter-1:effortless-success-1",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/effortless_success_chpt.1/Effortless%20Success%201.mp3",
+"seconds": 1764,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-business-effortless-success-chapter-2:effortless-success-2",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/effortless_success_chpt.2/Effortless%20Success%202.mp3",
+"seconds": 1386,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-business-effortless-success-chapter-3:effortless-success-3",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/effortless_success_chpt.3/Effortless%20Success%203.mp3",
+"seconds": 1018,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-business-effortless-success-chapter-4:effortless-success-4",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/effortless_success_chpt.4/Effortless%20Success%204.mp3",
+"seconds": 1346,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-business-effortless-success-chapter-5:effortless-success-5",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/effortless_success_chpt.5/Effortless%20Success%205.mp3",
+"seconds": 1698,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-business-financial-liberation:financial-liberation-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/financial_liberation_lessons/Financial%20Liberation%20Lessons/Financial%20Liberation%20Audio.mp3",
+"seconds": 386,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-business-financial-liberation:financial-liberation-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/financial_liberation_lessons/Financial%20Liberation%20Lessons/Financial%20Liberation%20Vocab.mp3",
+"seconds": 1722,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-business-financial-liberation:financial-liberation-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/financial_liberation_lessons/Financial%20Liberation%20Lessons/Financial%20Liberation%20MS.mp3",
+"seconds": 1344,
+"model": "base.en",
+"shard": 16
+},
+{
+"id": "aj-business-financial-liberation:financial-liberation-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/financial_liberation_lessons/Financial%20Liberation%20Lessons/Financial%20Liberation%20Commentary.mp3",
+"seconds": 1412,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-business-financial-liberation:financial-liberation-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/financial_liberation_lessons/Financial%20Liberation%20Lessons/Financial%20Liberation%20POV.mp3",
+"seconds": 580,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-business-solve-a-problem:solve-a-problem-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/solve_a_problem_lessons/Solve%20a%20Problem%20Lessons/Solve%20a%20Problem%20Audio.mp3",
+"seconds": 390,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-business-solve-a-problem:solve-a-problem-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/solve_a_problem_lessons/Solve%20a%20Problem%20Lessons/Solve%20a%20Problem%20Vocab.mp3",
+"seconds": 970,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-business-solve-a-problem:solve-a-problem-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/solve_a_problem_lessons/Solve%20a%20Problem%20Lessons/Solve%20a%20Problem%20MS.mp3",
+"seconds": 1322,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-business-solve-a-problem:solve-a-problem-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/solve_a_problem_lessons/Solve%20a%20Problem%20Lessons/Solve%20a%20Problem%20Commentary.mp3",
+"seconds": 1100,
+"model": "base.en",
+"shard": 10
+},
+{
+"id": "aj-business-solve-a-problem:solve-a-problem-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/solve_a_problem_lessons/Solve%20a%20Problem%20Lessons/Solve%20a%20Problem%20POV.mp3",
+"seconds": 478,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-business-stand-out:stand-out-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/stand_out_lessons/Stand%20Out%20Lessons/Stand%20Out%20Audio.mp3",
+"seconds": 500,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-business-stand-out:stand-out-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/stand_out_lessons/Stand%20Out%20Lessons/Stand%20Out%20Vocab.mp3",
+"seconds": 1194,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-business-stand-out:stand-out-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/stand_out_lessons/Stand%20Out%20Lessons/Stand%20Out%20MS.mp3",
+"seconds": 870,
+"model": "base.en",
+"shard": 6
+},
+{
+"id": "aj-business-stand-out:stand-out-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/stand_out_lessons/Stand%20Out%20Lessons/Stand%20Out%20Commentary.mp3",
+"seconds": 1152,
+"model": "base.en",
+"shard": 13
+},
+{
+"id": "aj-business-stand-out:stand-out-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/stand_out_lessons/Stand%20Out%20Lessons/Stand%20Out%20POV.mp3",
+"seconds": 540,
+"model": "base.en",
+"shard": 10
+},
+{
+"id": "aj-business-the-process:the-process-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_process_lessons/The%20Process%20Lessons/The%20Process%20Audio.mp3",
+"seconds": 390,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-business-the-process:the-process-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_process_lessons/The%20Process%20Lessons/The%20Process%20Vocab.mp3",
+"seconds": 1078,
+"model": "base.en",
+"shard": 8
+},
+{
+"id": "aj-business-the-process:the-process-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_process_lessons/The%20Process%20Lessons/The%20Process%20MS.mp3",
+"seconds": 1686,
+"model": "base.en",
+"shard": 18
+},
+{
+"id": "aj-business-the-process:the-process-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_process_lessons/The%20Process%20Lessons/The%20Process%20Commentary.mp3",
+"seconds": 1054,
+"model": "base.en",
+"shard": 7
+},
+{
+"id": "aj-business-the-way:the-way-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_way_lessons/The%20Way%20Lessons/The%20Way%20Audio.mp3",
+"seconds": 406,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-business-the-way:the-way-vocabulary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_way_lessons/The%20Way%20Lessons/The%20Way%20Vocabulary.mp3",
+"seconds": 1130,
+"model": "base.en",
+"shard": 12
+},
+{
+"id": "aj-business-the-way:the-way-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_way_lessons/The%20Way%20Lessons/The%20Way%20MS.mp3",
+"seconds": 1044,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-business-the-way:the-way-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/the_way_lessons/The%20Way%20Lessons/The%20Way%20Commentary.mp3",
+"seconds": 814,
+"model": "base.en",
+"shard": 14
+},
+{
+"id": "aj-business-true-wealth:true-wealth-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/True%20Wealth%20Lessons/True%20Wealth%20Audio.mp3",
+"seconds": 336,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-business-true-wealth:true-wealth-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/True%20Wealth%20Lessons/True%20Wealth%20Vocab.mp3",
+"seconds": 840,
+"model": "base.en",
+"shard": 3
+},
+{
+"id": "aj-business-true-wealth:true-wealth-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/True%20Wealth%20Lessons/True%20Wealth%20MS.mp3",
+"seconds": 1404,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-business-true-wealth:true-wealth-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/True%20Wealth%20Lessons/True%20Wealth%20Commentary.mp3",
+"seconds": 750,
+"model": "base.en",
+"shard": 15
+},
+{
+"id": "aj-business-wealth-steps:wealth-steps-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/wealth_steps_lessons/Wealth%20Steps%20Lessons/Wealth%20Steps%20Audio.mp3",
+"seconds": 260,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-business-wealth-steps:wealth-steps-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/wealth_steps_lessons/Wealth%20Steps%20Lessons/Wealth%20Steps%20Vocab.mp3",
+"seconds": 712,
+"model": "base.en",
+"shard": 4
+},
+{
+"id": "aj-business-wealth-steps:wealth-steps-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/wealth_steps_lessons/Wealth%20Steps%20Lessons/Wealth%20Steps%20MS.mp3",
+"seconds": 1092,
+"model": "base.en",
+"shard": 9
+},
+{
+"id": "aj-business-wealth-steps:wealth-steps-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/wealth_steps_lessons/Wealth%20Steps%20Lessons/Wealth%20Steps%20Commentary.mp3",
+"seconds": 1110,
+"model": "base.en",
+"shard": 11
+},
+{
+"id": "aj-business-what-is-success:what-is-success-audio",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/what_is_success_lessons/What%20Is%20Success%20Lessons/What%20Is%20Success%20Audio.mp3",
+"seconds": 410,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-business-what-is-success:what-is-success-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/what_is_success_lessons/What%20Is%20Success%20Lessons/What%20Is%20Success%20Vocab.mp3",
+"seconds": 1044,
+"model": "base.en",
+"shard": 5
+},
+{
+"id": "aj-business-what-is-success:what-is-success-ms",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/what_is_success_lessons/What%20Is%20Success%20Lessons/What%20Is%20Success%20MS.mp3",
+"seconds": 1506,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-business-what-is-success:what-is-success-commentary",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/what_is_success_lessons/What%20Is%20Success%20Lessons/What%20Is%20Success%20Commentary.mp3",
+"seconds": 1478,
+"model": "base.en",
+"shard": 19
+},
+{
+"id": "aj-business-what-is-success:what-is-success-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/4%20Business%20English%20Lessons/what_is_success_lessons/What%20Is%20Success%20Lessons/What%20Is%20Success%20POV.mp3",
+"seconds": 430,
+"model": "base.en",
+"shard": 17
+},
+{
+"id": "aj-power-intro:1-intro-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/1-itro/1_Intro_MAIN.mp3",
+"seconds": 926,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-power-intro:2-intro-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/1-itro/2_Intro_VOCAB.mp3",
+"seconds": 506,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-power-intro:3-intro-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/1-itro/3_Intro_MINI_STORY.mp3",
+"seconds": 1222,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-power-emotional-mastery:1-emotional-mastery-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/2-Emotional%20Mastery/1_Emotional_Mastery_MAIN.mp3",
+"seconds": 1058,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-power-emotional-mastery:2-emotional-mastery-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/2-Emotional%20Mastery/2_Emotional_Mastery_VOCAB.mp3",
+"seconds": 542,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-power-emotional-mastery:3-emotional-mastery-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/2-Emotional%20Mastery/3_Emotional_Mastery_MINI_STORY.mp3",
+"seconds": 1278,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-power-emotional-mastery-2:1-emotional-mastery-2-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/3-Emotional%20Mastery%202/1_Emotional_Mastery_2_MAIN.mp3",
+"seconds": 846,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-power-emotional-mastery-2:2-emotional-mastery-2-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/3-Emotional%20Mastery%202/2_Emotional_Mastery_2_VOCAB.mp3",
+"seconds": 492,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-power-emotional-mastery-2:3-emotional-mastery-2-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/3-Emotional%20Mastery%202/3_Emotional_Mastery_2_MINI_STORY.mp3",
+"seconds": 900,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-power-beliefs:1-beliefs-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/4-Beliefs/1_Beliefs_MAIN.mp3",
+"seconds": 1156,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-power-beliefs:2-beliefs-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/4-Beliefs/2_Beliefs_VOCAB.mp3",
+"seconds": 626,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-power-beliefs:3-beliefs-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/4-Beliefs/3_Beliefs_MINI_STORY.mp3",
+"seconds": 896,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-power-thoughts-mastery:1-thought-mastery",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/5-Thougts%20Mastery/1_Thought_Mastery.mp3",
+"seconds": 855,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-power-thoughts-mastery:2-thought-mastery",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/5-Thougts%20Mastery/2_Thought_Mastery.mp3",
+"seconds": 460,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-power-thoughts-mastery:3-thought-mastery-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/5-Thougts%20Mastery/3_Thought_Mastery_MINI_STORY.mp3",
+"seconds": 1222,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-power-models:1-models-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/6-Models/1_Models_MAIN.mp3",
+"seconds": 1173,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-power-models:2-models-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/6-Models/2_Models_VOCAB.mp3",
+"seconds": 497,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-power-models:3-models-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/6-Models/3_Models_MINI_STORY.mp3",
+"seconds": 993,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-power-repetition:1-repetition",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/7-Repetition/1_Repetition.mp3",
+"seconds": 1491,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-power-repetition:2-repetition-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/7-Repetition/2_Repetition_VOCAB.mp3",
+"seconds": 445,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-power-repetition:3-repetition-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/7-Repetition/3_Repetition_MINI_STORY.mp3",
+"seconds": 1082,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-power-identity:1-identity",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/8-Identity/1_Identity.mp3",
+"seconds": 1153,
+"model": "tiny.en",
+"shard": 12
+},
+{
+"id": "aj-power-identity:2-identity-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/8-Identity/2_Identity_VOCAB.mp3",
+"seconds": 682,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-power-identity:3-identity-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/8-Identity/3_Identity_MINI_STORY.mp3",
+"seconds": 785,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-power-kaizen:1-kaizen-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/9-Kazen/1_Kaizen_MAIN.mp3",
+"seconds": 558,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-power-kaizen:2-kaizen-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/9-Kazen/2_Kaizen_VOCAB.mp3",
+"seconds": 651,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-power-kaizen:3-kaizen-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/9-Kazen/3_Kaizen_MINI_STORY.mp3",
+"seconds": 784,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-power-kaizen:4-kaizen-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/9-Kazen/4_Kaizen_POV.mp3",
+"seconds": 912,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-power-reading-power:1-reading-power-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/10-Reading%20Power/1_Reading_Power_MAIN.mp3",
+"seconds": 927,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-power-reading-power:2-reading-power-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/10-Reading%20Power/2_Reading_Power_VOCAB.mp3",
+"seconds": 522,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-power-reading-power:3-reading-power-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/10-Reading%20Power/3_Reading_Power_MINI_STORY.mp3",
+"seconds": 684,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-power-reading-power:4-reading-power-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/10-Reading%20Power/4_Reading_Power_POV.mp3",
+"seconds": 581,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-power-unlimited:1-unlimited-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/11-Unlimited/1_Unlimited_MAIN.mp3",
+"seconds": 677,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-power-unlimited:2-unlimited-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/11-Unlimited/2_Unlimited_VOCAB.mp3",
+"seconds": 691,
+"model": "tiny.en",
+"shard": 5
+},
+{
+"id": "aj-power-unlimited:3-unlimited-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/11-Unlimited/3_Unlimited_MINI_STORY..mp3",
+"seconds": 791,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-power-unlimited:4-unlimited-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/11-Unlimited/4_Unlimited_POV.mp3",
+"seconds": 441,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-power-healthy:1-healthy-100-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/12-Healthy/1_Healthy_100_MAIN.mp3",
+"seconds": 685,
+"model": "tiny.en",
+"shard": 0
+},
+{
+"id": "aj-power-healthy:2-healthy-100-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/12-Healthy/2_Healthy_100_VOCAB.mp3",
+"seconds": 658,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-power-healthy:3-healthy-100-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/12-Healthy/3_Healthy_100_MINI_STORY.mp3",
+"seconds": 604,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-power-healthy:4-healthy-100-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/12-Healthy/4_Healthy_100_POV.mp3",
+"seconds": 472,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-power-walden:1-walden-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/13-Walden/1_Walden_MAIN.mp3",
+"seconds": 628,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-power-walden:2-walden-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/13-Walden/2_Walden_VOCAB.mp3",
+"seconds": 575,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-power-walden:3-walden-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/13-Walden/3_Walden_MINI_STORY.mp3",
+"seconds": 642,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-power-walden:4-walden-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/13-Walden/4_Walden_POV.mp3",
+"seconds": 401,
+"model": "tiny.en",
+"shard": 4
+},
+{
+"id": "aj-power-superior-man:1-superior-man-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/14-Superio%20Man/1_Superior_Man_MAIN.mp3",
+"seconds": 831,
+"model": "tiny.en",
+"shard": 8
+},
+{
+"id": "aj-power-superior-man:2-superior-man-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/14-Superio%20Man/2_Superior_Man_VOCAB.mp3",
+"seconds": 764,
+"model": "tiny.en",
+"shard": 13
+},
+{
+"id": "aj-power-superior-man:3-superior-man-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/14-Superio%20Man/3_Superior_Man_MINI_STORY.mp3",
+"seconds": 815,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-power-superior-man:4-superior-man-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/14-Superio%20Man/4_Superior_Man_POV.mp3",
+"seconds": 564,
+"model": "tiny.en",
+"shard": 14
+},
+{
+"id": "aj-power-taoism:1-taoism-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/15-Taoism/1_Taoism_MAIN.mp3",
+"seconds": 932,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-power-taoism:2-taoism-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/15-Taoism/2_Taoism_VOCAB.mp3",
+"seconds": 767,
+"model": "tiny.en",
+"shard": 9
+},
+{
+"id": "aj-power-taoism:3-taoism-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/15-Taoism/3_Taoism_MINI_STORY.mp3",
+"seconds": 776,
+"model": "tiny.en",
+"shard": 6
+},
+{
+"id": "aj-power-taoism:4-taoism-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/15-Taoism/4_Taoism_POV.mp3",
+"seconds": 444,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-power-big-picture:1-big-picture-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/16-Big%20Picture/1_Big_Picture_MAIN.mp3",
+"seconds": 1088,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-power-big-picture:2-big-picture-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/16-Big%20Picture/2_Big_Picture_VOCAB.mp3",
+"seconds": 538,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-power-big-picture:3-big-picture-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/16-Big%20Picture/3_Big_Picture_MINI_STORY.mp3",
+"seconds": 773,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-power-big-picture:4-big-picture-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/16-Big%20Picture/4_Big_Picture_POV.mp3",
+"seconds": 438,
+"model": "tiny.en",
+"shard": 11
+},
+{
+"id": "aj-power-small-is-beautiful:1-small-is-beautiful-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/17-Small%20is%20Beautiful/1_Small_is_Beautiful_MAIN.mp3",
+"seconds": 674,
+"model": "tiny.en",
+"shard": 7
+},
+{
+"id": "aj-power-small-is-beautiful:2-small-is-beautiful-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/17-Small%20is%20Beautiful/2_Small_is_Beautiful_VOCAB.mp3",
+"seconds": 496,
+"model": "tiny.en",
+"shard": 16
+},
+{
+"id": "aj-power-small-is-beautiful:3-small-is-beautiful-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/17-Small%20is%20Beautiful/3_Small_is_Beautiful_MINI_STORY.mp3",
+"seconds": 705,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-power-small-is-beautiful:4-small-is-beautiful-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/17-Small%20is%20Beautiful/4_Small_is_Beautiful_POV.mp3",
+"seconds": 458,
+"model": "tiny.en",
+"shard": 3
+},
+{
+"id": "aj-power-slow-burn:1-slow-burn-main",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/18-Slow%20burn/1_Slow_Burn_MAIN.mp3",
+"seconds": 959,
+"model": "tiny.en",
+"shard": 19
+},
+{
+"id": "aj-power-slow-burn:2-slow-burn-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/18-Slow%20burn/2_Slow_Burn_VOCAB.mp3",
+"seconds": 691,
+"model": "tiny.en",
+"shard": 18
+},
+{
+"id": "aj-power-slow-burn:3-slow-burn-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/18-Slow%20burn/3_Slow_Burn_MINI_Story.mp3",
+"seconds": 810,
+"model": "tiny.en",
+"shard": 1
+},
+{
+"id": "aj-power-slow-burn:4-slow-burn-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/18-Slow%20burn/4_Slow_Burn_POV.mp3",
+"seconds": 424,
+"model": "tiny.en",
+"shard": 10
+},
+{
+"id": "aj-power-leaders-make-mistakes:1-leaders-make-mistakes",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/19-Leaders%20Make%20Mistake/1_Leaders_Make_Mistakes.mp3",
+"seconds": 830,
+"model": "tiny.en",
+"shard": 17
+},
+{
+"id": "aj-power-leaders-make-mistakes:2-leaders-make-mistakes-vocab",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/19-Leaders%20Make%20Mistake/2_Leaders_Make_Mistakes_VOCAB.mp3",
+"seconds": 783,
+"model": "tiny.en",
+"shard": 2
+},
+{
+"id": "aj-power-leaders-make-mistakes:3-leaders-make-mistakes-mini-story",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/19-Leaders%20Make%20Mistake/3_Leaders_Make_Mistakes_MINI_STORY.mp3",
+"seconds": 887,
+"model": "tiny.en",
+"shard": 15
+},
+{
+"id": "aj-power-leaders-make-mistakes:4-leaders-make-mistakes-pov",
+"url": "https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/5%20Power%20English%20Now/Power%20English/19-Leaders%20Make%20Mistake/4_Leaders_Make_Mistakes_POV.mp3",
+"seconds": 519,
+"model": "tiny.en",
+"shard": 9
+}
+]

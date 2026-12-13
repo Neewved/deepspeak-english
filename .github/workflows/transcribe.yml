@@ -1,0 +1,30 @@
+name: Transcribe AJ Hoge audio
+
+# Run by hand. Writes word timings and transcripts as artifacts asr-<shard>;
+# tool/build_ajhoge.py merges them into assets/ajhoge.json.
+on:
+  workflow_dispatch:
+
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tool
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install faster-whisper==1.2.1
+      - run: python tool/transcribe.py tool/asr_manifest.json ${{ matrix.shard }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asr-${{ matrix.shard }}
+          path: out
+          retention-days: 30

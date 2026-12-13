@@ -3,6 +3,10 @@ name: Build DeepSpeak APK
 on:
   push:
     branches: ['**']
+    paths-ignore:
+      - 'tool/**'
+      - 'README.md'
+      - '.github/workflows/transcribe.yml'
   workflow_dispatch:
 
 permissions:
