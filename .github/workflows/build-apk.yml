@@ -5,6 +5,9 @@ on:
     branches: ['**']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,20 @@ jobs:
         with:
           name: deepspeak-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Rename APK for release
+        if: github.ref == 'refs/heads/main'
+        run: cp build/app/outputs/flutter-apk/app-release.apk deepspeak.apk
+      # Mỗi lần build trên main tạo một bản Release có sẵn file APK để tải thẳng.
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: DeepSpeak bản build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: 'true'
+          body: |
+            File APK build tự động từ commit ${{ github.sha }}.
+            Ký bằng khóa debug: cài thẳng lên điện thoại được, chưa đưa lên CH Play được.
+          files: deepspeak.apk
+          fail_on_unmatched_files: true
