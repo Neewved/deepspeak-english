@@ -4,6 +4,15 @@ name: Transcribe AJ Hoge audio
 # tool/build_ajhoge.py merges them into assets/ajhoge.json.
 on:
   workflow_dispatch:
+    inputs:
+      only_model:
+        description: 'Re-run only the tracks planned for this model (e.g. base.en); empty = all'
+        required: false
+        default: ''
+      model:
+        description: 'Model to use for that re-run (e.g. small.en)'
+        required: false
+        default: ''
 
 jobs:
   asr:
@@ -22,6 +31,9 @@ jobs:
           python-version: '3.11'
       - run: pip install faster-whisper==1.2.1
       - run: python tool/transcribe.py tool/asr_manifest.json ${{ matrix.shard }} out
+        env:
+          ONLY_MODEL: ${{ inputs.only_model }}
+          MODEL: ${{ inputs.model }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
