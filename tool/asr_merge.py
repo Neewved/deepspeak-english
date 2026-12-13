@@ -17,6 +17,9 @@ def toks(s):
     return TOK.findall(s.lower().replace('’', "'"))
 
 
+RANK = {'tiny.en': 1, 'base.en': 2, 'small.en': 3, 'medium.en': 4}
+
+
 def load(asr_dir):
     out = {}
     if not asr_dir:
@@ -25,7 +28,11 @@ def load(asr_dir):
         if os.path.basename(p).startswith('_'):
             continue
         d = json.load(open(p))
-        if d.get('words'):
+        if not d.get('words'):
+            continue
+        # The same track may have been heard by several models: keep the best.
+        old = out.get(d['id'])
+        if old is None or RANK.get(d.get('model'), 0) >= RANK.get(old.get('model'), 0):
             out[d['id']] = d
     return out
 
