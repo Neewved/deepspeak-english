@@ -101,12 +101,25 @@ class Settings {
   bool hideTextFirst = true;
   double pitch = 1.0;
 
+  /// 'system', 'light' or 'dark'.
+  String theme = 'system';
+
+  /// How Vietnamese meanings show under English sentences:
+  /// 'en' (English only), 'both' (always) or 'tap' (tap a sentence).
+  String meaning = 'tap';
+
+  /// Daily reminder time in minutes after midnight, or null when off.
+  int? reminderMinutes;
+
   Map<String, dynamic> toJson() => {
     'accent': accent,
     'listenSpeed': listenSpeed,
     'goal': dailyGoalMinutes,
     'hideText': hideTextFirst,
     'pitch': pitch,
+    'theme': theme,
+    'meaning': meaning,
+    'reminder': reminderMinutes,
   };
 
   void load(Map<String, dynamic> j) {
@@ -115,6 +128,9 @@ class Settings {
     dailyGoalMinutes = j['goal'] as int? ?? dailyGoalMinutes;
     hideTextFirst = j['hideText'] as bool? ?? hideTextFirst;
     pitch = (j['pitch'] as num?)?.toDouble() ?? pitch;
+    theme = j['theme'] as String? ?? theme;
+    meaning = j['meaning'] as String? ?? meaning;
+    reminderMinutes = j['reminder'] as int?;
   }
 }
 

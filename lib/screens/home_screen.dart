@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../logic/scoring.dart';
+import '../logic/study_plan.dart';
 import '../models/progress.dart';
 import '../ui/widgets.dart';
 import 'aj_screens.dart';
@@ -84,6 +85,17 @@ class HomeScreen extends StatelessWidget {
     ];
     final doneCount = plan.where((i) => app.doneToday(i.act)).length;
 
+    final ajUnit = app.currentAjUnit;
+    final hour = now.hour;
+    final greet = hour < 11
+        ? 'Chào buổi sáng'
+        : hour < 14
+        ? 'Chào buổi trưa'
+        : hour < 18
+        ? 'Chào buổi chiều'
+        : 'Chào buổi tối';
+    final cs = Theme.of(context).colorScheme;
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -91,68 +103,139 @@ class HomeScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Expanded(
-                  child: Text(
-                    'DeepSpeak',
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        greet,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Text(
+                        'DeepSpeak',
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                IconButton(
+                IconButton.filledTonal(
                   tooltip: 'Cài đặt',
                   icon: const Icon(Icons.tune),
                   onPressed: () => _push(context, const SettingsScreen()),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             HeroBanner(
-              child: Row(
+              child: Column(
                 children: [
-                  ScoreRing(
-                    value: goal == 0 ? 0 : minutes / goal,
-                    label: '$minutes',
-                    sub: '/$goal phút',
-                    color: Colors.white,
-                    track: Colors.white24,
-                    size: 92,
-                  ),
-                  const SizedBox(width: 18),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                  Row(
+                    children: [
+                      ScoreRing(
+                        value: goal == 0 ? 0 : minutes / goal,
+                        label: '$minutes',
+                        sub: '/$goal phút',
+                        color: Colors.white,
+                        track: Colors.white24,
+                        size: 92,
+                      ),
+                      const SizedBox(width: 18),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.local_fire_department, size: 22),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                '${p.streak(now)} ngày liên tiếp',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w800,
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.local_fire_department,
+                                  size: 22,
                                 ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    '${p.streak(now)} ngày liên tiếp',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              minutes >= goal
+                                  ? 'Đã đủ mục tiêu hôm nay. Tuyệt vời!'
+                                  : 'Còn ${goal - minutes} phút để đủ mục tiêu.',
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Nghe nhiều, lặp sâu, nói to và thoải mái.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.white70,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Hôm nay xong $doneCount/${plan.length} bước.',
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                        const SizedBox(height: 4),
-                        const Text(
-                          'Nghe nhiều, lặp sâu, nói to và thoải mái.',
-                          style: TextStyle(fontSize: 13, color: Colors.white70),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
+                  const SizedBox(height: 16),
+                  _WeekStrip(progress: p, now: now),
                 ],
               ),
             ),
-            const SectionTitle('Bài đang học'),
+            const SizedBox(height: 16),
+            _AjContinueCard(
+              onOpen: () => _push(
+                context,
+                ajUnit == null
+                    ? const AjLibraryScreen()
+                    : AjUnitScreen(unitId: ajUnit.id),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.style,
+                    label: due == 0 ? 'Ôn tập' : 'Ôn $due thẻ',
+                    color: brandB,
+                    onTap: () => onOpenTab(2),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.bolt,
+                    label: 'Khởi động',
+                    color: warn,
+                    onTap: () => _push(context, const PeakScreen()),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.library_music,
+                    label: 'Thư viện',
+                    color: brandA,
+                    onTap: () => _push(context, const AjLibraryScreen()),
+                  ),
+                ),
+              ],
+            ),
+            const SectionTitle('Bài luyện có sẵn'),
             Card(
               child: InkWell(
                 borderRadius: BorderRadius.circular(20),
@@ -206,35 +289,33 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Card(
-              color: Theme.of(context).colorScheme.primaryContainer,
-              child: ListTile(
-                leading: const Icon(Icons.school),
-                title: Text(
-                  app.currentAjUnit == null
-                      ? 'Effortless English · AJ Hoge'
-                      : 'AJ Hoge: ${app.currentAjUnit!.title}',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text(
-                  app.currentAjUnit == null
-                      ? '126 bài gốc của AJ Hoge: nghe, mini-story, chấm đọc, kiểm tra nghe'
-                      : 'Lặp sâu ${app.progress.lesson(app.currentAjUnit!.id).deepDays}/$deepDaysTarget ngày · bấm để học tiếp',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _push(
-                  context,
-                  app.currentAjUnit == null
-                      ? const AjLibraryScreen()
-                      : AjUnitScreen(unitId: app.currentAjUnit!.id),
+            if (ajUnit == null) ...[
+              const SectionTitle('Lộ trình hôm nay'),
+              for (final item in plan) ...[
+                _PlanTile(item: item, done: app.doneToday(item.act)),
+                const SizedBox(height: 8),
+              ],
+            ] else
+              Card(
+                child: ExpansionTile(
+                  shape: const RoundedRectangleBorder(),
+                  leading: const Icon(Icons.checklist),
+                  title: Text(
+                    'Lộ trình với bài có sẵn · $doneCount/${plan.length}',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  children: [
+                    for (final item in plan)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                        child: _PlanTile(
+                          item: item,
+                          done: app.doneToday(item.act),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            ),
-            const SectionTitle('Lộ trình hôm nay'),
-            for (final item in plan) ...[
-              _PlanTile(item: item, done: app.doneToday(item.act)),
-              const SizedBox(height: 8),
-            ],
             const SectionTitle('Chỉ số của bạn'),
             GridView(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -283,6 +364,222 @@ class HomeScreen extends StatelessWidget {
 
   static String _pct(double v) => v <= 0 ? '–' : '${v.round()}%';
   static String _wpm(double v) => v <= 0 ? '–' : '${v.round()} từ/phút';
+}
+
+/// The last 7 days, a dot each, filled on days with practice.
+class _WeekStrip extends StatelessWidget {
+  const _WeekStrip({required this.progress, required this.now});
+  final Progress progress;
+  final DateTime now;
+
+  static const names = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        for (var i = 6; i >= 0; i--)
+          Builder(
+            builder: (context) {
+              final d = now.subtract(Duration(days: i));
+              final done = progress.secondsOn(d) >= 60;
+              final today = i == 0;
+              return Column(
+                children: [
+                  Text(
+                    names[d.weekday - 1],
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: today ? FontWeight.w800 : FontWeight.w500,
+                      color: Colors.white.withValues(alpha: today ? 1 : 0.75),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: done ? Colors.white : Colors.white12,
+                      border: today
+                          ? Border.all(color: Colors.white, width: 2)
+                          : null,
+                    ),
+                    child: done
+                        ? const Icon(Icons.check, size: 18, color: brandA)
+                        : null,
+                  ),
+                ],
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
+
+/// The AJ Hoge lesson in progress, with today's steps of its 7-day plan.
+class _AjContinueCard extends StatelessWidget {
+  const _AjContinueCard({required this.onOpen});
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final u = app.currentAjUnit;
+    final loading = u == null && app.progress.ajUnitId != null;
+    final lp = u == null ? null : app.progress.lesson(u.id);
+    final now = DateTime.now();
+    final steps = u == null
+        ? const <PlanStep>[]
+        : planForDay(planDay(lp!, now), u);
+    final done = app.progress.activitiesOn(now);
+    return Card(
+      key: const Key('aj-continue'),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: cs.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(Icons.school, color: cs.onPrimaryContainer),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          u == null
+                              ? 'Effortless English · AJ Hoge'
+                              : 'Tiếp tục học',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: cs.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          loading
+                              ? 'Đang mở bài đang học...'
+                              : u?.title ?? 'Bắt đầu với 126 bài gốc của AJ',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (lp != null)
+                    ScoreRing(
+                      value: lp.deepDays / deepDaysTarget,
+                      label: '${lp.deepDays.clamp(0, 7)}/7',
+                      size: 52,
+                    ),
+                ],
+              ),
+              if (u == null && !loading) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'Nghe, trả lời mini-story, đọc theo và kiểm tra nghe. Học sâu mỗi bài 7 ngày.',
+                  style: TextStyle(color: cs.onSurfaceVariant),
+                ),
+              ],
+              if (steps.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  'Hôm nay, ngày ${planDay(lp!, now)} của kế hoạch',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 4),
+                for (final st in steps)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Icon(
+                          done.contains(st.act)
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
+                          size: 20,
+                          color: done.contains(st.act) ? good : cs.outline,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(st.title)),
+                      ],
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: onOpen,
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(u == null ? 'Mở thư viện AJ Hoge' : 'Học tiếp'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: color.withValues(alpha: 0.15),
+                child: Icon(icon, color: color),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _PlanItem {

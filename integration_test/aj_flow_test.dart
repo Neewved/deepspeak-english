@@ -4,6 +4,7 @@
 // emulator has no one speaking into it.
 import 'dart:async';
 
+import 'package:deepspeak/services/background_audio.dart';
 import 'package:deepspeak/app_state.dart';
 import 'package:deepspeak/main.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart'
@@ -84,7 +85,7 @@ void step(String what) =>
     debugPrint('[STEP ${_clock.elapsed.inSeconds}s] $what');
 
 /// The real player, remembering where it is.
-class SpyPlayer implements LessonPlayer {
+class SpyPlayer implements LessonPlayer, LockScreenPlayer {
   SpyPlayer(this.inner) {
     inner.position.listen((p) => at = p);
     inner.completed.listen((_) => completions++);
@@ -116,6 +117,9 @@ class SpyPlayer implements LessonPlayer {
   Future<void> setSpeed(double speed) => inner.setSpeed(speed);
   @override
   Future<void> dispose() => inner.dispose();
+  @override
+  void showOnLockScreen({required String title, String? album}) =>
+      (inner as LockScreenPlayer).showOnLockScreen(title: title, album: album);
 }
 
 Future<void> pumpFor(WidgetTester t, Duration d) async {
@@ -206,6 +210,8 @@ void main() {
       progress: await AppState.loadProgress(),
     );
     await state.applyVoiceSettings();
+    await state.loadMeanings(rootBundle);
+    await BackgroundAudio.init();
     await voice.speak('Hello, this is a test.');
     step(
       'phone voice probe: ${voice.timedOut == 0 ? 'works' : 'no voice engine'}',
@@ -269,6 +275,16 @@ void main() {
     );
     await shot(t, '06-track-playing');
     step('main track downloaded and playing');
+    final bg = BackgroundAudio.instance;
+    expect(bg, isNotNull, reason: 'background audio service started');
+    expect(bg!.mediaItem.value?.title, track.title);
+    await waitFor(
+      t,
+      () => bg.playbackState.value.playing,
+      timeout: const Duration(seconds: 10),
+      what: 'lock screen shows playing',
+    );
+    step('lock screen controls show "${track.title}" playing');
 
     if (track.hasCues) {
       // Tapping a sentence jumps there.
@@ -304,6 +320,28 @@ void main() {
     final listen = state.progress.history.last;
     expect(listen.kind, 'listen');
     expect(listen.value, 95);
+
+    // Bilingual: after the first listen, Vietnamese shows under each line.
+    if (track.hasCues) {
+      state.settings.meaning = 'both';
+      state.changed();
+      await pumpFor(t, const Duration(seconds: 1));
+      final cue = track.cues.firstWhere(
+        (c) => state.meanings?.of(c.text) != null,
+        orElse: () => track.cues.first,
+      );
+      final vi = state.meanings?.of(cue.text);
+      if (vi != null) {
+        await scrollTo(t, find.text(vi));
+        expect(find.text(vi), findsOneWidget);
+        await shot(t, '08b-bilingual');
+        step('bilingual: "${cue.text}" -> "$vi"');
+      } else {
+        step('bilingual: no Vietnamese in this build');
+      }
+      state.settings.meaning = 'tap';
+      state.changed();
+    }
     await back(t);
 
     // Read-along with a scripted reader saying the first sentence right.
@@ -434,6 +472,18 @@ void main() {
     await pumpFor(t, const Duration(seconds: 2));
     expect(await state.ajAudio.usedBytes(), 0);
     expect(await state.ajAudio.has(track), isFalse);
-    step('download removed: done');
+    step('download removed');
+
+    // Dark theme on the home screen.
+    state.settings.theme = 'dark';
+    state.changed();
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .popUntil((r) => r.isFirst);
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.text('Hôm nay').last);
+    await pumpFor(t, const Duration(seconds: 2));
+    await shot(t, '16-home-dark');
+    step('dark theme: done');
   });
 }

@@ -69,6 +69,10 @@ class _ImportedLessonScreenState extends State<ImportedLessonScreen>
   Future<void> _init() async {
     try {
       final d = await _player.load(_lesson.audioPath);
+      final p = _player;
+      if (p case final LockScreenPlayer l) {
+        l.showOnLockScreen(title: _lesson.title);
+      }
       if (mounted) setState(() => _dur = d ?? Duration.zero);
     } catch (_) {
       if (mounted) {

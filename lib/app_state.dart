@@ -5,12 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/srs.dart';
+import 'logic/study_plan.dart';
 import 'logic/text_tools.dart';
 import 'models/aj.dart';
 import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
 import 'services/aj_audio.dart';
+import 'services/bulk_download.dart';
+import 'services/dictionary.dart';
+import 'services/meanings.dart';
+import 'services/reminders.dart';
 import 'services/speech.dart';
 
 /// Activity ids used for the daily plan.
@@ -44,7 +49,92 @@ class AppState extends ChangeNotifier {
   /// Downloaded AJ Hoge recordings.
   final AjAudioStore ajAudio;
 
+  /// Downloads a whole AJ course or lesson in the background.
+  late final BulkDownload bulk = BulkDownload(ajAudio);
+
   Future<AjLibrary>? _ajLoading;
+
+  /// Vietnamese meanings of lesson sentences; null until loaded.
+  Meanings? meanings;
+
+  Future<void>? _meaningsLoading;
+
+  /// Loads the Vietnamese meanings once, in the background.
+  Future<void> loadMeanings(AssetBundle bundle) =>
+      _meaningsLoading ??= Meanings.load(bundle).then((m) {
+        meanings = m;
+        notifyListeners();
+      }, onError: (Object _) {});
+
+  /// English-Vietnamese dictionary for tapped words; null until loaded.
+  Dictionary? dictionary;
+
+  Future<Dictionary?>? _dictLoading;
+
+  /// Loads the dictionary once; null if it can't be read.
+  Future<Dictionary?> loadDictionary(AssetBundle bundle) =>
+      _dictLoading ??= Dictionary.load(bundle).then<Dictionary?>((d) {
+        dictionary = d;
+        return d;
+      }, onError: (Object _) => null);
+
+  /// Puts a looked-up word into spaced review (once).
+  bool addWordCard(DictEntry e) {
+    final id = 'w:${e.word}';
+    if (progress.cards.containsKey(id)) return false;
+    progress.cards[id] = SrsCard(
+      id: id,
+      kind: 'vocab',
+      front: e.shortMeaning,
+      back: e.word,
+      example: e.senses
+          .expand((s) => s.examples)
+          .map((x) => x.$1)
+          .firstWhere((_) => true, orElse: () => ''),
+    );
+    changed();
+    return true;
+  }
+
+  /// The reminder's line: what to study today.
+  String reminderText() {
+    final u = currentAjUnit;
+    if (u == null) return 'Nghe bài hôm nay vài lượt, chỉ cần 30 phút.';
+    return '${u.title}: nghe vài lượt và làm bước tiếp theo trong kế hoạch 7 ngày.';
+  }
+
+  /// Sets (or with null, turns off) the daily reminder.
+  Future<bool> setReminder(int? minutes) async {
+    if (minutes != null && !await Reminders.askPermission()) return false;
+    settings.reminderMinutes = minutes;
+    changed();
+    await refreshReminder();
+    return true;
+  }
+
+  /// Re-schedules the reminder with today's lesson in its text.
+  Future<void> refreshReminder() async {
+    final m = settings.reminderMinutes;
+    try {
+      if (m == null) {
+        await Reminders.cancel();
+      } else {
+        await Reminders.schedule(m ~/ 60, m % 60, reminderText());
+      }
+    } catch (_) {}
+  }
+
+  /// Whether a sentence's meaning shows: always in 'both' mode, after a
+  /// long press in 'tap' mode, never in 'en' mode or when not [allowed]
+  /// (the learner hasn't heard the recording yet).
+  bool showsMeaning({bool revealed = false, bool allowed = true}) {
+    if (!allowed || meanings == null) return false;
+    return switch (settings.meaning) {
+      'both' => true,
+      'tap' => revealed,
+      _ => false,
+    };
+  }
 
   /// Loads the AJ Hoge catalog once; screens waiting on it rebuild after.
   Future<AjLibrary> loadAj(AssetBundle bundle) {
@@ -82,6 +172,9 @@ class AppState extends ChangeNotifier {
     }
     lp.listenDays.add(dayKey(DateTime.now()));
     progress.ajUnitId = u.id;
+    progress.dailyActivities
+        .putIfAbsent(dayKey(DateTime.now()), () => {})
+        .add(ajAct(t.kind));
     markActivity(t.kind == AjKind.pov ? Act.pov : Act.listen);
   }
 

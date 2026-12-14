@@ -6,6 +6,7 @@ import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/review_screen.dart';
+import 'services/background_audio.dart';
 import 'services/speech.dart';
 import 'ui/widgets.dart';
 
@@ -22,8 +23,14 @@ Future<void> main() async {
     progress: progress,
   );
   await state.applyVoiceSettings();
+  await BackgroundAudio.init();
   runApp(DeepSpeakApp(state: state));
-  if (progress.ajUnitId != null) state.loadAj(rootBundle).ignore();
+  state.loadMeanings(rootBundle).ignore();
+  if (progress.ajUnitId != null) {
+    state.loadAj(rootBundle).then((_) => state.refreshReminder()).ignore();
+  } else {
+    state.refreshReminder().ignore();
+  }
 }
 
 class DeepSpeakApp extends StatelessWidget {
@@ -34,12 +41,20 @@ class DeepSpeakApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       state: state,
-      child: MaterialApp(
-        title: 'DeepSpeak',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
-        home: const Shell(),
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          title: 'DeepSpeak',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: switch (state.settings.theme) {
+            'light' => ThemeMode.light,
+            'dark' => ThemeMode.dark,
+            _ => ThemeMode.system,
+          },
+          home: const Shell(),
+        ),
       ),
     );
   }

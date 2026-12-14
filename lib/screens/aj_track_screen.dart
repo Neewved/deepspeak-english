@@ -7,7 +7,9 @@ import '../models/aj.dart';
 import '../models/imported.dart' show Cue;
 import '../services/aj_voice.dart';
 import '../services/lesson_player.dart';
+import '../ui/meaning.dart';
 import '../ui/widgets.dart';
+import '../ui/word_lookup.dart';
 import 'dictation_screen.dart';
 import 'imported_lesson_screen.dart' show lessonPlayerFactory;
 import 'shadow_screen.dart';
@@ -45,6 +47,20 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
   int _cue = -1;
   int? _loopCue;
   bool _follow = true;
+
+  /// Tapping a word opens the dictionary instead of playing its sentence.
+  bool _lookup = false;
+
+  /// Sentences (or paragraphs) whose meaning the learner long-pressed open.
+  final Set<int> _revealed = {};
+
+  void _toggleMeaning(int i) => setState(
+    () => _revealed.contains(i) ? _revealed.remove(i) : _revealed.add(i),
+  );
+
+  /// Meanings stay hidden until the learner has heard the track once.
+  bool _meaningAllowed(AppState app) =>
+      !_t.hasAudio || !app.settings.hideTextFirst || app.ajListens(_t) > 0;
   late final List<GlobalKey> _cueKeys = [
     for (var i = 0; i < widget.track.cues.length; i++) GlobalKey(),
   ];
@@ -142,11 +158,20 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
     if (cached) await _openFile();
   }
 
+  /// Keeps playing with the screen off, with controls on the lock screen.
+  void _showOnLockScreen() {
+    final p = _player;
+    if (p case final LockScreenPlayer l) {
+      l.showOnLockScreen(title: _t.title, album: widget.unit.title);
+    }
+  }
+
   Future<void> _openFile() async {
     final app = AppScope.read(context);
     try {
       final f = await app.ajAudio.fileFor(_t);
       final d = await _player.load(f.path);
+      _showOnLockScreen();
       await _player.setSpeed(_speed);
       if (mounted) {
         setState(() {
@@ -190,6 +215,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
     setState(() => _error = null);
     try {
       final d = await _player.loadUrl(_t.url!);
+      _showOnLockScreen();
       await _player.setSpeed(_speed);
       if (mounted) {
         setState(() {
@@ -319,6 +345,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
+        actions: [if (_t.hasText) const MeaningModeButton()],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -394,12 +421,29 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final p in _t.text)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            p,
-                            style: const TextStyle(fontSize: 16, height: 1.5),
+                      MeaningHint(allowed: _meaningAllowed(app)),
+                      for (var i = 0; i < _t.text.length; i++)
+                        GestureDetector(
+                          onLongPress: () => _toggleMeaning(i),
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                WordText(
+                                  _t.text[i],
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    height: 1.5,
+                                  ),
+                                ),
+                                MeaningText(
+                                  _t.text[i],
+                                  revealed: _revealed.contains(i),
+                                  allowed: _meaningAllowed(app),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                     ],
@@ -447,6 +491,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
 
   Widget _cueList() {
     final scheme = Theme.of(context).colorScheme;
+    final allowed = _meaningAllowed(AppScope.of(context));
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -475,6 +520,13 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                     onSelected: (v) => setState(() => _follow = v),
                   ),
                   FilterChip(
+                    key: const Key('word-lookup'),
+                    avatar: const Icon(Icons.menu_book, size: 18),
+                    label: const Text('Chạm từ để tra'),
+                    selected: _lookup,
+                    onSelected: (v) => setState(() => _lookup = v),
+                  ),
+                  FilterChip(
                     label: const Text('Lặp câu đang nghe'),
                     selected: _loopCue != null,
                     onSelected: !_ready
@@ -486,6 +538,8 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                 ],
               ),
             ),
+            const SizedBox(height: 4),
+            MeaningHint(allowed: allowed),
             for (var i = 0; i < _t.cues.length; i++)
               InkWell(
                 key: _cueKeys[i],
@@ -495,19 +549,41 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                         _playCue(i);
                       }
                     : null,
+                onLongPress: () => _toggleMeaning(i),
                 child: Container(
                   color: i == _cue ? scheme.primaryContainer : null,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 6,
                   ),
-                  child: Text(
-                    _t.cues[i].text,
-                    style: TextStyle(
-                      fontSize: 16,
-                      height: 1.45,
-                      fontWeight: i == _cue ? FontWeight.w700 : null,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (_lookup)
+                        WordText(
+                          _t.cues[i].text,
+                          style: TextStyle(
+                            fontSize: 16,
+                            height: 1.45,
+                            fontWeight: i == _cue ? FontWeight.w700 : null,
+                          ),
+                        )
+                      else
+                        Text(
+                          _t.cues[i].text,
+                          style: TextStyle(
+                            fontSize: 16,
+                            height: 1.45,
+                            fontWeight: i == _cue ? FontWeight.w700 : null,
+                          ),
+                        ),
+                      MeaningText(
+                        _t.cues[i].text,
+                        revealed: _revealed.contains(i),
+                        allowed: allowed,
+                        color: i == _cue ? scheme.onPrimaryContainer : null,
+                      ),
+                    ],
                   ),
                 ),
               ),

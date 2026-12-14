@@ -1,5 +1,6 @@
 package app.deepspeak.deepspeak
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity giữ audio chạy khi tắt màn hình và hiện nút trên màn hình khóa.
+class MainActivity : AudioServiceActivity()

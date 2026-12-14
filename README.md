@@ -55,6 +55,23 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.3: song ngữ, tra từ, nghe nền
+
+- **Song ngữ Anh Việt:** mỗi câu trong lời bài có nghĩa tiếng Việt, xem theo 3 chế độ: chỉ tiếng Anh, nhấn giữ câu để xem nghĩa, song ngữ. Khi bật "ẩn lời ở lượt nghe đầu", nghĩa chỉ hiện sau lượt nghe đầu tiên. Bản dịch do máy dịch (VietAI EnViT5) trên GitHub Actions, gói sẵn trong `assets/vi.json` nên dùng được không cần mạng; có thể chưa sát nghĩa ở vài câu.
+- **Chạm từ để tra:** từ điển Anh Việt của Hồ Ngọc Đức (GPL), lọc còn các từ xuất hiện trong bài, gói trong `assets/dict.json`. Có phiên âm, nghĩa, ví dụ, nút đọc và nút thêm từ vào ôn tập.
+- **Nghe nền:** tắt màn hình vẫn nghe, có nút phát, dừng, tua 10 giây trên màn hình khóa.
+- **Tải cả khóa** một lần để nghe không cần mạng.
+- **Kế hoạch 7 ngày** cho mỗi bài theo cách học sâu của AJ, và **nhắc học mỗi ngày** vào giờ bạn chọn.
+- **Giao diện:** chọn Sáng, Tối hoặc Theo máy; font Be Vietnam Pro (SIL OFL, xem `assets/fonts/BeVietnamPro-OFL.txt`).
+
+Tạo lại dữ liệu:
+
+```
+# dịch: chạy workflow "Translate lessons to Vietnamese" (models=envit5), kết quả ở nhánh mt-data
+python3 -I tool/build_meanings.py <thư mục out-*.json> assets/vi.json
+python3 -I tool/build_dictionary.py EVDatabase.db tool/mt_sentences.json assets/dict.json
+```
+
 ## Kiểm thử
 
 - `flutter test`: kiểm thử tự động (catalog thật, các màn hình, lời chạy theo audio, giọng gốc).

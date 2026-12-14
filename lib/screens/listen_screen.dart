@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../models/lesson.dart';
+import '../ui/meaning.dart';
 import '../ui/widgets.dart';
+import '../ui/word_lookup.dart';
 
 /// Plays the main story (or the point-of-view story) sentence by sentence,
 /// highlighting each word as it is spoken.
@@ -32,6 +34,12 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
   int _passes = 0;
   final _scroll = ScrollController();
   final Map<int, GlobalKey> _keys = {};
+
+  /// Sentences whose meaning the learner long-pressed open.
+  final Set<int> _revealed = {};
+
+  /// Tapping a word opens the dictionary instead of playing its sentence.
+  bool _lookup = false;
 
   List<List<int>> _paraIndex() {
     final paras = widget.pov
@@ -139,6 +147,9 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
         ? 'Góc nhìn: ${widget.lesson.pov.title}'
         : widget.lesson.title;
     final showText = _showText ?? true;
+    final meaningAllowed =
+        !app.settings.hideTextFirst ||
+        (widget.pov ? lp.povListens : lp.listens) > 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -149,6 +160,15 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
             icon: Icon(showText ? Icons.visibility : Icons.visibility_off),
             onPressed: () => setState(() => _showText = !showText),
           ),
+          IconButton(
+            key: const Key('word-lookup'),
+            tooltip: _lookup ? 'Tắt tra từ' : 'Chạm từ để tra',
+            isSelected: _lookup,
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            onPressed: () => setState(() => _lookup = !_lookup),
+          ),
+          const MeaningModeButton(),
         ],
       ),
       body: Column(
@@ -162,6 +182,8 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
               style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
             ),
           ),
+          const SizedBox(height: 6),
+          MeaningHint(allowed: meaningAllowed),
           Expanded(
             child: ImageFiltered(
               enabled: !showText,
@@ -183,6 +205,14 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
                                 active: i == _index,
                                 playing: _playing && i == _index,
                                 onTap: () => _play(from: i),
+                                onLongPress: () => setState(
+                                  () => _revealed.contains(i)
+                                      ? _revealed.remove(i)
+                                      : _revealed.add(i),
+                                ),
+                                revealed: _revealed.contains(i),
+                                meaningAllowed: meaningAllowed,
+                                lookup: _lookup,
                               ),
                         ],
                       ),
@@ -280,11 +310,19 @@ class _SentenceView extends StatelessWidget {
     required this.active,
     required this.playing,
     required this.onTap,
+    this.onLongPress,
+    this.revealed = false,
+    this.meaningAllowed = true,
+    this.lookup = false,
   });
+  final bool lookup;
   final String text;
   final bool active;
   final bool playing;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+  final bool revealed;
+  final bool meaningAllowed;
 
   @override
   Widget build(BuildContext context) {
@@ -296,43 +334,66 @@ class _SentenceView extends StatelessWidget {
       color: active ? cs.onSurface : cs.onSurface.withValues(alpha: 0.65),
       fontWeight: active ? FontWeight.w600 : FontWeight.w400,
     );
+    final withMeaning =
+        app.showsMeaning(revealed: revealed, allowed: meaningAllowed) &&
+        app.meanings?.of(text) != null;
     return GestureDetector(
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Container(
-        margin: const EdgeInsets.only(right: 4, bottom: 2),
+        width: withMeaning ? double.infinity : null,
+        margin: EdgeInsets.only(right: 4, bottom: withMeaning ? 8 : 2),
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
           color: active ? cs.primaryContainer.withValues(alpha: 0.6) : null,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: !playing
-            ? Text(text, style: style)
-            : ValueListenableBuilder<(int, int)?>(
-                valueListenable: app.voice.wordRange,
-                builder: (context, r, _) {
-                  if (r == null || r.$2 > text.length || r.$1 >= r.$2) {
-                    return Text(text, style: style);
-                  }
-                  return Text.rich(
-                    TextSpan(
-                      style: style,
-                      children: [
-                        TextSpan(text: text.substring(0, r.$1)),
-                        TextSpan(
-                          text: text.substring(r.$1, r.$2),
-                          style: TextStyle(
-                            backgroundColor: brandA.withValues(alpha: 0.25),
-                            color: cs.primary,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        TextSpan(text: text.substring(r.$2)),
-                      ],
-                    ),
-                  );
-                },
-              ),
+        child: withMeaning
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _english(app, style, cs),
+                  MeaningText(
+                    text,
+                    revealed: revealed,
+                    allowed: meaningAllowed,
+                    fontSize: 15,
+                  ),
+                ],
+              )
+            : _english(app, style, cs),
       ),
     );
+  }
+
+  Widget _english(AppState app, TextStyle style, ColorScheme cs) {
+    if (lookup && !playing) return WordText(text, style: style);
+    return !playing
+        ? Text(text, style: style)
+        : ValueListenableBuilder<(int, int)?>(
+            valueListenable: app.voice.wordRange,
+            builder: (context, r, _) {
+              if (r == null || r.$2 > text.length || r.$1 >= r.$2) {
+                return Text(text, style: style);
+              }
+              return Text.rich(
+                TextSpan(
+                  style: style,
+                  children: [
+                    TextSpan(text: text.substring(0, r.$1)),
+                    TextSpan(
+                      text: text.substring(r.$1, r.$2),
+                      style: TextStyle(
+                        backgroundColor: brandA.withValues(alpha: 0.25),
+                        color: cs.primary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    TextSpan(text: text.substring(r.$2)),
+                  ],
+                ),
+              );
+            },
+          );
   }
 }

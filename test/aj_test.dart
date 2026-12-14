@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:deepspeak/app_state.dart';
+import 'package:deepspeak/logic/study_plan.dart';
 import 'package:deepspeak/models/aj.dart';
 import 'package:deepspeak/models/lesson.dart';
 import 'package:deepspeak/screens/aj_gap_screen.dart';
@@ -147,7 +148,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.text('Bài nghe'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Luyện sâu'), 300);
+      expect(
+        find.byKey(const Key('plan-card')),
+        planForDay(1, u).isEmpty ? findsNothing : findsOneWidget,
+      );
+      await tester.scrollUntilVisible(find.text('Mini-story: trả lời to'), 300);
       expect(find.text('Mini-story: trả lời to'), findsOneWidget);
     });
 
@@ -243,5 +248,29 @@ void main() {
       expect(e.value, 100);
       expect((s.voice as FakeVoice).spoken.first, quiz.first.sentence);
     });
+  });
+
+  test('every lesson has a 7-day plan that opens real parts', () {
+    for (final c in _lib.courses) {
+      for (final u in c.units) {
+        if (!u.audioTracks.any((t) => t.kind == AjKind.main)) {
+          expect(planForDay(1, u), isEmpty, reason: 'no plan for guides');
+          continue;
+        }
+        for (var d = 1; d <= 7; d++) {
+          final steps = planForDay(d, u);
+          expect(steps, isNotEmpty, reason: '${u.title} day $d');
+          for (final st in steps) {
+            if (st.kind != null) {
+              expect(
+                u.audioTracks.any((t) => t.kind == st.kind),
+                isTrue,
+                reason: '${u.title} day $d ${st.title}',
+              );
+            }
+          }
+        }
+      }
+    }
   });
 }

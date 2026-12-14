@@ -20,6 +20,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     'en-IN': 'Giọng Ấn Độ',
   };
 
+  static String _hm(int minutes) =>
+      '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
+
   Future<void> _testMic(AppState app) async {
     setState(() => _micStatus = 'Đang nghe, hãy nói "Hello, how are you?"');
     final heard = await app.ear.listen(
@@ -44,6 +47,115 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SectionTitle('Giao diện'),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Màu nền'),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    key: const Key('theme-choice'),
+                    segments: const [
+                      ButtonSegment(
+                        value: 'light',
+                        icon: Icon(Icons.light_mode),
+                        label: Text('Sáng'),
+                      ),
+                      ButtonSegment(
+                        value: 'dark',
+                        icon: Icon(Icons.dark_mode),
+                        label: Text('Tối'),
+                      ),
+                      ButtonSegment(
+                        value: 'system',
+                        icon: Icon(Icons.brightness_auto),
+                        label: Text('Theo máy'),
+                      ),
+                    ],
+                    selected: {s.theme},
+                    onSelectionChanged: (v) {
+                      s.theme = v.first;
+                      app.changed();
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  const Text('Nghĩa tiếng Việt của từng câu'),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    key: const Key('meaning-choice'),
+                    showSelectedIcon: false,
+                    segments: const [
+                      ButtonSegment(value: 'en', label: Text('Chỉ tiếng Anh')),
+                      ButtonSegment(value: 'tap', label: Text('Chạm để xem')),
+                      ButtonSegment(value: 'both', label: Text('Song ngữ')),
+                    ],
+                    selected: {s.meaning},
+                    onSelectionChanged: (v) {
+                      s.meaning = v.first;
+                      app.changed();
+                    },
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Ở lần nghe đầu, nghĩa luôn ẩn để bạn nghe bằng tai trước.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const SectionTitle('Nhắc học mỗi ngày'),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  key: const Key('reminder-switch'),
+                  title: const Text('Nhắc giờ nghe bài'),
+                  subtitle: Text(
+                    s.reminderMinutes == null
+                        ? 'Đang tắt'
+                        : 'Mỗi ngày lúc ${_hm(s.reminderMinutes!)}',
+                  ),
+                  value: s.reminderMinutes != null,
+                  onChanged: (on) async {
+                    final ok = await app.setReminder(
+                      on ? (s.reminderMinutes ?? 20 * 60) : null,
+                    );
+                    if (!ok && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Cần cho phép DeepSpeak gửi thông báo trong cài đặt của điện thoại.',
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
+                if (s.reminderMinutes != null)
+                  ListTile(
+                    leading: const Icon(Icons.schedule),
+                    title: const Text('Đổi giờ nhắc'),
+                    trailing: Text(_hm(s.reminderMinutes!)),
+                    onTap: () async {
+                      final m = s.reminderMinutes!;
+                      final t = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+                      );
+                      if (t != null) {
+                        await app.setReminder(t.hour * 60 + t.minute);
+                      }
+                    },
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           const SectionTitle('Giọng đọc và nhận giọng'),
           Card(
             child: Column(

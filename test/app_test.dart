@@ -45,6 +45,12 @@ void main() {
     final s = _state();
     await tester.pumpWidget(DeepSpeakApp(state: s));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('aj-continue')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Lộ trình hôm nay'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Lộ trình hôm nay'), findsOneWidget);
     expect(find.text('Learning With Your Ears'), findsWidgets);
     await tester.tap(find.text('Bài học'));
