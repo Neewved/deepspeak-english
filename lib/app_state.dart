@@ -11,6 +11,7 @@ import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
 import 'services/aj_audio.dart';
+import 'services/bulk_download.dart';
 import 'services/dictionary.dart';
 import 'services/meanings.dart';
 import 'services/speech.dart';
@@ -45,6 +46,9 @@ class AppState extends ChangeNotifier {
 
   /// Downloaded AJ Hoge recordings.
   final AjAudioStore ajAudio;
+
+  /// Downloads a whole AJ course or lesson in the background.
+  late final BulkDownload bulk = BulkDownload(ajAudio);
 
   Future<AjLibrary>? _ajLoading;
 

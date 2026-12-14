@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../models/aj.dart';
 import '../models/progress.dart';
 import '../services/aj_voice.dart';
+import '../ui/bulk_download_card.dart';
 import '../ui/widgets.dart';
 import 'aj_gap_screen.dart';
 import 'aj_track_screen.dart';
@@ -293,9 +294,17 @@ class AjCourseScreen extends StatelessWidget {
           appBar: AppBar(title: Text(c.title)),
           body: ListView.separated(
             padding: const EdgeInsets.all(16),
-            itemCount: c.units.length,
+            itemCount: c.units.length + 1,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
-            itemBuilder: (context, i) {
+            itemBuilder: (context, j) {
+              if (j == 0) {
+                return BulkDownloadCard(
+                  id: c.id,
+                  label: c.title,
+                  tracks: [for (final u in c.units) ...u.audioTracks],
+                );
+              }
+              final i = j - 1;
               final u = c.units[i];
               final lp = app.progress.lesson(u.id);
               final current = app.progress.ajUnitId == u.id;
