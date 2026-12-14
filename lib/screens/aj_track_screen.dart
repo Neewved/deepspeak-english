@@ -4,9 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../models/aj.dart';
+import '../models/imported.dart' show Cue;
+import '../services/aj_voice.dart';
 import '../services/lesson_player.dart';
 import '../ui/widgets.dart';
+import 'dictation_screen.dart';
 import 'imported_lesson_screen.dart' show lessonPlayerFactory;
+import 'shadow_screen.dart';
 
 /// Plays one AJ Hoge recording: download or stream, speed, repeat, the text,
 /// and a quick check of how much was understood after each full listen.
@@ -37,16 +41,20 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
   double _speed = 1.0;
   int _sessionListens = 0;
 
+  /// Sentence playing now, and the one being repeated (if any).
+  int _cue = -1;
+  int? _loopCue;
+  bool _follow = true;
+  late final List<GlobalKey> _cueKeys = [
+    for (var i = 0; i < widget.track.cues.length; i++) GlobalKey(),
+  ];
+
   AjTrack get _t => widget.track;
 
   @override
   void initState() {
     super.initState();
-    _subs.add(
-      _player.position.listen((p) {
-        if (mounted) setState(() => _pos = p);
-      }),
-    );
+    _subs.add(_player.position.listen(_onPosition));
     _subs.add(
       _player.playingStream.listen((p) {
         if (mounted) setState(() => _playing = p);
@@ -54,6 +62,65 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
     );
     _subs.add(_player.completed.listen((_) => _finished()));
     WidgetsBinding.instance.addPostFrameCallback((_) => _init());
+  }
+
+  static int cueAt(List<Cue> cues, Duration p) {
+    var lo = 0, hi = cues.length - 1, found = -1;
+    while (lo <= hi) {
+      final mid = (lo + hi) >> 1;
+      if (cues[mid].start <= p) {
+        found = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return found;
+  }
+
+  void _onPosition(Duration p) {
+    if (!mounted) return;
+    final loop = _loopCue;
+    if (loop != null && _playing) {
+      final c = _t.cues[loop];
+      if (p >= c.end || p < c.start - const Duration(seconds: 1)) {
+        _player.seek(c.start);
+        return;
+      }
+    }
+    final idx = _t.hasCues ? cueAt(_t.cues, p) : -1;
+    final moved = idx != _cue;
+    setState(() {
+      _pos = p;
+      _cue = idx;
+    });
+    if (moved && _follow && _showText && idx >= 0) {
+      final ctx = _cueKeys[idx].currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.35,
+          duration: const Duration(milliseconds: 250),
+        );
+      }
+    }
+  }
+
+  Future<void> _playCue(int i) async {
+    if (!_ready) return;
+    await _player.seek(_t.cues[i].start);
+    if (!_playing) await _player.play();
+  }
+
+  Future<void> _practice(Widget Function(AjVoice voice) build) async {
+    final app = AppScope.read(context);
+    await _player.pause();
+    final voice = await AjVoice.forTracks(app, [_t]);
+    if (!mounted) return;
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => build(voice)));
+    await voice.stop();
+    await voice.dispose();
   }
 
   Future<void> _init() async {
@@ -317,6 +384,8 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                 ),
               ),
             )
+          else if (_t.hasCues)
+            _cueList()
           else
             Card(
               child: Padding(
@@ -338,7 +407,112 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                 ),
               ),
             ),
+          if (_t.hasText && (_t.hasCues || !_t.hasAudio)) ...[
+            const SizedBox(height: 8),
+            const SectionTitle('Luyện với phần này'),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => _practice(
+                      (v) => ShadowScreen(
+                        lesson: _t.practiceLesson(widget.unit.id),
+                        voice: v,
+                      ),
+                    ),
+                    icon: const Icon(Icons.graphic_eq),
+                    label: const Text('Đọc theo, chấm'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => _practice(
+                      (v) => DictationScreen(
+                        lesson: _t.practiceLesson(widget.unit.id),
+                        voice: v,
+                      ),
+                    ),
+                    icon: const Icon(Icons.hearing),
+                    label: const Text('Nghe chép'),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
+      ),
+    );
+  }
+
+  Widget _cueList() {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_t.machineText)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                child: Text(
+                  'Lời phần này do máy nghe chép từ audio, có thể sai vài từ.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  FilterChip(
+                    label: const Text('Chạy theo audio'),
+                    selected: _follow,
+                    onSelected: (v) => setState(() => _follow = v),
+                  ),
+                  FilterChip(
+                    label: const Text('Lặp câu đang nghe'),
+                    selected: _loopCue != null,
+                    onSelected: !_ready
+                        ? null
+                        : (v) => setState(
+                            () => _loopCue = v && _cue >= 0 ? _cue : null,
+                          ),
+                  ),
+                ],
+              ),
+            ),
+            for (var i = 0; i < _t.cues.length; i++)
+              InkWell(
+                key: _cueKeys[i],
+                onTap: _ready
+                    ? () {
+                        if (_loopCue != null) setState(() => _loopCue = i);
+                        _playCue(i);
+                      }
+                    : null,
+                child: Container(
+                  color: i == _cue ? scheme.primaryContainer : null,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
+                  child: Text(
+                    _t.cues[i].text,
+                    style: TextStyle(
+                      fontSize: 16,
+                      height: 1.45,
+                      fontWeight: i == _cue ? FontWeight.w700 : null,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

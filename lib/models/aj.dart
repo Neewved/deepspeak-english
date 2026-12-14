@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../logic/text_tools.dart';
+import 'imported.dart' show Cue;
 import 'lesson.dart';
 
 enum AjKind { main, vocab, ms, commentary, pov, guide }
@@ -32,6 +33,8 @@ class AjTrack {
     required this.seconds,
     required this.words,
     required this.text,
+    this.cues = const [],
+    this.machineText = false,
   });
 
   final String id;
@@ -45,7 +48,15 @@ class AjTrack {
   final int words;
   final List<String> text;
 
+  /// Sentence timings in the recording, for following along, replaying one
+  /// sentence and practising with the real voice.
+  final List<Cue> cues;
+
+  /// The text was written by speech recognition, not by the course.
+  final bool machineText;
+
   bool get hasAudio => url != null;
+  bool get hasCues => cues.isNotEmpty;
   bool get hasText => text.isNotEmpty;
 
   double get megabytes => bytes / 1e6;
@@ -68,6 +79,29 @@ class AjTrack {
     seconds: (j['seconds'] as num?)?.toInt(),
     words: (j['words'] as num?)?.toInt() ?? 0,
     text: (j['text'] as List).cast<String>(),
+    cues: [
+      for (final c in (j['cues'] as List? ?? const []).cast<List>())
+        Cue(
+          Duration(milliseconds: (c[0] as num).toInt()),
+          Duration(milliseconds: (c[1] as num).toInt()),
+          c[2] as String,
+        ),
+    ],
+    machineText: j['asr'] == true,
+  );
+
+  /// The track's sentences as a practice lesson for read-along and dictation.
+  Lesson practiceLesson(String unitId) => Lesson(
+    id: unitId,
+    title: title,
+    titleVi: title,
+    level: 2,
+    summaryVi: '',
+    paragraphs: hasCues ? [for (final c in cues) c.text] : text,
+    vocab: const [],
+    miniStory: const [],
+    pov: PovStory('', '', const []),
+    speakPrompts: const [],
   );
 }
 

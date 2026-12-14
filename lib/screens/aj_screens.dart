@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../models/aj.dart';
 import '../models/progress.dart';
+import '../services/aj_voice.dart';
 import '../ui/widgets.dart';
 import 'aj_gap_screen.dart';
 import 'aj_track_screen.dart';
@@ -454,6 +455,24 @@ class _UnitBodyState extends State<_UnitBody> {
     }
   }
 
+  /// Opens a practice screen with AJ's recorded voice, looking for each
+  /// sentence first in tracks of kind [first].
+  Future<void> _goVoice(AjKind first, Widget Function(AjVoice v) build) async {
+    final app = AppScope.read(context);
+    app.setCurrentAj(_u);
+    final order = [
+      ..._u.tracks.where((t) => t.kind == first),
+      ..._u.tracks.where((t) => t.kind != first),
+    ];
+    final v = await AjVoice.forTracks(app, order);
+    if (!mounted) return;
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => build(v)));
+    await v.stop();
+    await v.dispose();
+    await _refresh();
+  }
+
   Future<void> _go(Widget screen) async {
     AppScope.read(context).setCurrentAj(_u);
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
@@ -582,7 +601,10 @@ class _UnitBodyState extends State<_UnitBody> {
                 : 'Bộ tài liệu không có lời mini-story cho bài này',
             best: lp.miniBest,
             onTap: l.questionCount > 0
-                ? () => _go(MiniStoryScreen(lesson: l))
+                ? () => _goVoice(
+                    AjKind.ms,
+                    (v) => MiniStoryScreen(lesson: l, voice: v),
+                  )
                 : null,
           ),
           _Practice(
@@ -592,7 +614,12 @@ class _UnitBodyState extends State<_UnitBody> {
                 ? 'Đọc từng câu bài chính, chấm từng từ và tốc độ nói'
                 : 'Bài này chưa có lời bài chính',
             best: lp.readBest,
-            onTap: _u.hasReading ? () => _go(ShadowScreen(lesson: l)) : null,
+            onTap: _u.hasReading
+                ? () => _goVoice(
+                    AjKind.main,
+                    (v) => ShadowScreen(lesson: l, voice: v),
+                  )
+                : null,
           ),
           _Practice(
             icon: Icons.hearing,
@@ -602,7 +629,10 @@ class _UnitBodyState extends State<_UnitBody> {
                 : 'Bài này chưa có lời để nghe chép',
             best: lp.dictBest,
             onTap: l.dictationSentences.isNotEmpty
-                ? () => _go(DictationScreen(lesson: l))
+                ? () => _goVoice(
+                    AjKind.main,
+                    (v) => DictationScreen(lesson: l, voice: v),
+                  )
                 : null,
           ),
           _Practice(
@@ -610,7 +640,10 @@ class _UnitBodyState extends State<_UnitBody> {
             title: 'Kiểm tra nghe',
             subtitle: 'Nghe câu không nhìn chữ, chọn từ bạn nghe được',
             onTap: _u.hasReading || _u.hasPov
-                ? () => _go(AjGapScreen(unit: _u))
+                ? () => _goVoice(
+                    AjKind.main,
+                    (v) => AjGapScreen(unit: _u, voice: v),
+                  )
                 : null,
           ),
           _Practice(

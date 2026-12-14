@@ -15,12 +15,16 @@ learner opens it. Only text (transcripts, glosses, mini-story Q&A) is bundled.
 
 import html
 import json
+import os
 import re
 import subprocess
 import sys
 import unicodedata
 from collections import OrderedDict, defaultdict
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asr_merge  # noqa: E402
 
 RAW = 'https://raw.githubusercontent.com/khaitq28/English-AJ-Hoge/master/'
 
@@ -59,11 +63,11 @@ def kind_of(name):
     n = re.sub(r'^[\d\s_.-]*ms\s', 'x ', n)  # "MS Censorship" is Microsoft, not mini-story
     if 'vocab' in n:
         return 'vocab'
-    if 'commentary' in n:
+    if re.search(r'comm(entary|ent)?\b', n):
         return 'commentary'
     if 'pov' in n:
         return 'pov'
-    if re.search(r'(mini[\s_-]?story|(^|[\s_])ms([\s_.-]|$))', n):
+    if re.search(r'(mini[\s_-]?stor|mini-\.|(^|[\s_])msi*([\s_.-]|$))', n):
         return 'ms'
     return 'main'
 
@@ -374,6 +378,7 @@ def mini_items(paras):
 
 def main():
     src, filelist, durations_path, out_path = sys.argv[1:5]
+    asr = asr_merge.load(sys.argv[5] if len(sys.argv) > 5 else None)
     try:
         durations = json.load(open(durations_path))
     except FileNotFoundError:
@@ -437,7 +442,7 @@ def main():
                 name = path.split('/')[-1]
                 paras, gloss = read_pdf(f'{src}/{path}')
                 texts[(kind_of(name), part_of(name))].append((name, paras, gloss))
-            tracks = []
+            tracks, extra = [], []
             title_words = set(words(title)) - STOP
             for path, sha, size in sorted(u['mp3'], key=lambda t: (KIND_ORDER[kind_of(t[0].split('/')[-1])], t[0])):
                 name = path.split('/')[-1]
@@ -456,17 +461,51 @@ def main():
                     for _, p, _ in tx:
                         paras += drop_title(p, title)
                 secs = durations.get(path)
+                tid = f'{uid}:{slug(name.rsplit(".", 1)[0])}'
+                cues, machine = [], False
+                rec = asr.get(tid)
+                if rec:
+                    if paras:
+                        cues = asr_merge.align([x for p in paras for x in sentences(p)], rec['words'],
+                                               round(secs * 1000) if secs else None)
+                        stats['cues_aligned'] += len(cues)
+                        stats['sentences_pdf'] += sum(len(sentences(p)) for p in paras)
+                        if not cues:
+                            # The PDF beside this recording is another text
+                            # (the article beside its commentary): keep it
+                            # to read, and use what is actually said.
+                            stats['pdf_not_spoken'] += 1
+                            extra.append((k, part, paras))
+                            paras = []
+                    if not paras:
+                        sents = asr_merge.asr_sentences(rec['words'])
+                        paras = asr_merge.asr_paragraphs(sents)
+                        cues = [list(c) for c in sents]
+                        machine = bool(paras)
+                        stats['tracks_machine_text'] += machine
+                else:
+                    stats['tracks_without_asr'] += 1
                 nwords = sum(len(words(p)) for p in paras)
                 label = KIND_VI[k] + (f' {part}' if part else '')
-                tracks.append({
-                    'id': f'{uid}:{slug(name.rsplit(".", 1)[0])}',
+                tr = {
+                    'id': tid,
                     'kind': k, 'title': label, 'url': RAW + quote(path),
                     'bytes': size, 'seconds': round(secs) if secs else None,
                     'words': nwords, 'text': paras,
-                })
+                }
+                if cues:
+                    tr['cues'] = cues
+                if machine:
+                    tr['asr'] = True
+                tracks.append(tr)
                 stats['tracks'] += 1
                 if paras:
                     stats['tracks_with_text'] += 1
+            for k, part, paras in extra:
+                label = KIND_VI[k] + (f' {part}' if part else '') + ' · bài đọc'
+                tracks.append({'id': f'{uid}:text-{k}{part.lower()}', 'kind': k, 'title': label,
+                               'url': None, 'bytes': 0, 'seconds': None,
+                               'words': sum(len(words(p)) for p in paras), 'text': paras})
             # Text-only kinds (no matching audio) are still useful to read.
             have = {(t['kind'], t['title']) for t in tracks}
             for (k, part), tx in texts.items():
@@ -481,9 +520,13 @@ def main():
             if not tracks:
                 continue
             tracks.sort(key=lambda t: (KIND_ORDER[t['kind']], t['title']))
-            main_t = next((t for t in tracks if t['kind'] == 'main' and t['text']), None)
-            ms_paras = [p for t in tracks if t['kind'] == 'ms' for p in t['text']]
-            pov_t = next((t for t in tracks if t['kind'] == 'pov' and t['text']), None)
+            def pick(kind):
+                # Written text first; what the machine heard only when there is none.
+                return ([t for t in tracks if t['kind'] == kind and t['text'] and not t.get('asr')]
+                        or [t for t in tracks if t['kind'] == kind and t['text']])
+            main_t = next(iter(pick('main')), None)
+            ms_paras = [p for t in pick('ms') for p in t['text']]
+            pov_t = next(iter(pick('pov')), None)
             glosses = []
             for tx in texts.values():
                 for _, _, g in tx:

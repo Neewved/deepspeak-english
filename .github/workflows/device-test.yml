@@ -1,0 +1,75 @@
+name: Device test (Android emulator)
+
+# Runs integration_test/ on an Android emulator: real downloads, real audio
+# player, real phone voice and storage. Screenshots and the test log are kept
+# as an artifact and on the device-shots branch.
+on:
+  push:
+    branches: ['**']
+    paths-ignore:
+      - 'tool/**'
+      - 'README.md'
+      - '.github/workflows/transcribe.yml'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/local/lib/node_modules "$AGENT_TOOLSDIRECTORY/CodeQL" /usr/share/swift || true
+          df -h / /home/runner
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          disk-size: 3000M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -no-metrics
+          script: bash -c 'set -o pipefail; mkdir -p build/screenshots; flutter drive --driver=test_driver/integration_test.dart --target=integration_test/aj_flow_test.dart -d emulator-5554 --no-pub 2>&1 | tee build/screenshots/drive.log'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-test
+          path: build/screenshots
+          retention-days: 14
+      - name: Keep screenshots on the device-shots branch
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          [ -d build/screenshots ] || exit 0
+          d=$(mktemp -d)
+          cp -r build/screenshots/. "$d"/
+          cd "$d"
+          git init -q -b device-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Device test of $GITHUB_SHA ($GITHUB_REF_NAME)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" device-shots

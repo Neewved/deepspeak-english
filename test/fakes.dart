@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'dart:io';
+
+import 'package:deepspeak/models/aj.dart';
+import 'package:deepspeak/services/aj_audio.dart';
 import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
 import 'package:flutter/foundation.dart';
@@ -109,4 +113,25 @@ class FakePlayer implements LessonPlayer {
   Future<void> setSpeed(double s) async => speed = s;
   @override
   Future<void> dispose() async {}
+}
+
+/// Never touches the disk or network: tracks in [have] count as downloaded.
+class FakeAjStore extends AjAudioStore {
+  FakeAjStore({this.have = const {}});
+  final Set<String> have;
+  final fetched = <String>[];
+
+  @override
+  Future<bool> has(AjTrack t) async => have.contains(t.id);
+  @override
+  Future<File> fileFor(AjTrack t) async => File('/tmp/aj/${t.id}.mp3');
+  @override
+  Future<File> fetch(AjTrack t, {void Function(double)? onProgress}) async {
+    fetched.add(t.id);
+    onProgress?.call(1);
+    return File('/tmp/aj/${t.id}.mp3');
+  }
+
+  @override
+  Future<int> usedBytes() async => 0;
 }

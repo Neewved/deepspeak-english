@@ -34,7 +34,7 @@ def main():
         items = [i for k, i in enumerate(picked)
                  if (k % (2 * n) if k % (2 * n) < n else 2 * n - 1 - k % (2 * n)) == shard]
         for i in items:
-            i['model'] = os.environ.get('MODEL', i['model'])
+            i['model'] = os.environ.get('MODEL') or i['model']
     else:
         items = [i for i in items if i['shard'] == shard]
     print(f'shard {shard}: {len(items)} tracks, '

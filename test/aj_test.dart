@@ -8,33 +8,11 @@ import 'package:deepspeak/screens/aj_screens.dart';
 import 'package:deepspeak/screens/aj_track_screen.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart';
 import 'package:deepspeak/screens/lessons_screen.dart';
-import 'package:deepspeak/services/aj_audio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
-
-/// Never touches the disk or network: tracks in [have] count as downloaded.
-class FakeAjStore extends AjAudioStore {
-  FakeAjStore({this.have = const {}});
-  final Set<String> have;
-  final fetched = <String>[];
-
-  @override
-  Future<bool> has(AjTrack t) async => have.contains(t.id);
-  @override
-  Future<File> fileFor(AjTrack t) async => File('/tmp/aj/${t.id}.mp3');
-  @override
-  Future<File> fetch(AjTrack t, {void Function(double)? onProgress}) async {
-    fetched.add(t.id);
-    onProgress?.call(1);
-    return File('/tmp/aj/${t.id}.mp3');
-  }
-
-  @override
-  Future<int> usedBytes() async => 0;
-}
 
 final AjLibrary _lib = AjLibrary.parse(
   File('assets/ajhoge.json').readAsStringSync(),
@@ -102,6 +80,35 @@ void main() {
       expect(u.lesson.questionCount, greaterThan(10));
       expect(_lib.next(u), isNotNull);
       expect(_lib.courseOf(u).id, _lib.courses.first.id);
+    });
+
+    test('every recording has its words, timed and in order', () {
+      var timed = 0, all = 0;
+      for (final c in _lib.courses) {
+        for (final u in c.units) {
+          for (final t in u.audioTracks) {
+            expect(t.hasText, isTrue, reason: t.id);
+            expect(t.hasCues, isTrue, reason: t.id);
+            for (var i = 0; i < t.cues.length; i++) {
+              final q = t.cues[i];
+              all++;
+              if (q.end - q.start >= const Duration(milliseconds: 300)) timed++;
+              expect(q.end >= q.start, isTrue, reason: t.id);
+              if (i > 0) {
+                expect(q.start >= t.cues[i - 1].start, isTrue, reason: t.id);
+              }
+              if (t.seconds != null) {
+                expect(
+                  q.start.inSeconds <= t.seconds! + 5,
+                  isTrue,
+                  reason: t.id,
+                );
+              }
+            }
+          }
+        }
+      }
+      expect(timed / all, greaterThan(0.97));
     });
 
     test('gap quiz hides one offered word per sentence', () {

@@ -3,14 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../models/aj.dart';
 import '../models/progress.dart';
+import '../services/speech.dart';
 import '../ui/widgets.dart';
 
 /// Listening check: the sentence is read aloud without showing it, and the
 /// learner picks the word they heard. The sentence appears after answering.
 class AjGapScreen extends StatefulWidget {
-  const AjGapScreen({super.key, required this.unit, this.seed});
+  const AjGapScreen({super.key, required this.unit, this.seed, this.voice});
   final AjUnit unit;
   final int? seed;
+
+  /// Reads the sentence; the phone's voice when null.
+  final Voice? voice;
 
   @override
   State<AjGapScreen> createState() => _AjGapScreenState();
@@ -42,13 +46,14 @@ class _AjGapScreenState extends State<AjGapScreen> with PracticeClock {
   @override
   void dispose() {
     appState.voice.stop();
+    widget.voice?.stop();
     super.dispose();
   }
 
   Future<void> _play() async {
     if (_i >= _items.length) return;
-    await AppScope.read(context).voice
-        .speak(_items[_i].sentence, speed: _speed);
+    final voice = widget.voice ?? AppScope.read(context).voice;
+    await voice.speak(_items[_i].sentence, speed: _speed);
   }
 
   void _pick(String w) {

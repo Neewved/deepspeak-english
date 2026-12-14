@@ -38,7 +38,9 @@ Tab **Bài học** có mục **Effortless English · AJ Hoge** với 5 khóa, 12
 - File nghe (khoảng 6,2 GB) không nằm trong repo này. App tải từng bài khi bạn mở, lưu trên máy để nghe không cần mạng, hoặc nghe trực tuyến. Có nút xóa bài nghe đã tải trong màn thư viện.
 - Mỗi bài có: nghe bài chính, từ vựng, mini-story, bình luận, góc nhìn (POV); trả lời mini-story bằng giọng nói; đọc theo và chấm phát âm, tốc độ nói; nghe chép; kiểm tra nghe (nghe câu, chọn từ đúng); thẻ cụm từ.
 - Tốc độ nghe: app biết số từ và độ dài của mỗi bài nghe, nên sau mỗi lượt nghe hết bài, bạn chọn mình hiểu được bao nhiêu và app ghi lại tốc độ nghe (từ/phút) ở mức hiểu đó.
-- Một số phần của bộ tài liệu không có lời (đa số bài từ vựng, mini-story khóa Original từ phần 2, phần bình luận), nên các phần đó chỉ nghe được, không chấm được.
+- Cả 440 bài nghe đều có lời chạy theo audio: câu đang nghe được tô đậm, bấm một câu để nghe từ đó, bật lặp để nghe đi nghe lại một câu.
+- Lời có PDF thì lấy từ PDF và khớp mốc thời gian bằng máy nghe chép (99,7% câu khớp). Phần không có PDF (đa số bài từ vựng, nhiều mini-story, bình luận, khoảng 42 giờ) thì lời do máy nghe chép (Whisper small.en), có thể sai vài từ, app có ghi chú điều này.
+- Đọc theo, nghe chép, mini-story và kiểm tra nghe dùng chính giọng AJ trong bài (cắt từng câu từ file gốc). Câu nào không có trong file nghe thì đọc bằng giọng máy của điện thoại.
 
 Tài liệu Effortless English có bản quyền. Repo này để riêng tư, chỉ dùng cá nhân.
 
@@ -50,3 +52,10 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 ```
 
 `filelist.txt` là kết quả của `git ls-tree -r -l HEAD` trong repo tài liệu.
+
+Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
+
+## Kiểm thử
+
+- `flutter test`: kiểm thử tự động (catalog thật, các màn hình, lời chạy theo audio, giọng gốc).
+- Workflow **Device test (Android emulator)** chạy `integration_test/aj_flow_test.dart` trên máy Android ảo: tải bài thật, phát audio thật, bấm câu để nhảy, nghe hết bài, đọc theo, mini-story, nghe chép, kiểm tra nghe, nghe trực tuyến các phần khác, xóa bài đã tải. Micro được giả lập vì máy ảo không có người nói. Ảnh chụp màn hình và nhật ký nằm trên nhánh `device-shots`.
