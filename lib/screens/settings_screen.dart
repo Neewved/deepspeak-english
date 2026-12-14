@@ -20,6 +20,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     'en-IN': 'Giọng Ấn Độ',
   };
 
+  static String _hm(int minutes) =>
+      '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
+
   Future<void> _testMic(AppState app) async {
     setState(() => _micStatus = 'Đang nghe, hãy nói "Hello, how are you?"');
     final heard = await app.ear.listen(
@@ -102,6 +105,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const SectionTitle('Nhắc học mỗi ngày'),
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  key: const Key('reminder-switch'),
+                  title: const Text('Nhắc giờ nghe bài'),
+                  subtitle: Text(
+                    s.reminderMinutes == null
+                        ? 'Đang tắt'
+                        : 'Mỗi ngày lúc ${_hm(s.reminderMinutes!)}',
+                  ),
+                  value: s.reminderMinutes != null,
+                  onChanged: (on) async {
+                    final ok = await app.setReminder(
+                      on ? (s.reminderMinutes ?? 20 * 60) : null,
+                    );
+                    if (!ok && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Cần cho phép DeepSpeak gửi thông báo trong cài đặt của điện thoại.',
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
+                if (s.reminderMinutes != null)
+                  ListTile(
+                    leading: const Icon(Icons.schedule),
+                    title: const Text('Đổi giờ nhắc'),
+                    trailing: Text(_hm(s.reminderMinutes!)),
+                    onTap: () async {
+                      final m = s.reminderMinutes!;
+                      final t = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+                      );
+                      if (t != null) {
+                        await app.setReminder(t.hour * 60 + t.minute);
+                      }
+                    },
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: 12),

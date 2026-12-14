@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/study_plan.dart';
 import '../models/aj.dart';
 import '../models/progress.dart';
 import '../services/aj_voice.dart';
@@ -482,6 +483,100 @@ class _UnitBodyState extends State<_UnitBody> {
     await _refresh();
   }
 
+  void _openStep(PlanStep st) {
+    final l = _u.lesson;
+    final k = st.kind;
+    if (k != null) {
+      final t = _u.audioTracks.firstWhere((t) => t.kind == k);
+      _go(AjTrackScreen(unit: _u, track: t));
+      return;
+    }
+    switch (st.act) {
+      case 'mini':
+        _goVoice(AjKind.ms, (v) => MiniStoryScreen(lesson: l, voice: v));
+      case 'shadow':
+        _goVoice(AjKind.main, (v) => ShadowScreen(lesson: l, voice: v));
+      case 'dict':
+        _goVoice(AjKind.main, (v) => DictationScreen(lesson: l, voice: v));
+    }
+  }
+
+  Widget _planCard(AppState app, LessonProgress lp) {
+    final cs = Theme.of(context).colorScheme;
+    final now = DateTime.now();
+    final day = planDay(lp, now);
+    final steps = planForDay(day, _u);
+    if (steps.isEmpty) return const SizedBox.shrink();
+    final doneToday = app.progress.activitiesOn(now);
+    final finished = lp.deepDays >= deepDaysTarget;
+    return Card(
+      key: const Key('plan-card'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    finished
+                        ? 'Đã đủ 7 ngày với bài này'
+                        : 'Kế hoạch 7 ngày · hôm nay ngày $day',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                for (var d = 1; d <= 7; d++)
+                  Container(
+                    width: 10,
+                    height: 10,
+                    margin: const EdgeInsets.only(left: 4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: d <= lp.deepDays
+                          ? good
+                          : d == day
+                          ? cs.primary
+                          : cs.outlineVariant,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              finished
+                  ? 'Nếu nghe hiểu trên 90%, sang bài mới. Còn khó thì nghe thêm vài ngày.'
+                  : 'Học sâu một bài trong 7 ngày rồi mới sang bài mới.',
+              style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            for (final st in steps)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                leading: Icon(
+                  doneToday.contains(st.act)
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: doneToday.contains(st.act) ? good : cs.primary,
+                ),
+                title: Text(
+                  st.title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(st.hint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openStep(st),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _go(Widget screen) async {
     AppScope.read(context).setCurrentAj(_u);
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
@@ -546,12 +641,7 @@ class _UnitBodyState extends State<_UnitBody> {
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            lp.deepDays >= deepDaysTarget
-                ? 'Bạn đã nghe bài này đủ $deepDaysTarget ngày. Nếu thấy dễ, sang bài mới.'
-                : 'Mỗi ngày nghe bài chính vài lượt, rồi làm các phần luyện bên dưới. '
-                      'Ở lại bài này khoảng $deepDaysTarget ngày.',
-          ),
+          _planCard(app, lp),
           const SizedBox(height: 12),
           SectionTitle(
             'Bài nghe',

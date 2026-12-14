@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/srs.dart';
+import 'logic/study_plan.dart';
 import 'logic/text_tools.dart';
 import 'models/aj.dart';
 import 'models/imported.dart';
@@ -14,6 +15,7 @@ import 'services/aj_audio.dart';
 import 'services/bulk_download.dart';
 import 'services/dictionary.dart';
 import 'services/meanings.dart';
+import 'services/reminders.dart';
 import 'services/speech.dart';
 
 /// Activity ids used for the daily plan.
@@ -94,6 +96,34 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  /// The reminder's line: what to study today.
+  String reminderText() {
+    final u = currentAjUnit;
+    if (u == null) return 'Nghe bài hôm nay vài lượt, chỉ cần 30 phút.';
+    return '${u.title}: nghe vài lượt và làm bước tiếp theo trong kế hoạch 7 ngày.';
+  }
+
+  /// Sets (or with null, turns off) the daily reminder.
+  Future<bool> setReminder(int? minutes) async {
+    if (minutes != null && !await Reminders.askPermission()) return false;
+    settings.reminderMinutes = minutes;
+    changed();
+    await refreshReminder();
+    return true;
+  }
+
+  /// Re-schedules the reminder with today's lesson in its text.
+  Future<void> refreshReminder() async {
+    final m = settings.reminderMinutes;
+    try {
+      if (m == null) {
+        await Reminders.cancel();
+      } else {
+        await Reminders.schedule(m ~/ 60, m % 60, reminderText());
+      }
+    } catch (_) {}
+  }
+
   /// Whether a sentence's meaning shows: always in 'both' mode, after a
   /// long press in 'tap' mode, never in 'en' mode or when not [allowed]
   /// (the learner hasn't heard the recording yet).
@@ -142,6 +172,9 @@ class AppState extends ChangeNotifier {
     }
     lp.listenDays.add(dayKey(DateTime.now()));
     progress.ajUnitId = u.id;
+    progress.dailyActivities
+        .putIfAbsent(dayKey(DateTime.now()), () => {})
+        .add(ajAct(t.kind));
     markActivity(t.kind == AjKind.pov ? Act.pov : Act.listen);
   }
 

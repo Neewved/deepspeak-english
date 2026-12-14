@@ -5,9 +5,9 @@ import 'package:deepspeak/services/dictionary.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final j =
-      jsonDecode(File('assets/dict.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final j = jsonDecode(
+    File('assets/dict.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final d = Dictionary(
     j['w'] as Map<String, dynamic>,
     j['f'] as Map<String, dynamic>,

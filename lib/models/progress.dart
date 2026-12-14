@@ -108,6 +108,9 @@ class Settings {
   /// 'en' (English only), 'both' (always) or 'tap' (tap a sentence).
   String meaning = 'tap';
 
+  /// Daily reminder time in minutes after midnight, or null when off.
+  int? reminderMinutes;
+
   Map<String, dynamic> toJson() => {
     'accent': accent,
     'listenSpeed': listenSpeed,
@@ -116,6 +119,7 @@ class Settings {
     'pitch': pitch,
     'theme': theme,
     'meaning': meaning,
+    'reminder': reminderMinutes,
   };
 
   void load(Map<String, dynamic> j) {
@@ -126,6 +130,7 @@ class Settings {
     pitch = (j['pitch'] as num?)?.toDouble() ?? pitch;
     theme = j['theme'] as String? ?? theme;
     meaning = j['meaning'] as String? ?? meaning;
+    reminderMinutes = j['reminder'] as int?;
   }
 }
 
