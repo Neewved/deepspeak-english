@@ -641,7 +641,6 @@ class _UnitBodyState extends State<_UnitBody> {
             ),
           ),
           const SizedBox(height: 12),
-          _planCard(app, lp),
           const SizedBox(height: 12),
           SectionTitle(
             'Bài nghe',
