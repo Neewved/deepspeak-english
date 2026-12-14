@@ -160,8 +160,9 @@ Future<void> tapText(WidgetTester t, String text) async {
 }
 
 Future<void> scrollTo(WidgetTester t, Finder f) async {
-  for (var i = 0; i < 40 && f.evaluate().isEmpty; i++) {
-    await t.drag(find.byType(Scrollable).last, const Offset(0, -300));
+  // Down first, then back up: the item may be above what is on screen.
+  for (var i = 0; i < 80 && f.evaluate().isEmpty; i++) {
+    await t.drag(find.byType(Scrollable).last, Offset(0, i < 30 ? -300 : 300));
     await t.pump(const Duration(milliseconds: 200));
   }
   await t.ensureVisible(f.first);
