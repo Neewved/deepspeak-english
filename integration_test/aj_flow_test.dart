@@ -338,7 +338,12 @@ void main() {
     await scrollTo(t, find.text('Mini-story: trả lời to'));
     await tapText(t, 'Mini-story: trả lời to');
     await pumpFor(t, const Duration(seconds: 2));
-    await t.tap(find.textContaining('Bắt đầu').first);
+    final start = find.textContaining(RegExp(r'^Bắt đầu \('));
+    expect(start, findsOneWidget);
+    await t.ensureVisible(start);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(start);
+    step('mini-story started');
     await waitFor(
       t,
       () => k >= 4 && find.textContaining('Nói câu trả lời').evaluate().isEmpty,
@@ -378,12 +383,14 @@ void main() {
     await tapText(t, 'Kiểm tra nghe');
     await pumpFor(t, const Duration(seconds: 2));
     await shot(t, '12-gap');
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 15 && state.progress.entries('gap').isEmpty; i++) {
       final opts = find.byType(OutlinedButton);
       if (opts.evaluate().isEmpty) break;
       await t.tap(opts.first);
       await pumpFor(t, const Duration(milliseconds: 600));
-      final next = find.text(i == 9 ? 'Xem kết quả' : 'Câu tiếp');
+      final next = find.byWidgetPredicate(
+        (w) => w is Text && (w.data == 'Câu tiếp' || w.data == 'Xem kết quả'),
+      );
       await scrollTo(t, next);
       await t.tap(next.first);
       await pumpFor(t, const Duration(seconds: 3));
