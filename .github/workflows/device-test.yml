@@ -51,7 +51,7 @@ jobs:
           disk-size: 3000M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -no-metrics
-          script: bash -c 'set -o pipefail; mkdir -p build/screenshots; (adb logcat -v time "*:W" > build/screenshots/logcat.txt 2>&1 &); flutter drive --driver=test_driver/integration_test.dart --target=integration_test/aj_flow_test.dart -d emulator-5554 --no-pub 2>&1 | tee build/screenshots/drive.log'
+          script: bash -c 'set -o pipefail; mkdir -p build/screenshots; flutter drive --driver=test_driver/integration_test.dart --target=integration_test/aj_flow_test.dart -d emulator-5554 --no-pub 2>&1 | tee build/screenshots/drive.log'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

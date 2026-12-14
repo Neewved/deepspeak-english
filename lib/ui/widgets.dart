@@ -100,69 +100,62 @@ class HeroBanner extends StatelessWidget {
   final Widget child;
   final List<Color>? colors;
 
+  static final _radius = BorderRadius.circular(28);
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
+    // Soft light spots are drawn as gradients over the banner, so nothing
+    // has to be clipped (clipping plus blur crashed some Android GPUs).
+    return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: _radius,
         gradient: LinearGradient(
           colors: colors ?? const [brandA, Color(0xFF7B4DFF), brandB],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: (colors?.first ?? brandA).withValues(alpha: 0.28),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
-      child: Stack(
-        children: [
-          // Soft circles for depth.
-          Positioned(
-            right: -40,
-            top: -50,
-            child: _Glow(size: 160, alpha: 0.14),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: _radius,
+          gradient: RadialGradient(
+            center: const Alignment(1.0, -1.1),
+            radius: 0.9,
+            colors: [
+              Colors.white.withValues(alpha: 0.16),
+              Colors.white.withValues(alpha: 0),
+            ],
           ),
-          Positioned(
-            left: -30,
-            bottom: -60,
-            child: _Glow(size: 130, alpha: 0.10),
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: _radius,
+            gradient: RadialGradient(
+              center: const Alignment(-1.0, 1.2),
+              radius: 0.7,
+              colors: [
+                Colors.white.withValues(alpha: 0.10),
+                Colors.white.withValues(alpha: 0),
+              ],
+            ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: Colors.white),
-              child: IconTheme.merge(
-                data: const IconThemeData(color: Colors.white),
-                child: child,
+          child: SizedBox(
+            width: double.infinity,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: DefaultTextStyle.merge(
+                style: const TextStyle(color: Colors.white),
+                child: IconTheme.merge(
+                  data: const IconThemeData(color: Colors.white),
+                  child: child,
+                ),
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow({required this.size, required this.alpha});
-  final double size;
-  final double alpha;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: Colors.white.withValues(alpha: alpha),
-    ),
-  );
 }
 
 /// Circular progress with a label in the middle.

@@ -241,11 +241,15 @@ void main() {
     step('course shown');
     await shot(t, '03-course');
     step('course screenshot taken');
+    await pumpFor(t, const Duration(seconds: 6));
+    step('course still alive after 6s');
     final unit = course.units.firstWhere(
       (u) => u.title.toLowerCase().contains('kiss'),
     );
     await scrollTo(t, find.text(unit.title));
+    step('scrolled to ${unit.title}');
     await tapText(t, unit.title);
+    step('unit tapped');
     await waitForText(t, 'Bài nghe');
     await shot(t, '04-unit');
     step('unit opened');
