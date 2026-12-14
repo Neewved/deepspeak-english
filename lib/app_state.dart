@@ -11,6 +11,7 @@ import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
 import 'services/aj_audio.dart';
+import 'services/meanings.dart';
 import 'services/speech.dart';
 
 /// Activity ids used for the daily plan.
@@ -45,6 +46,30 @@ class AppState extends ChangeNotifier {
   final AjAudioStore ajAudio;
 
   Future<AjLibrary>? _ajLoading;
+
+  /// Vietnamese meanings of lesson sentences; null until loaded.
+  Meanings? meanings;
+
+  Future<void>? _meaningsLoading;
+
+  /// Loads the Vietnamese meanings once, in the background.
+  Future<void> loadMeanings(AssetBundle bundle) =>
+      _meaningsLoading ??= Meanings.load(bundle).then((m) {
+        meanings = m;
+        notifyListeners();
+      }, onError: (Object _) {});
+
+  /// Whether a sentence's meaning shows: always in 'both' mode, after a
+  /// long press in 'tap' mode, never in 'en' mode or when not [allowed]
+  /// (the learner hasn't heard the recording yet).
+  bool showsMeaning({bool revealed = false, bool allowed = true}) {
+    if (!allowed || meanings == null) return false;
+    return switch (settings.meaning) {
+      'both' => true,
+      'tap' => revealed,
+      _ => false,
+    };
+  }
 
   /// Loads the AJ Hoge catalog once; screens waiting on it rebuild after.
   Future<AjLibrary> loadAj(AssetBundle bundle) {

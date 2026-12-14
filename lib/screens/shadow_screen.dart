@@ -7,6 +7,7 @@ import '../logic/scoring.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
 import '../services/speech.dart';
+import '../ui/meaning.dart';
 import '../ui/widgets.dart';
 
 /// Listen to a sentence, read it aloud, see which words came through.
@@ -24,6 +25,7 @@ class ShadowScreen extends StatefulWidget {
 
 class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
   bool _paragraphMode = false;
+  final Set<String> _revealed = {};
   int _index = 0;
   double _speed = 1.0;
   ReadingScore? _score;
@@ -145,6 +147,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Nhại giọng & phát âm'),
+        actions: const [MeaningModeButton()],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: Padding(
@@ -193,22 +196,42 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
           ),
           const SizedBox(height: 10),
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: _score == null
-                  ? Text(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onLongPress: () => setState(
+                () => _revealed.contains(target)
+                    ? _revealed.remove(target)
+                    : _revealed.add(target),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _score == null
+                        ? Text(
+                            target,
+                            style: TextStyle(
+                              fontSize: _paragraphMode ? 18 : 24,
+                              height: 1.4,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          )
+                        : MarkedText(
+                            marks: _score!.marks,
+                            fontSize: _paragraphMode ? 17 : 22,
+                            onWordTap: (m) =>
+                                app.voice.speak(m.display, speed: 0.7),
+                          ),
+                    MeaningText(
                       target,
-                      style: TextStyle(
-                        fontSize: _paragraphMode ? 18 : 24,
-                        height: 1.4,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    )
-                  : MarkedText(
-                      marks: _score!.marks,
-                      fontSize: _paragraphMode ? 17 : 22,
-                      onWordTap: (m) => app.voice.speak(m.display, speed: 0.7),
+                      revealed: _revealed.contains(target),
+                      fontSize: 15,
+                      padding: const EdgeInsets.only(top: 8),
                     ),
+                  ],
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 10),

@@ -7,6 +7,7 @@ import '../logic/answer_check.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
 import '../services/speech.dart';
+import '../ui/meaning.dart';
 import '../ui/widgets.dart';
 
 class _Turn {
@@ -50,6 +51,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
   late final List<MiniItem> _items =
       widget.onlyItems ?? widget.lesson.miniStory;
   final List<_Turn> _turns = [];
+  final Set<int> _revealed = {};
   final List<MiniItem> _missed = [];
   final List<int> _reactions = [];
   final _scroll = ScrollController();
@@ -230,6 +232,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
       appBar: AppBar(
         title: const Text('Mini-story'),
         actions: [
+          const MeaningModeButton(),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Center(
@@ -280,7 +283,15 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
                         : () => _restart(only: List.of(_missed)),
                   );
                 }
-                return _Bubble(turn: _turns[i]);
+                return _Bubble(
+                  turn: _turns[i],
+                  revealed: _revealed.contains(i),
+                  onLongPress: () => setState(
+                    () => _revealed.contains(i)
+                        ? _revealed.remove(i)
+                        : _revealed.add(i),
+                  ),
+                );
               },
             ),
           ),
@@ -411,8 +422,10 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.turn});
+  const _Bubble({required this.turn, this.revealed = false, this.onLongPress});
   final _Turn turn;
+  final bool revealed;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -431,67 +444,76 @@ class _Bubble extends StatelessWidget {
     }
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width * 0.8,
-        ),
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(18),
-            topRight: const Radius.circular(18),
-            bottomLeft: Radius.circular(mine ? 18 : 4),
-            bottomRight: Radius.circular(mine ? 4 : 18),
+      child: GestureDetector(
+        onLongPress: mine ? null : onLongPress,
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.sizeOf(context).width * 0.8,
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (turn.who == 2)
-              Text(
-                'Câu trả lời mẫu',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: fg.withValues(alpha: 0.7),
-                ),
-              ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (turn.who == 1)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: Icon(
-                      turn.ok == true ? Icons.check_circle : Icons.cancel,
-                      size: 18,
-                      color: turn.ok == true ? good : bad,
-                    ),
-                  ),
-                Flexible(
-                  child: Text(
-                    turn.text,
-                    style: TextStyle(
-                      fontSize: 17,
-                      color: fg,
-                      fontWeight: turn.question
-                          ? FontWeight.w700
-                          : FontWeight.w400,
-                    ),
-                  ),
-                ),
-              ],
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.only(
+              topLeft: const Radius.circular(18),
+              topRight: const Radius.circular(18),
+              bottomLeft: Radius.circular(mine ? 18 : 4),
+              bottomRight: Radius.circular(mine ? 4 : 18),
             ),
-            if (turn.who == 1 && turn.reaction != null)
-              Text(
-                'Phản xạ ${(turn.reaction!.inMilliseconds / 1000).toStringAsFixed(1)} giây',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: fg.withValues(alpha: 0.7),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (turn.who == 2)
+                Text(
+                  'Câu trả lời mẫu',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: fg.withValues(alpha: 0.7),
+                  ),
                 ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (turn.who == 1)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Icon(
+                        turn.ok == true ? Icons.check_circle : Icons.cancel,
+                        size: 18,
+                        color: turn.ok == true ? good : bad,
+                      ),
+                    ),
+                  Flexible(
+                    child: Text(
+                      turn.text,
+                      style: TextStyle(
+                        fontSize: 17,
+                        color: fg,
+                        fontWeight: turn.question
+                            ? FontWeight.w700
+                            : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-          ],
+              if (!mine)
+                MeaningText(
+                  turn.text,
+                  revealed: revealed,
+                  color: fg.withValues(alpha: 0.75),
+                ),
+              if (turn.who == 1 && turn.reaction != null)
+                Text(
+                  'Phản xạ ${(turn.reaction!.inMilliseconds / 1000).toStringAsFixed(1)} giây',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: fg.withValues(alpha: 0.7),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

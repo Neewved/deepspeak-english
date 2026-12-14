@@ -7,6 +7,7 @@ import '../models/aj.dart';
 import '../models/imported.dart' show Cue;
 import '../services/aj_voice.dart';
 import '../services/lesson_player.dart';
+import '../ui/meaning.dart';
 import '../ui/widgets.dart';
 import 'dictation_screen.dart';
 import 'imported_lesson_screen.dart' show lessonPlayerFactory;
@@ -45,6 +46,17 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
   int _cue = -1;
   int? _loopCue;
   bool _follow = true;
+
+  /// Sentences (or paragraphs) whose meaning the learner long-pressed open.
+  final Set<int> _revealed = {};
+
+  void _toggleMeaning(int i) => setState(
+    () => _revealed.contains(i) ? _revealed.remove(i) : _revealed.add(i),
+  );
+
+  /// Meanings stay hidden until the learner has heard the track once.
+  bool _meaningAllowed(AppState app) =>
+      !_t.hasAudio || !app.settings.hideTextFirst || app.ajListens(_t) > 0;
   late final List<GlobalKey> _cueKeys = [
     for (var i = 0; i < widget.track.cues.length; i++) GlobalKey(),
   ];
@@ -319,6 +331,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
+        actions: [if (_t.hasText) const MeaningModeButton()],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -394,12 +407,29 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (final p in _t.text)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            p,
-                            style: const TextStyle(fontSize: 16, height: 1.5),
+                      MeaningHint(allowed: _meaningAllowed(app)),
+                      for (var i = 0; i < _t.text.length; i++)
+                        GestureDetector(
+                          onLongPress: () => _toggleMeaning(i),
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _t.text[i],
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    height: 1.5,
+                                  ),
+                                ),
+                                MeaningText(
+                                  _t.text[i],
+                                  revealed: _revealed.contains(i),
+                                  allowed: _meaningAllowed(app),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                     ],
@@ -447,6 +477,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
 
   Widget _cueList() {
     final scheme = Theme.of(context).colorScheme;
+    final allowed = _meaningAllowed(AppScope.of(context));
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -486,6 +517,8 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                 ],
               ),
             ),
+            const SizedBox(height: 4),
+            MeaningHint(allowed: allowed),
             for (var i = 0; i < _t.cues.length; i++)
               InkWell(
                 key: _cueKeys[i],
@@ -495,19 +528,31 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                         _playCue(i);
                       }
                     : null,
+                onLongPress: () => _toggleMeaning(i),
                 child: Container(
                   color: i == _cue ? scheme.primaryContainer : null,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 6,
                   ),
-                  child: Text(
-                    _t.cues[i].text,
-                    style: TextStyle(
-                      fontSize: 16,
-                      height: 1.45,
-                      fontWeight: i == _cue ? FontWeight.w700 : null,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _t.cues[i].text,
+                        style: TextStyle(
+                          fontSize: 16,
+                          height: 1.45,
+                          fontWeight: i == _cue ? FontWeight.w700 : null,
+                        ),
+                      ),
+                      MeaningText(
+                        _t.cues[i].text,
+                        revealed: _revealed.contains(i),
+                        allowed: allowed,
+                        color: i == _cue ? scheme.onPrimaryContainer : null,
+                      ),
+                    ],
                   ),
                 ),
               ),

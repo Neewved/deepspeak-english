@@ -23,6 +23,7 @@ Future<void> main() async {
   );
   await state.applyVoiceSettings();
   runApp(DeepSpeakApp(state: state));
+  state.loadMeanings(rootBundle).ignore();
   if (progress.ajUnitId != null) state.loadAj(rootBundle).ignore();
 }
 
@@ -34,12 +35,20 @@ class DeepSpeakApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       state: state,
-      child: MaterialApp(
-        title: 'DeepSpeak',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
-        home: const Shell(),
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          title: 'DeepSpeak',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: switch (state.settings.theme) {
+            'light' => ThemeMode.light,
+            'dark' => ThemeMode.dark,
+            _ => ThemeMode.system,
+          },
+          home: const Shell(),
+        ),
       ),
     );
   }

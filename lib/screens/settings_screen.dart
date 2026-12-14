@@ -44,6 +44,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SectionTitle('Giao diện'),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Màu nền'),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    key: const Key('theme-choice'),
+                    segments: const [
+                      ButtonSegment(
+                        value: 'light',
+                        icon: Icon(Icons.light_mode),
+                        label: Text('Sáng'),
+                      ),
+                      ButtonSegment(
+                        value: 'dark',
+                        icon: Icon(Icons.dark_mode),
+                        label: Text('Tối'),
+                      ),
+                      ButtonSegment(
+                        value: 'system',
+                        icon: Icon(Icons.brightness_auto),
+                        label: Text('Theo máy'),
+                      ),
+                    ],
+                    selected: {s.theme},
+                    onSelectionChanged: (v) {
+                      s.theme = v.first;
+                      app.changed();
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  const Text('Nghĩa tiếng Việt của từng câu'),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    key: const Key('meaning-choice'),
+                    showSelectedIcon: false,
+                    segments: const [
+                      ButtonSegment(value: 'en', label: Text('Chỉ tiếng Anh')),
+                      ButtonSegment(value: 'tap', label: Text('Chạm để xem')),
+                      ButtonSegment(value: 'both', label: Text('Song ngữ')),
+                    ],
+                    selected: {s.meaning},
+                    onSelectionChanged: (v) {
+                      s.meaning = v.first;
+                      app.changed();
+                    },
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Ở lần nghe đầu, nghĩa luôn ẩn để bạn nghe bằng tai trước.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           const SectionTitle('Giọng đọc và nhận giọng'),
           Card(
             child: Column(
