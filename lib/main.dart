@@ -6,6 +6,7 @@ import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/review_screen.dart';
+import 'services/background_audio.dart';
 import 'services/speech.dart';
 import 'ui/widgets.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
     progress: progress,
   );
   await state.applyVoiceSettings();
+  await BackgroundAudio.init();
   runApp(DeepSpeakApp(state: state));
   state.loadMeanings(rootBundle).ignore();
   if (progress.ajUnitId != null) state.loadAj(rootBundle).ignore();

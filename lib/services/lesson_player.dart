@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:just_audio/just_audio.dart';
 
+import 'background_audio.dart';
+
 /// Plays one audio file. An interface so screens can be tested without audio.
 abstract class LessonPlayer {
   Future<Duration?> load(String path);
@@ -20,7 +22,13 @@ abstract class LessonPlayer {
   Future<void> dispose();
 }
 
-class DeviceLessonPlayer implements LessonPlayer {
+/// A player that can keep going with the screen off, with lock-screen
+/// controls.
+abstract interface class LockScreenPlayer {
+  void showOnLockScreen({required String title, String? album});
+}
+
+class DeviceLessonPlayer implements LessonPlayer, LockScreenPlayer {
   final AudioPlayer _p = AudioPlayer();
   final _done = StreamController<void>.broadcast();
   StreamSubscription<ProcessingState>? _sub;
@@ -52,8 +60,15 @@ class DeviceLessonPlayer implements LessonPlayer {
   Future<void> seek(Duration to) => _p.seek(to);
   @override
   Future<void> setSpeed(double speed) => _p.setSpeed(speed);
+
+  /// Shows this player on the lock screen, so it keeps going there.
+  @override
+  void showOnLockScreen({required String title, String? album}) =>
+      BackgroundAudio.instance?.attach(_p, title: title, album: album);
+
   @override
   Future<void> dispose() async {
+    BackgroundAudio.instance?.release(_p);
     await _sub?.cancel();
     await _done.close();
     await _p.dispose();

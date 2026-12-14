@@ -158,11 +158,20 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
     if (cached) await _openFile();
   }
 
+  /// Keeps playing with the screen off, with controls on the lock screen.
+  void _showOnLockScreen() {
+    final p = _player;
+    if (p case final LockScreenPlayer l) {
+      l.showOnLockScreen(title: _t.title, album: widget.unit.title);
+    }
+  }
+
   Future<void> _openFile() async {
     final app = AppScope.read(context);
     try {
       final f = await app.ajAudio.fileFor(_t);
       final d = await _player.load(f.path);
+      _showOnLockScreen();
       await _player.setSpeed(_speed);
       if (mounted) {
         setState(() {
@@ -206,6 +215,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
     setState(() => _error = null);
     try {
       final d = await _player.loadUrl(_t.url!);
+      _showOnLockScreen();
       await _player.setSpeed(_speed);
       if (mounted) {
         setState(() {

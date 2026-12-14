@@ -4,6 +4,7 @@
 // emulator has no one speaking into it.
 import 'dart:async';
 
+import 'package:deepspeak/services/background_audio.dart';
 import 'package:deepspeak/app_state.dart';
 import 'package:deepspeak/main.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart'
@@ -84,7 +85,7 @@ void step(String what) =>
     debugPrint('[STEP ${_clock.elapsed.inSeconds}s] $what');
 
 /// The real player, remembering where it is.
-class SpyPlayer implements LessonPlayer {
+class SpyPlayer implements LessonPlayer, LockScreenPlayer {
   SpyPlayer(this.inner) {
     inner.position.listen((p) => at = p);
     inner.completed.listen((_) => completions++);
@@ -116,6 +117,9 @@ class SpyPlayer implements LessonPlayer {
   Future<void> setSpeed(double speed) => inner.setSpeed(speed);
   @override
   Future<void> dispose() => inner.dispose();
+  @override
+  void showOnLockScreen({required String title, String? album}) =>
+      (inner as LockScreenPlayer).showOnLockScreen(title: title, album: album);
 }
 
 Future<void> pumpFor(WidgetTester t, Duration d) async {
@@ -206,6 +210,7 @@ void main() {
       progress: await AppState.loadProgress(),
     );
     await state.applyVoiceSettings();
+    await BackgroundAudio.init();
     await voice.speak('Hello, this is a test.');
     step(
       'phone voice probe: ${voice.timedOut == 0 ? 'works' : 'no voice engine'}',
@@ -269,6 +274,16 @@ void main() {
     );
     await shot(t, '06-track-playing');
     step('main track downloaded and playing');
+    final bg = BackgroundAudio.instance;
+    expect(bg, isNotNull, reason: 'background audio service started');
+    expect(bg!.mediaItem.value?.title, track.title);
+    await waitFor(
+      t,
+      () => bg.playbackState.value.playing,
+      timeout: const Duration(seconds: 10),
+      what: 'lock screen shows playing',
+    );
+    step('lock screen controls show "${track.title}" playing');
 
     if (track.hasCues) {
       // Tapping a sentence jumps there.
