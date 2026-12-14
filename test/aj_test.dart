@@ -82,6 +82,35 @@ void main() {
       expect(_lib.courseOf(u).id, _lib.courses.first.id);
     });
 
+    test('every recording has its words, timed and in order', () {
+      var timed = 0, all = 0;
+      for (final c in _lib.courses) {
+        for (final u in c.units) {
+          for (final t in u.audioTracks) {
+            expect(t.hasText, isTrue, reason: t.id);
+            expect(t.hasCues, isTrue, reason: t.id);
+            for (var i = 0; i < t.cues.length; i++) {
+              final q = t.cues[i];
+              all++;
+              if (q.end - q.start >= const Duration(milliseconds: 300)) timed++;
+              expect(q.end >= q.start, isTrue, reason: t.id);
+              if (i > 0) {
+                expect(q.start >= t.cues[i - 1].start, isTrue, reason: t.id);
+              }
+              if (t.seconds != null) {
+                expect(
+                  q.start.inSeconds <= t.seconds! + 5,
+                  isTrue,
+                  reason: t.id,
+                );
+              }
+            }
+          }
+        }
+      }
+      expect(timed / all, greaterThan(0.97));
+    });
+
     test('gap quiz hides one offered word per sentence', () {
       final quiz = buildGapQuiz(_kiss().lesson, count: 8, seed: 3);
       expect(quiz.length, 8);

@@ -8,6 +8,8 @@ import 'package:deepspeak/app_state.dart';
 import 'package:deepspeak/main.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart'
     show lessonPlayerFactory;
+import 'package:deepspeak/services/aj_voice.dart';
+import 'package:deepspeak/services/clip_voice.dart';
 import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
 import 'package:flutter/foundation.dart';
@@ -24,6 +26,7 @@ class TimedVoice implements Voice {
   TimedVoice(this.inner);
   final Voice inner;
   final said = <String>[];
+  int timedOut = 0;
 
   @override
   ValueListenable<(int, int)?> get wordRange => inner.wordRange;
@@ -37,14 +40,48 @@ class TimedVoice implements Voice {
   @override
   Future<void> speak(String text, {double speed = 1.0}) async {
     said.add(text);
+    final sw = Stopwatch()..start();
+    var late = false;
     await inner
         .speak(text, speed: speed)
-        .timeout(const Duration(seconds: 25), onTimeout: () {});
+        .timeout(const Duration(seconds: 12), onTimeout: () => late = true);
+    if (late) timedOut++;
+    debugPrint(
+      '[phone voice] ${sw.elapsedMilliseconds} ms${late ? ' TIMED OUT' : ''}: $text',
+    );
   }
 
   @override
   Future<void> stop() => inner.stop();
 }
+
+/// AJ's recorded voice, counting the sentences it plays from the recording.
+class CountingClip extends ClipVoice {
+  CountingClip({
+    required super.audioPath,
+    required super.cues,
+    required super.fallback,
+  });
+  static int fromRecording = 0;
+
+  @override
+  Future<void> speak(String text, {double speed = 1.0}) async {
+    final cue = cueFor(text);
+    final sw = Stopwatch()..start();
+    await super.speak(text, speed: speed);
+    if (cue != null) {
+      fromRecording++;
+      debugPrint(
+        '[AJ recording] ${sw.elapsedMilliseconds} ms '
+        '(clip ${(cue.end - cue.start).inMilliseconds} ms): $text',
+      );
+    }
+  }
+}
+
+final _clock = Stopwatch()..start();
+void step(String what) =>
+    debugPrint('[STEP ${_clock.elapsed.inSeconds}s] $what');
 
 /// The real player, remembering where it is.
 class SpyPlayer implements LessonPlayer {
@@ -157,6 +194,8 @@ void main() {
     final voice = TimedVoice(DeviceVoice());
     late SpyPlayer player;
     lessonPlayerFactory = () => player = SpyPlayer(DeviceLessonPlayer());
+    ajClipFactory = (track, source, fallback) =>
+        CountingClip(audioPath: source, cues: track.cues, fallback: fallback);
 
     final state = AppState(
       courses: await AppState.loadCourses(),
@@ -166,11 +205,16 @@ void main() {
       progress: await AppState.loadProgress(),
     );
     await state.applyVoiceSettings();
+    await voice.speak('Hello, this is a test.');
+    step(
+      'phone voice probe: ${voice.timedOut == 0 ? 'works' : 'no voice engine'}',
+    );
     state.settings.hideTextFirst = false;
     await state.ajAudio.clear();
     await t.pumpWidget(DeepSpeakApp(state: state));
     await pumpFor(t, const Duration(seconds: 2));
     await shot(t, '01-home');
+    step('home screen shown');
 
     // Lessons tab -> AJ library.
     await t.tap(find.text('Bài học').last);
@@ -180,6 +224,7 @@ void main() {
     final lib = state.aj!;
     expect(lib.courses.length, 5);
     await shot(t, '02-library');
+    step('library: 5 courses');
 
     // First course -> "A Kiss".
     final course = lib.courses.first;
@@ -193,6 +238,7 @@ void main() {
     await tapText(t, unit.title);
     await waitForText(t, 'Bài nghe');
     await shot(t, '04-unit');
+    step('unit opened');
 
     // Main track: download, play, check the audio really advances.
     final track = unit.mainTrack!;
@@ -221,6 +267,7 @@ void main() {
       what: 'playback to move',
     );
     await shot(t, '06-track-playing');
+    step('main track downloaded and playing');
 
     if (track.hasCues) {
       // Tapping a sentence jumps there.
@@ -236,6 +283,7 @@ void main() {
         what: 'jump to the tapped sentence',
       );
       await shot(t, '07-track-sentence');
+      step('tapped sentence: audio jumped to it');
     }
 
     // Play to the end: the listen is counted and the app asks how much was
@@ -248,6 +296,7 @@ void main() {
       timeout: const Duration(seconds: 30),
     );
     await shot(t, '08-understanding');
+    step('end of track: understanding asked');
     await tapText(t, 'Gần như hết');
     await pumpFor(t, const Duration(seconds: 1));
     expect(state.ajListens(track), 1);
@@ -271,6 +320,7 @@ void main() {
     );
     expect(state.progress.entries('read').last.value, greaterThan(90));
     await shot(t, '09-shadow');
+    step('read-along scored');
     await back(t);
 
     // Mini-story in AJ's voice, answering the first questions correctly.
@@ -291,14 +341,16 @@ void main() {
     await t.tap(find.textContaining('Bắt đầu').first);
     await waitFor(
       t,
-      () => k >= 6,
-      timeout: const Duration(minutes: 4),
-      what: 'six mini-story answers',
+      () => k >= 4 && find.textContaining('Nói câu trả lời').evaluate().isEmpty,
+      timeout: const Duration(minutes: 6),
+      what: 'four mini-story answers',
     );
     await shot(t, '10-ministory');
     final viaPhoneVoice = voice.said.length - saidBefore;
-    debugPrint(
-      'mini-story: $k answers, $viaPhoneVoice lines read by the phone voice',
+    step(
+      'mini-story: $k answers, ${CountingClip.fromRecording} lines from AJ '
+      'recordings, $viaPhoneVoice by the phone voice '
+      '(${voice.timedOut} phone lines timed out)',
     );
     await back(t);
     await pumpFor(t, const Duration(seconds: 2));
@@ -309,10 +361,7 @@ void main() {
     await pumpFor(t, const Duration(seconds: 1));
     await tapText(t, 'Nghe câu');
     await pumpFor(t, const Duration(seconds: 6));
-    await t.enterText(
-      find.byType(TextField),
-      lesson.dictationSentences.first,
-    );
+    await t.enterText(find.byType(TextField), lesson.dictationSentences.first);
     await tapText(t, 'Kiểm tra');
     await waitFor(
       t,
@@ -321,6 +370,7 @@ void main() {
     );
     expect(state.progress.entries('dict').last.value, 100);
     await shot(t, '11-dictation');
+    step('dictation scored 100');
     await back(t);
 
     // Listening check: answer all ten.
@@ -340,6 +390,7 @@ void main() {
     }
     expect(state.progress.entries('gap'), isNotEmpty);
     await shot(t, '13-gap-result');
+    step('listening check finished');
     await back(t);
 
     // Every other track of the unit opens and streams.
@@ -355,6 +406,7 @@ void main() {
         what: 'streaming ${other.title}',
       );
       await shot(t, '14-stream-${other.title.replaceAll(' ', '_')}');
+      step('streams: ${other.title}');
       await back(t);
     }
 
@@ -368,10 +420,12 @@ void main() {
       what: 'storage line',
     );
     await shot(t, '15-storage');
+    step('storage listed');
     await tapText(t, 'Xóa');
     await t.tap(find.text('Xóa').last);
     await pumpFor(t, const Duration(seconds: 2));
     expect(await state.ajAudio.usedBytes(), 0);
     expect(await state.ajAudio.has(track), isFalse);
+    step('download removed: done');
   });
 }

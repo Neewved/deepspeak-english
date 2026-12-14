@@ -1,5 +1,6 @@
 import 'package:deepspeak/app_state.dart';
 import 'package:deepspeak/models/aj.dart';
+import 'package:deepspeak/models/imported.dart' show Cue;
 import 'package:deepspeak/models/lesson.dart';
 import 'package:deepspeak/screens/aj_gap_screen.dart';
 import 'package:deepspeak/screens/aj_screens.dart';
@@ -100,6 +101,27 @@ void main() {
     expect(v.cueFor('Yes, Bob was a big fish.')!.start.inMilliseconds, 4500);
     expect(v.cueFor('No.'), isNull);
     expect(v.cueFor('Something else entirely here.'), isNull);
+  });
+
+  test('a line the speaker skipped (no time of its own) uses the phone', () {
+    final v = ClipVoice(
+      audioPath: '/x.mp3',
+      cues: [
+        Cue(
+          const Duration(seconds: 1),
+          const Duration(seconds: 3),
+          'Bob was a fish.',
+        ),
+        Cue(
+          const Duration(seconds: 3),
+          const Duration(seconds: 3),
+          'That is it: idiom meaning all.',
+        ),
+      ],
+      fallback: FakeVoice(),
+    );
+    expect(v.cueFor('Bob was a fish.'), isNotNull);
+    expect(v.cueFor('That is it: idiom meaning all.'), isNull);
   });
 
   test('unit voice uses the recordings in order, else the phone', () async {

@@ -42,7 +42,18 @@ class ClipVoice implements Voice {
   Future<void> configure({required String accent, double pitch = 1.0}) =>
       fallback.configure(accent: accent, pitch: pitch);
 
+  /// The stretch of the recording that says [text], or null when there is
+  /// none or its timing can't be right (too short for that many words), so
+  /// the phone voice reads it instead.
   Cue? cueFor(String text) {
+    final c = _match(text);
+    if (c == null) return null;
+    final n = normalizeWords(c.text).length;
+    final min = n * 100 < 300 ? 300 : n * 100;
+    return (c.end - c.start).inMilliseconds >= min ? c : null;
+  }
+
+  Cue? _match(String text) {
     final k = normalizeWords(text).join(' ');
     if (k.isEmpty) return null;
     for (var i = 0; i < cues.length; i++) {
