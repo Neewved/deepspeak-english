@@ -9,6 +9,7 @@ import 'screens/progress_screen.dart';
 import 'screens/review_screen.dart';
 import 'services/background_audio.dart';
 import 'services/speech.dart';
+import 'ui/effects.dart';
 import 'ui/widgets.dart';
 
 Future<void> main() async {
@@ -76,6 +77,7 @@ class _ShellState extends State<Shell> {
   int _tab = 0;
   AppState? _app;
   OverlayEntry? _toast;
+  final List<Celebration> _queue = [];
 
   @override
   void didChangeDependencies() {
@@ -83,26 +85,52 @@ class _ShellState extends State<Shell> {
     final app = AppScope.read(context);
     if (!identical(app, _app)) {
       _app?.levelUp.removeListener(_onLevelUp);
-      _app = app..levelUp.addListener(_onLevelUp);
+      _app?.celebration.removeListener(_onCelebration);
+      _app = app
+        ..levelUp.addListener(_onLevelUp)
+        ..celebration.addListener(_onCelebration);
+      // Shields cover yesterday if it was missed; checked once on opening.
+      WidgetsBinding.instance.addPostFrameCallback((_) => app.checkStreak());
     }
   }
 
   @override
   void dispose() {
     _app?.levelUp.removeListener(_onLevelUp);
+    _app?.celebration.removeListener(_onCelebration);
     _toast?.remove();
     super.dispose();
   }
 
-  /// A short banner on top of whatever screen is open; it takes no taps.
   void _onLevelUp() {
     final level = _app?.levelUp.value;
     if (level == null || !mounted) return;
     _app!.levelUp.value = null;
-    _toast?.remove();
+    final title = levelFor(xpForLevel(level)).title;
+    _enqueue(Celebration('🎉', 'Lên cấp $level!', title));
+  }
+
+  void _onCelebration() {
+    final c = _app?.celebration.value;
+    if (c == null || !mounted) return;
+    _app!.celebration.value = null;
+    _enqueue(c);
+  }
+
+  void _enqueue(Celebration c) {
+    _queue.add(c);
+    if (_toast == null) _next();
+  }
+
+  /// A banner on top of whatever screen is open, one at a time, with
+  /// confetti; it takes no taps.
+  void _next() {
+    if (!mounted || _queue.isEmpty) return;
     final overlay = Navigator.of(context).overlay;
     if (overlay == null) return;
-    final title = levelFor(xpForLevel(level)).title;
+    final c = _queue.removeAt(0);
+    Haptics.big();
+    showConfetti(context);
     late final OverlayEntry entry;
     entry = OverlayEntry(
       builder: (context) => Positioned(
@@ -114,16 +142,20 @@ class _ShellState extends State<Shell> {
             tween: Tween(begin: 0, end: 1),
             duration: const Duration(milliseconds: 3200),
             onEnd: () {
-              if (_toast == entry) _toast = null;
               entry.remove();
+              if (_toast == entry) _toast = null;
+              _next();
             },
             builder: (context, t, child) {
-              // Slide in, stay, fade out.
+              // Drop in with a bounce, stay, fade out.
               final o = t < 0.1 ? t / 0.1 : (t > 0.85 ? (1 - t) / 0.15 : 1.0);
+              final drop = Curves.elasticOut.transform(
+                (t / 0.25).clamp(0, 1).toDouble(),
+              );
               return Opacity(
                 opacity: o.clamp(0, 1),
                 child: Transform.translate(
-                  offset: Offset(0, -20 * (1 - o)),
+                  offset: Offset(0, -30 * (1 - drop)),
                   child: child,
                 ),
               );
@@ -133,20 +165,20 @@ class _ShellState extends State<Shell> {
               child: HeroBanner(
                 child: Row(
                   children: [
-                    const Text('🎉', style: TextStyle(fontSize: 30)),
+                    Text(c.icon, style: const TextStyle(fontSize: 30)),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Lên cấp $level!',
+                            c.title,
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                          Text(title),
+                          Text(c.detail),
                         ],
                       ),
                     ),
@@ -176,7 +208,10 @@ class _ShellState extends State<Shell> {
       body: IndexedStack(index: _tab, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: (i) {
+          Haptics.tap();
+          setState(() => _tab = i);
+        },
         destinations: [
           const NavigationDestination(
             icon: Icon(Icons.wb_sunny_outlined),

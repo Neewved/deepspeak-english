@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/scoring.dart';
 import '../logic/srs.dart';
 import '../logic/xp.dart';
+import '../ui/effects.dart';
 import '../ui/widgets.dart';
 import 'self_check_screen.dart';
 import 'word_book_screen.dart';
@@ -60,8 +61,18 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   void _grade(AppState app, Grade g) {
     _started ??= DateTime.now();
+    final before = app.combo;
     app.grade(_card!, g);
     _doneNow++;
+    if (g.index >= Grade.good.index) {
+      Haptics.right();
+      if (app.combo % 5 == 0 && app.combo > before) {
+        showXpFloat(context, AppState.comboBonus, label: 'Combo ${app.combo}');
+      }
+    } else {
+      Haptics.wrong();
+    }
+    if (app.dueCards().isEmpty && _doneNow >= 5) showConfetti(context);
     if (_doneNow % 10 == 0) {
       app.addSeconds(
         DateTime.now().difference(_started!).inSeconds,
@@ -140,102 +151,123 @@ class _ReviewScreenState extends State<ReviewScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  '${due.length} thẻ đến hạn · đã ôn $_doneNow',
-                  style: TextStyle(color: cs.onSurfaceVariant),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${due.length} thẻ đến hạn · đã ôn $_doneNow',
+                        style: TextStyle(color: cs.onSurfaceVariant),
+                      ),
+                    ),
+                    ComboBadge(combo: app.combo),
+                  ],
                 ),
                 const SizedBox(height: 10),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      children: [
-                        Text(
-                          _card!.kind == 'pron'
-                              ? 'Đọc thật rõ từ này'
-                              : 'Nói cụm tiếng Anh có nghĩa là',
-                          style: TextStyle(color: cs.onSurfaceVariant),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          _card!.front,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 320),
+                  transitionBuilder: (child, a) => FadeTransition(
+                    opacity: a,
+                    child: SlideTransition(
+                      position: Tween(
+                        begin: const Offset(0.15, 0),
+                        end: Offset.zero,
+                      ).animate(a),
+                      child: child,
+                    ),
+                  ),
+                  child: Card(
+                    key: ValueKey(_card!.id),
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        children: [
+                          Text(
+                            _card!.kind == 'pron'
+                                ? 'Đọc thật rõ từ này'
+                                : 'Nói cụm tiếng Anh có nghĩa là',
+                            style: TextStyle(color: cs.onSurfaceVariant),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextButton.icon(
-                              onPressed: () =>
-                                  app.voice.speak(_card!.back, speed: 0.8),
-                              icon: const Icon(Icons.volume_up),
-                              label: Text(
-                                _card!.kind == 'pron'
-                                    ? 'Nghe mẫu'
-                                    : 'Gợi ý bằng tai',
-                              ),
+                          const SizedBox(height: 10),
+                          Text(
+                            _card!.front,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
                             ),
-                          ],
-                        ),
-                        ValueListenableBuilder<bool>(
-                          valueListenable: app.ear.listening,
-                          builder: (context, on, _) =>
-                              ValueListenableBuilder<double>(
-                                valueListenable: app.ear.level,
-                                builder: (context, lv, _) => MicButton(
-                                  listening: on,
-                                  level: lv,
-                                  size: 64,
-                                  onTap: () => _speak(app),
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              TextButton.icon(
+                                onPressed: () =>
+                                    app.voice.speak(_card!.back, speed: 0.8),
+                                icon: const Icon(Icons.volume_up),
+                                label: Text(
+                                  _card!.kind == 'pron'
+                                      ? 'Nghe mẫu'
+                                      : 'Gợi ý bằng tai',
                                 ),
                               ),
-                        ),
-                        if (_revealed) ...[
-                          const Divider(height: 28),
-                          Text(
-                            _card!.back,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                              color: cs.primary,
-                            ),
+                            ],
                           ),
-                          if (_card!.example.isNotEmpty) ...[
-                            const SizedBox(height: 6),
+                          ValueListenableBuilder<bool>(
+                            valueListenable: app.ear.listening,
+                            builder: (context, on, _) =>
+                                ValueListenableBuilder<double>(
+                                  valueListenable: app.ear.level,
+                                  builder: (context, lv, _) => MicButton(
+                                    listening: on,
+                                    level: lv,
+                                    size: 64,
+                                    onTap: () => _speak(app),
+                                  ),
+                                ),
+                          ),
+                          if (_revealed) ...[
+                            const Divider(height: 28),
                             Text(
-                              _card!.example,
+                              _card!.back,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontStyle: FontStyle.italic,
-                              ),
-                            ),
-                          ],
-                          if (_spoken != null) ...[
-                            const SizedBox(height: 8),
-                            Text(
-                              'Máy nghe đúng ${_spoken!.round()}%',
                               style: TextStyle(
-                                color: scoreColor(_spoken!),
-                                fontWeight: FontWeight.w700,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                color: cs.primary,
                               ),
                             ),
+                            if (_card!.example.isNotEmpty) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                _card!.example,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontStyle: FontStyle.italic,
+                                ),
+                              ),
+                            ],
+                            if (_spoken != null) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                'Máy nghe đúng ${_spoken!.round()}%',
+                                style: TextStyle(
+                                  color: scoreColor(_spoken!),
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ] else ...[
+                            const SizedBox(height: 8),
+                            OutlinedButton(
+                              onPressed: () {
+                                setState(() => _revealed = true);
+                                app.voice.speak(_card!.back, speed: 0.9);
+                              },
+                              child: const Text('Xem đáp án'),
+                            ),
                           ],
-                        ] else ...[
-                          const SizedBox(height: 8),
-                          OutlinedButton(
-                            onPressed: () {
-                              setState(() => _revealed = true);
-                              app.voice.speak(_card!.back, speed: 0.9);
-                            },
-                            child: const Text('Xem đáp án'),
-                          ),
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

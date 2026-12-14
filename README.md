@@ -72,6 +72,15 @@ python3 -I tool/build_meanings.py <thư mục out-*.json> assets/vi.json
 python3 -I tool/build_dictionary.py EVDatabase.db tool/mt_sentences.json assets/dict.json
 ```
 
+## Bản 1.5: nhiệm vụ, hộp quà, gợi ý thông minh, hiệu ứng
+
+- **Nhiệm vụ hằng ngày:** 3 nhiệm vụ mỗi ngày (thời gian, luyện tập, trí nhớ), khó dần theo cấp. Xong cả 3 thì mở hộp quà: 20 đến 50 XP, có khi kèm khiên giữ chuỗi.
+- **Khiên giữ chuỗi:** cứ 7 ngày học liên tiếp được 1 khiên (giữ tối đa 2). Lỡ nghỉ một ngày thì khiên tự che, chuỗi ngày vẫn còn.
+- **Combo:** ôn đúng liền nhiều thẻ thì combo tăng, cứ 5 thẻ đúng liền được thưởng thêm XP.
+- **Gợi ý cho bạn:** máy chọn việc nên làm tiếp (cứu từ sắp quên, bước tiếp của bài, thẻ đến hạn, kỹ năng yếu nhất) và cho biết giờ bạn hay học, so sánh với tuần trước, dự báo ngày lên cấp.
+- **Từ của ngày:** một từ trong sổ cần ôn nhất, chạm để lật nghĩa và nghe đọc.
+- **Hiệu ứng:** pháo giấy khi lên cấp, có huy hiệu mới, mở hộp quà; XP bay lên khi nhận thưởng; số chạy, thẻ trượt, rung nhẹ khi trả lời; chuyển trang mượt hơn.
+
 ## Bản 1.4: điểm, thống kê, sổ từ, tự kiểm tra
 
 - **XP và cấp độ:** mỗi phút luyện 2 XP, nghe trọn bài 10 XP, mỗi bài kiểm tra 5 đến 15 XP tùy điểm, mỗi lượt ôn 1 đến 4 XP, thêm một từ 2 XP. Cấp n cần 50·n·(n−1) XP. Dữ liệu cũ được quy đổi ra XP khi mở bản mới (`lib/logic/xp.dart`).

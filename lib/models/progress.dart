@@ -170,6 +170,46 @@ class Progress {
   /// Review and self-check answers, all time.
   int answers = 0;
 
+  /// Per-day counters for the daily quests: answers, listens, combo, ...
+  Map<String, Map<String, int>> dayCounts = {};
+
+  /// Quest ids claimed per day.
+  Map<String, Set<String>> claimedQuests = {};
+
+  /// Days whose quest chest has been opened.
+  Set<String> chests = {};
+
+  /// Streak shields in hand (at most [maxFreezes]).
+  int freezes = 0;
+
+  /// Missed days a shield covered: they keep the streak alive.
+  Set<String> frozenDays = {};
+
+  /// The streak length that last earned a shield (every 7 days).
+  int freezeAwardedAt = 0;
+
+  /// Awards already celebrated; null until first checked.
+  Set<String>? seenAwards;
+
+  static const maxFreezes = 2;
+
+  /// A per-day counter.
+  int count(DateTime day, String key) => dayCounts[dayKey(day)]?[key] ?? 0;
+
+  void bump(String key, [int n = 1, DateTime? when]) {
+    final m = dayCounts.putIfAbsent(dayKey(when ?? DateTime.now()), () => {});
+    m[key] = (m[key] ?? 0) + n;
+  }
+
+  /// Keeps the largest value seen today for [key].
+  void best(String key, int value, [DateTime? when]) {
+    final m = dayCounts.putIfAbsent(dayKey(when ?? DateTime.now()), () => {});
+    if (value > (m[key] ?? 0)) m[key] = value;
+  }
+
+  bool keptOn(DateTime day) =>
+      secondsOn(day) >= 60 || frozenDays.contains(dayKey(day));
+
   int get totalXp => dailyXp.values.fold(0, (a, b) => a + b);
 
   int xpOn(DateTime day) => dailyXp[dayKey(day)] ?? 0;
@@ -221,11 +261,11 @@ class Progress {
   /// yet) with at least a minute of practice.
   int streak(DateTime now) {
     var d = DateTime(now.year, now.month, now.day);
-    if (secondsOn(d) < 60) d = d.subtract(const Duration(days: 1));
+    if (!keptOn(d)) d = DateTime(d.year, d.month, d.day - 1);
     var n = 0;
-    while (secondsOn(d) >= 60) {
+    while (keptOn(d)) {
       n++;
-      d = d.subtract(const Duration(days: 1));
+      d = DateTime(d.year, d.month, d.day - 1);
     }
     return n;
   }
@@ -279,6 +319,13 @@ class Progress {
     'hours': hourSeconds,
     'lookups': lookups,
     'answers': answers,
+    'counts': dayCounts,
+    'quests': claimedQuests.map((k, v) => MapEntry(k, v.toList())),
+    'chests': chests.toList(),
+    'freezes': freezes,
+    'frozen': frozenDays.toList(),
+    'freezeAt': freezeAwardedAt,
+    if (seenAwards != null) 'seenAwards': seenAwards!.toList(),
   };
 
   factory Progress.fromJson(Map<String, dynamic> j) {
@@ -328,6 +375,21 @@ class Progress {
       p.lookups[k] = (v as num).toInt();
     });
     p.answers = j['answers'] as int? ?? 0;
+    (j['counts'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.dayCounts[k] = {
+        for (final e in (v as Map<String, dynamic>).entries)
+          e.key: (e.value as num).toInt(),
+      };
+    });
+    (j['quests'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.claimedQuests[k] = (v as List).cast<String>().toSet();
+    });
+    p.chests = ((j['chests'] as List?) ?? const []).cast<String>().toSet();
+    p.freezes = (j['freezes'] as int? ?? 0).clamp(0, maxFreezes);
+    p.frozenDays = ((j['frozen'] as List?) ?? const []).cast<String>().toSet();
+    p.freezeAwardedAt = j['freezeAt'] as int? ?? 0;
+    final seen = j['seenAwards'] as List?;
+    p.seenAwards = seen?.cast<String>().toSet();
     return p;
   }
 

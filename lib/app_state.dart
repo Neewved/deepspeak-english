@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'logic/insights.dart';
+import 'logic/quests.dart';
 import 'logic/srs.dart';
 import 'logic/study_plan.dart';
 import 'logic/text_tools.dart';
@@ -97,6 +99,7 @@ class AppState extends ChangeNotifier {
               .firstWhere((_) => true, orElse: () => ''),
     );
     _gain(Xp.newCard);
+    progress.bump(QuestMetric.newCards);
     changed();
     return true;
   }
@@ -117,6 +120,7 @@ class AppState extends ChangeNotifier {
       example: example,
     );
     _gain(Xp.newCard);
+    progress.bump(QuestMetric.newCards);
     changed();
     return true;
   }
@@ -128,6 +132,7 @@ class AppState extends ChangeNotifier {
   void noteLookup(String word) {
     if (word.isEmpty) return;
     progress.lookups[word] = (progress.lookups[word] ?? 0) + 1;
+    progress.bump(QuestMetric.lookups);
     changed();
   }
 
@@ -143,6 +148,110 @@ class AppState extends ChangeNotifier {
   }
 
   LevelInfo get level => levelFor(progress.totalXp);
+
+  /// Moments worth a cheer (award, shield, chest); the shell shows them.
+  final ValueNotifier<Celebration?> celebration = ValueNotifier(null);
+
+  void celebrate(String icon, String title, String detail) =>
+      celebration.value = Celebration(icon, title, detail);
+
+  /// Answers in a row that were right, in the current sitting.
+  int combo = 0;
+
+  /// Combo bonus: every 5 right answers in a row earn this much.
+  static const comboBonus = 5;
+
+  /// Counts a right or wrong answer toward the combo. Returns the bonus XP.
+  int noteAnswer(bool right) {
+    if (!right) {
+      combo = 0;
+      return 0;
+    }
+    combo++;
+    progress.bump(QuestMetric.remembered);
+    progress.best(QuestMetric.combo, combo);
+    if (combo % 5 == 0) {
+      _gain(comboBonus);
+      return comboBonus;
+    }
+    return 0;
+  }
+
+  void resetCombo() => combo = 0;
+
+  List<Quest> get todayQuests => dailyQuests(progress, DateTime.now());
+
+  /// Collects a finished quest's XP. Returns false if not done or taken.
+  bool claimQuest(Quest q) {
+    final now = DateTime.now();
+    if (!q.done(progress, now) || q.claimed(progress, now)) return false;
+    progress.claimedQuests.putIfAbsent(dayKey(now), () => {}).add(q.id);
+    _gain(q.reward);
+    changed();
+    return true;
+  }
+
+  bool get chestReady {
+    final now = DateTime.now();
+    return allQuestsClaimed(progress, now) &&
+        !progress.chests.contains(dayKey(now));
+  }
+
+  bool get chestOpened => progress.chests.contains(dayKey(DateTime.now()));
+
+  /// Opens today's chest once all quests are claimed.
+  ChestReward? openChest() {
+    if (!chestReady) return null;
+    final now = DateTime.now();
+    final r = chestFor(progress, now);
+    progress.chests.add(dayKey(now));
+    if (r.freeze) progress.freezes++;
+    _gain(r.xp);
+    changed();
+    return r;
+  }
+
+  /// Uses shields on missed days and hands out a shield every 7 days.
+  void checkStreak([DateTime? at]) {
+    final now = at ?? DateTime.now();
+    final covered = applyFreezes(progress, now);
+    if (covered > 0) {
+      celebrate(
+        '🛡️',
+        'Chuỗi ngày được giữ',
+        covered == 1
+            ? 'Khiên đã che hôm bạn nghỉ, chuỗi ${progress.streak(now)} ngày vẫn còn.'
+            : 'Khiên đã che $covered ngày bạn nghỉ, chuỗi vẫn còn.',
+      );
+    }
+    if (awardStreakFreeze(progress, now)) {
+      celebrate(
+        '🛡️',
+        'Nhận 1 khiên bảo vệ chuỗi',
+        'Thưởng cho ${progress.streak(now)} ngày học liên tiếp. Khiên tự che một ngày bạn lỡ nghỉ.',
+      );
+    }
+    if (covered > 0) changed();
+  }
+
+  /// Celebrates awards earned since the last check.
+  void _checkAwards() {
+    final earned = {
+      for (final a in badges(progress, DateTime.now()))
+        if (a.earned) a.title: a,
+    };
+    final seen = progress.seenAwards;
+    if (seen == null) {
+      // First run with awards: what was already earned needs no cheer.
+      progress.seenAwards = earned.keys.toSet();
+      return;
+    }
+    for (final e in earned.entries) {
+      if (seen.add(e.key)) {
+        celebrate(e.value.icon, 'Huy hiệu mới: ${e.key}', e.value.detail);
+      }
+    }
+  }
 
   /// The reminder's line: what to study today.
   String reminderText() {
@@ -224,6 +333,7 @@ class AppState extends ChangeNotifier {
         .putIfAbsent(dayKey(DateTime.now()), () => {})
         .add(ajAct(t.kind));
     _gain(Xp.fullListen);
+    progress.bump(QuestMetric.listens);
     markActivity(t.kind == AjKind.pov ? Act.pov : Act.listen);
   }
 
@@ -316,6 +426,7 @@ class AppState extends ChangeNotifier {
     final lp = progress.lesson(lessonId);
     lp.listens++;
     _gain(Xp.fullListen);
+    progress.bump(QuestMetric.listens);
     lp.listenDays.add(dayKey(DateTime.now()));
     markActivity(Act.listen);
   }
@@ -326,6 +437,7 @@ class AppState extends ChangeNotifier {
   }
 
   void changed() {
+    _checkAwards();
     notifyListeners();
     save();
   }
@@ -360,6 +472,7 @@ class AppState extends ChangeNotifier {
     progress.hourSeconds[now.hour] += add;
     // XP for each full minute the day's total crosses.
     _gain((before + add) ~/ 60 * Xp.perMinute - before ~/ 60 * Xp.perMinute);
+    if (before < 60 && before + add >= 60) checkStreak(now);
     changed();
   }
 
@@ -381,11 +494,21 @@ class AppState extends ChangeNotifier {
       lp.listenDays.add(dayKey(DateTime.now()));
     }
     _gain(Xp.fullListen);
+    progress.bump(QuestMetric.listens);
     markActivity(pov ? Act.pov : Act.listen);
   }
 
   void record(ScoreEntry e) {
     progress.history.add(e);
+    switch (e.kind) {
+      case 'read' || 'mini' || 'talk':
+        progress.bump(QuestMetric.speak);
+      case 'dict' || 'repeat' || 'gap':
+        progress.bump(QuestMetric.dict);
+    }
+    if (e.kind != 'talk' && e.kind != 'self' && e.value >= 85) {
+      progress.bump(QuestMetric.good);
+    }
     _gain(Xp.forEntry(e.kind, e.value, e.wpm));
     if (progress.history.length > 3000) {
       progress.history.removeRange(0, progress.history.length - 3000);
@@ -424,6 +547,7 @@ class AppState extends ChangeNotifier {
         lessonId: l.id,
       );
       _gain(Xp.newCard);
+      progress.bump(QuestMetric.newCards);
       added = true;
     }
     if (added) changed();
@@ -462,6 +586,8 @@ class AppState extends ChangeNotifier {
   void grade(SrsCard c, Grade g) {
     review(c, g, DateTime.now());
     progress.answers++;
+    progress.bump(QuestMetric.answers);
+    noteAnswer(g.index >= Grade.good.index);
     _gain(Xp.review(g.index));
     markActivity(Act.review);
   }
@@ -481,6 +607,8 @@ class AppState extends ChangeNotifier {
       c.note(logSelfRemembered, now);
     }
     progress.answers++;
+    progress.bump(QuestMetric.answers);
+    noteAnswer(remembered);
     _gain(Xp.selfCheck + (remembered ? Xp.selfRemembered : 0));
     markActivity(Act.review);
   }
@@ -503,11 +631,26 @@ class AppState extends ChangeNotifier {
       ..hourSeconds = List<int>.filled(24, 0)
       ..lookups.clear()
       ..answers = 0
+      ..dayCounts.clear()
+      ..claimedQuests.clear()
+      ..chests.clear()
+      ..freezes = 0
+      ..frozenDays.clear()
+      ..freezeAwardedAt = 0
+      ..seenAwards = null
       ..currentLessonId = null
       ..dictationSpeed = 0.8;
     progress.settings = s;
     changed();
   }
+}
+
+/// A cheer the shell shows on top of any screen.
+class Celebration {
+  const Celebration(this.icon, this.title, this.detail);
+  final String icon;
+  final String title;
+  final String detail;
 }
 
 class AppScope extends InheritedNotifier<AppState> {

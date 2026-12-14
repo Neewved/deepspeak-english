@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:deepspeak/services/background_audio.dart';
 import 'package:deepspeak/app_state.dart';
+import 'package:deepspeak/logic/text_tools.dart';
 import 'package:deepspeak/main.dart';
 import 'package:deepspeak/screens/imported_lesson_screen.dart'
     show lessonPlayerFactory;
@@ -540,6 +541,44 @@ void main() {
     step('self-check: ${state.progress.entries('self').last.value.round()}%');
     await back(t);
     await back(t);
+
+    // Home: daily quests, the coach and the quest chest.
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .popUntil((r) => r.isFirst);
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.text('Hôm nay').last);
+    await pumpFor(t, const Duration(seconds: 3));
+    expect(find.byKey(const Key('quests-card')), findsOneWidget);
+    await shot(t, '22-home-quests');
+    await t.scrollUntilVisible(
+      find.byKey(const Key('coach-card')),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await pumpFor(t, const Duration(seconds: 2));
+    await shot(t, '23-coach');
+    step(
+      'coach: ${find.byKey(const Key('coach-top')).evaluate().length} top tip',
+    );
+    final today = dayKey(DateTime.now());
+    for (final q in state.todayQuests) {
+      state.progress.claimedQuests.putIfAbsent(today, () => {}).add(q.id);
+    }
+    state.changed();
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.scrollUntilVisible(
+      find.byKey(const Key('open-chest')),
+      -250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.tap(find.byKey(const Key('open-chest')));
+    await pumpFor(t, const Duration(milliseconds: 1500));
+    expect(find.byKey(const Key('chest-dialog')), findsOneWidget);
+    await shot(t, '24-chest');
+    step('chest opened: ${state.chestOpened}');
+    await t.tap(find.text('Tuyệt'));
+    await pumpFor(t, const Duration(seconds: 3));
 
     // Dark theme on the home screen.
     state.settings.theme = 'dark';

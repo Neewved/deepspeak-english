@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../logic/srs.dart';
 import '../logic/xp.dart';
 import '../models/progress.dart';
+import '../ui/effects.dart';
 import '../ui/widgets.dart';
 
 enum CheckPool { fading, leech, random, newest }
@@ -91,6 +92,7 @@ class _SelfCheckScreenState extends State<SelfCheckScreen> with PracticeClock {
       _remembered = 0;
       _xpAtStart = app.progress.totalXp;
     });
+    app.resetCombo();
   }
 
   void _reveal(AppState app) {
@@ -104,14 +106,20 @@ class _SelfCheckScreenState extends State<SelfCheckScreen> with PracticeClock {
     app.selfAssess(c, remembered: remembered);
     if (remembered) {
       _remembered++;
+      Haptics.right();
+      if (app.combo > 0 && app.combo % 5 == 0) {
+        showXpFloat(context, AppState.comboBonus, label: 'Combo ${app.combo}');
+      }
     } else {
       _forgot.add(c);
+      Haptics.wrong();
     }
     setState(() {
       _i++;
       _revealed = false;
     });
     if (_i >= _deck!.length) {
+      if (_remembered / _deck!.length >= 0.8) showConfetti(context);
       app.record(
         ScoreEntry(
           time: DateTime.now(),
@@ -128,7 +136,13 @@ class _SelfCheckScreenState extends State<SelfCheckScreen> with PracticeClock {
     final app = AppScope.of(context);
     final deck = _deck;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tự kiểm tra trí nhớ')),
+      appBar: AppBar(
+        title: const Text('Tự kiểm tra trí nhớ'),
+        actions: [
+          if (deck != null && _i < deck.length) ComboBadge(combo: app.combo),
+          const SizedBox(width: 12),
+        ],
+      ),
       body: deck == null
           ? _setup(app)
           : _i >= deck.length
