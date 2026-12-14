@@ -33,6 +33,10 @@ Future<void> main() async {
   }
 }
 
+// Built once: a new ThemeData on every rebuild would restyle the whole app.
+final _lightTheme = buildTheme(Brightness.light);
+final _darkTheme = buildTheme(Brightness.dark);
+
 class DeepSpeakApp extends StatelessWidget {
   const DeepSpeakApp({super.key, required this.state});
   final AppState state;
@@ -46,8 +50,8 @@ class DeepSpeakApp extends StatelessWidget {
         builder: (context, _) => MaterialApp(
           title: 'DeepSpeak',
           debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
+          theme: _lightTheme,
+          darkTheme: _darkTheme,
           themeMode: switch (state.settings.theme) {
             'light' => ThemeMode.light,
             'dark' => ThemeMode.dark,
