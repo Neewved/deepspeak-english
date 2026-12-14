@@ -9,6 +9,7 @@ import '../services/aj_voice.dart';
 import '../services/lesson_player.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
+import '../ui/word_lookup.dart';
 import 'dictation_screen.dart';
 import 'imported_lesson_screen.dart' show lessonPlayerFactory;
 import 'shadow_screen.dart';
@@ -46,6 +47,9 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
   int _cue = -1;
   int? _loopCue;
   bool _follow = true;
+
+  /// Tapping a word opens the dictionary instead of playing its sentence.
+  bool _lookup = false;
 
   /// Sentences (or paragraphs) whose meaning the learner long-pressed open.
   final Set<int> _revealed = {};
@@ -416,7 +420,7 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                WordText(
                                   _t.text[i],
                                   style: const TextStyle(
                                     fontSize: 16,
@@ -506,6 +510,13 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                     onSelected: (v) => setState(() => _follow = v),
                   ),
                   FilterChip(
+                    key: const Key('word-lookup'),
+                    avatar: const Icon(Icons.menu_book, size: 18),
+                    label: const Text('Chạm từ để tra'),
+                    selected: _lookup,
+                    onSelected: (v) => setState(() => _lookup = v),
+                  ),
+                  FilterChip(
                     label: const Text('Lặp câu đang nghe'),
                     selected: _loopCue != null,
                     onSelected: !_ready
@@ -538,14 +549,24 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        _t.cues[i].text,
-                        style: TextStyle(
-                          fontSize: 16,
-                          height: 1.45,
-                          fontWeight: i == _cue ? FontWeight.w700 : null,
+                      if (_lookup)
+                        WordText(
+                          _t.cues[i].text,
+                          style: TextStyle(
+                            fontSize: 16,
+                            height: 1.45,
+                            fontWeight: i == _cue ? FontWeight.w700 : null,
+                          ),
+                        )
+                      else
+                        Text(
+                          _t.cues[i].text,
+                          style: TextStyle(
+                            fontSize: 16,
+                            height: 1.45,
+                            fontWeight: i == _cue ? FontWeight.w700 : null,
+                          ),
                         ),
-                      ),
                       MeaningText(
                         _t.cues[i].text,
                         revealed: _revealed.contains(i),

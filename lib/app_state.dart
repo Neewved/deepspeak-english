@@ -11,6 +11,7 @@ import 'models/imported.dart';
 import 'models/lesson.dart';
 import 'models/progress.dart';
 import 'services/aj_audio.dart';
+import 'services/dictionary.dart';
 import 'services/meanings.dart';
 import 'services/speech.dart';
 
@@ -58,6 +59,36 @@ class AppState extends ChangeNotifier {
         meanings = m;
         notifyListeners();
       }, onError: (Object _) {});
+
+  /// English-Vietnamese dictionary for tapped words; null until loaded.
+  Dictionary? dictionary;
+
+  Future<Dictionary?>? _dictLoading;
+
+  /// Loads the dictionary once; null if it can't be read.
+  Future<Dictionary?> loadDictionary(AssetBundle bundle) =>
+      _dictLoading ??= Dictionary.load(bundle).then<Dictionary?>((d) {
+        dictionary = d;
+        return d;
+      }, onError: (Object _) => null);
+
+  /// Puts a looked-up word into spaced review (once).
+  bool addWordCard(DictEntry e) {
+    final id = 'w:${e.word}';
+    if (progress.cards.containsKey(id)) return false;
+    progress.cards[id] = SrsCard(
+      id: id,
+      kind: 'vocab',
+      front: e.shortMeaning,
+      back: e.word,
+      example: e.senses
+          .expand((s) => s.examples)
+          .map((x) => x.$1)
+          .firstWhere((_) => true, orElse: () => ''),
+    );
+    changed();
+    return true;
+  }
 
   /// Whether a sentence's meaning shows: always in 'both' mode, after a
   /// long press in 'tap' mode, never in 'en' mode or when not [allowed]

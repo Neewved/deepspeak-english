@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../models/lesson.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
+import '../ui/word_lookup.dart';
 
 /// Plays the main story (or the point-of-view story) sentence by sentence,
 /// highlighting each word as it is spoken.
@@ -36,6 +37,9 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
 
   /// Sentences whose meaning the learner long-pressed open.
   final Set<int> _revealed = {};
+
+  /// Tapping a word opens the dictionary instead of playing its sentence.
+  bool _lookup = false;
 
   List<List<int>> _paraIndex() {
     final paras = widget.pov
@@ -156,6 +160,14 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
             icon: Icon(showText ? Icons.visibility : Icons.visibility_off),
             onPressed: () => setState(() => _showText = !showText),
           ),
+          IconButton(
+            key: const Key('word-lookup'),
+            tooltip: _lookup ? 'Tắt tra từ' : 'Chạm từ để tra',
+            isSelected: _lookup,
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            onPressed: () => setState(() => _lookup = !_lookup),
+          ),
           const MeaningModeButton(),
         ],
       ),
@@ -200,6 +212,7 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
                                 ),
                                 revealed: _revealed.contains(i),
                                 meaningAllowed: meaningAllowed,
+                                lookup: _lookup,
                               ),
                         ],
                       ),
@@ -300,7 +313,9 @@ class _SentenceView extends StatelessWidget {
     this.onLongPress,
     this.revealed = false,
     this.meaningAllowed = true,
+    this.lookup = false,
   });
+  final bool lookup;
   final String text;
   final bool active;
   final bool playing;
@@ -352,6 +367,7 @@ class _SentenceView extends StatelessWidget {
   }
 
   Widget _english(AppState app, TextStyle style, ColorScheme cs) {
+    if (lookup && !playing) return WordText(text, style: style);
     return !playing
         ? Text(text, style: style)
         : ValueListenableBuilder<(int, int)?>(

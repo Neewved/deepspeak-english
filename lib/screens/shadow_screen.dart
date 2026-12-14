@@ -9,6 +9,7 @@ import '../models/progress.dart';
 import '../services/speech.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
+import '../ui/word_lookup.dart';
 
 /// Listen to a sentence, read it aloud, see which words came through.
 /// Also measures reading speed in words per minute.
@@ -209,7 +210,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _score == null
-                        ? Text(
+                        ? WordText(
                             target,
                             style: TextStyle(
                               fontSize: _paragraphMode ? 18 : 24,
@@ -220,8 +221,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
                         : MarkedText(
                             marks: _score!.marks,
                             fontSize: _paragraphMode ? 17 : 22,
-                            onWordTap: (m) =>
-                                app.voice.speak(m.display, speed: 0.7),
+                            onWordTap: (m) => showWordSheet(context, m.display),
                           ),
                     MeaningText(
                       target,
