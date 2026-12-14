@@ -1,0 +1,83 @@
+name: Translate lessons to Vietnamese
+
+# Run by hand. Translates tool/mt_sentences.json with an open model on CPU
+# and pushes the result to the mt-data branch (mt/<run id>/*.json).
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: 'Comma-separated models: vinai, envit5, nllb600, nllb1.3, opus'
+        required: true
+        default: 'vinai'
+      shards:
+        description: 'Runners per model'
+        required: true
+        default: '20'
+      sample:
+        description: 'Only this many sentences (0 = all), to compare models'
+        required: true
+        default: '0'
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          models = [m.strip() for m in "${{ inputs.models }}".split(',') if m.strip()]
+          n = int("${{ inputs.shards }}")
+          print('matrix=' + json.dumps({'include': [{'model': m, 'shard': s} for m in models for s in range(n)]}))
+          PY
+  translate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tool
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install transformers==4.46.3 sentencepiece protobuf
+      - run: python tool/translate.py tool/mt_sentences.json ${{ matrix.model }} ${{ matrix.shard }} ${{ inputs.shards }} out-${{ matrix.model }}-${{ matrix.shard }}.json ${{ inputs.sample }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mt-${{ matrix.model }}-${{ matrix.shard }}
+          path: out-*.json
+          retention-days: 30
+  collect:
+    needs: translate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mt-*
+          path: got
+          merge-multiple: true
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          d=$(mktemp -d)
+          cd "$d"
+          git init -q -b mt-data
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch -q origin mt-data && git checkout -q -B mt-data FETCH_HEAD || true
+          mkdir -p "mt/${GITHUB_RUN_ID}"
+          cp "$GITHUB_WORKSPACE"/got/*.json "mt/${GITHUB_RUN_ID}/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Translations from run ${GITHUB_RUN_ID} (${{ inputs.models }})"
+          git push -q origin HEAD:mt-data
