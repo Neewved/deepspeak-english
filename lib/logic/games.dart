@@ -572,13 +572,65 @@ class PairRound {
 }
 
 /// [n] rounds with no pair twice in a row.
-List<PairRound> pairRounds(math.Random r, {int n = 10}) {
-  final order = [...minimalPairs]..shuffle(r);
+/// [n] rounds of minimal pairs. With [focuses], only pairs for those sounds
+/// are used, topped up with others when there are fewer than five.
+List<PairRound> pairRounds(math.Random r, {int n = 10, Set<String>? focuses}) {
+  var order = [...minimalPairs]..shuffle(r);
+  if (focuses != null && focuses.isNotEmpty) {
+    final mine = [
+      for (final p in order)
+        if (focuses.contains(p.focus)) p,
+    ];
+    if (mine.isNotEmpty) {
+      final rest = [
+        for (final p in order)
+          if (!focuses.contains(p.focus)) p,
+      ];
+      while (mine.length < 5 && rest.isNotEmpty) {
+        mine.add(rest.removeLast());
+      }
+      order = mine..shuffle(r);
+    }
+  }
   return [
     for (var i = 0; i < n; i++)
       PairRound(order[i % order.length], r.nextBool()),
   ];
 }
+
+/// How well one sound is heard in the minimal pairs game.
+class SoundScore {
+  const SoundScore(this.focus, this.right, this.wrong);
+  final String focus;
+  final int right;
+  final int wrong;
+  int get total => right + wrong;
+  int get accuracy => total == 0 ? 0 : (right * 100 / total).round();
+}
+
+/// Every sound heard at least [minTries] times, weakest first.
+List<SoundScore> soundScores(Map<String, List<int>> stats, {int minTries = 3}) {
+  final out = [
+    for (final e in stats.entries)
+      if (e.value.length >= 2 && e.value[0] + e.value[1] >= minTries)
+        SoundScore(e.key, e.value[0], e.value[1]),
+  ];
+  out.sort((a, b) {
+    final c = a.accuracy.compareTo(b.accuracy);
+    return c != 0 ? c : b.total.compareTo(a.total);
+  });
+  return out;
+}
+
+/// The sounds still often mixed up: below [below] percent right.
+List<SoundScore> weakSounds(
+  Map<String, List<int>> stats, {
+  int minTries = 3,
+  int below = 80,
+}) => [
+  for (final s in soundScores(stats, minTries: minTries))
+    if (s.accuracy < below) s,
+];
 
 // ---------------------------------------------------------------------------
 // Word match

@@ -221,6 +221,24 @@ void main() {
     await state.ajAudio.clear();
     await t.pumpWidget(DeepSpeakApp(state: state));
     await pumpFor(t, const Duration(seconds: 2));
+
+    // First launch: the welcome pages.
+    if (find.byKey(const Key('onboarding')).evaluate().isNotEmpty) {
+      await shot(t, '00a-welcome');
+      await t.tap(find.byKey(const Key('onboard-next')));
+      await pumpFor(t, const Duration(seconds: 1));
+      await t.tap(find.byKey(const Key('goal-20')));
+      await pumpFor(t, const Duration(milliseconds: 500));
+      await shot(t, '00b-goal');
+      await t.tap(find.byKey(const Key('onboard-next')));
+      await pumpFor(t, const Duration(seconds: 1));
+      await shot(t, '00c-voice');
+      await t.tap(find.byKey(const Key('onboard-start')));
+      await pumpFor(t, const Duration(seconds: 2));
+      expect(state.settings.onboarded, isTrue);
+      expect(state.settings.dailyGoalMinutes, 20);
+      step('onboarding: done');
+    }
     await shot(t, '01-home');
     step('home screen shown');
 
@@ -622,6 +640,21 @@ void main() {
     await shot(t, '30-pairs');
     await back(t);
 
+    // Sounds often mixed up, and practice on just those.
+    for (var i = 0; i < 4; i++) {
+      state.noteSound('l và r', i == 0);
+      state.noteSound('th và s', i < 2);
+    }
+    await pumpFor(t, const Duration(seconds: 1));
+    expect(find.byKey(const Key('weak-sounds')), findsOneWidget);
+    await shot(t, '32-weak-sounds');
+    await t.tap(find.byKey(const Key('practice-weak')));
+    await pumpFor(t, const Duration(seconds: 3));
+    expect(find.byKey(const Key('pairs-a')), findsOneWidget);
+    await shot(t, '33-weak-practice');
+    step('weak sounds: practice opened');
+    await back(t);
+
     await t.tap(find.byKey(const Key('game-match')));
     await pumpFor(t, const Duration(seconds: 2));
     await t.tap(find.byKey(const Key('match-en-0')));
@@ -635,6 +668,23 @@ void main() {
       'match: score ${find.byKey(const Key('game-score')).evaluate().length}',
     );
     await back(t);
+    await back(t);
+
+    // The weekly report.
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .popUntil((r) => r.isFirst);
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.text('Tiến bộ').last);
+    await pumpFor(t, const Duration(seconds: 2));
+    await t.tap(find.byKey(const Key('open-report')));
+    await pumpFor(t, const Duration(seconds: 2));
+    expect(find.byKey(const Key('report-card')), findsOneWidget);
+    await shot(t, '34-report');
+    await t.drag(find.byKey(const Key('report-list')), const Offset(0, -500));
+    await pumpFor(t, const Duration(seconds: 1));
+    await shot(t, '35-report-compare');
+    step('weekly report shown');
     await back(t);
 
     // Dark theme on the home screen.

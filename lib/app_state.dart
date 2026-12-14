@@ -275,6 +275,32 @@ class AppState extends ChangeNotifier {
     );
   }
 
+  /// Counts a minimal-pair answer for the weak-sounds list.
+  void noteSound(String focus, bool right) {
+    progress.noteSound(focus, right);
+    changed();
+  }
+
+  /// Notes that the progress was saved to a backup file just now.
+  void markBackedUp([DateTime? at]) {
+    progress.lastBackup = at ?? DateTime.now();
+    changed();
+  }
+
+  /// Puts a restored backup in place of the current progress.
+  Future<void> restore(Progress p) async {
+    p.settings.onboarded = true;
+    p.seenAwards ??= {
+      for (final a in badges(p, DateTime.now()))
+        if (a.earned) a.title,
+    };
+    progress = p;
+    combo = 0;
+    changed();
+    await applyVoiceSettings();
+    await refreshReminder();
+  }
+
   /// The reminder's line: what to study today.
   String reminderText() {
     final u = currentAjUnit;
@@ -388,7 +414,9 @@ class AppState extends ChangeNotifier {
   final Voice voice;
   final Ear ear;
   final List<Lesson> lessons;
-  final Progress progress;
+
+  /// Replaced as a whole when a backup is restored.
+  Progress progress;
 
   static Future<List<Lesson>> loadLessons(AssetBundle bundle) async {
     final raw = await bundle.loadString('assets/lessons.json');
@@ -662,6 +690,7 @@ class AppState extends ChangeNotifier {
       ..seenAwards = null
       ..gameBest.clear()
       ..gamePlays.clear()
+      ..soundStats.clear()
       ..currentLessonId = null
       ..dictationSpeed = 0.8;
     progress.settings = s;

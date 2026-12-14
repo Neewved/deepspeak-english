@@ -27,7 +27,8 @@ List<Lesson> _lessons() {
 }
 
 AppState _state() =>
-    AppState(voice: FakeVoice(), ear: FakeEar(), lessons: _lessons());
+    AppState(voice: FakeVoice(), ear: FakeEar(), lessons: _lessons())
+      ..settings.onboarded = true;
 
 Widget _wrap(AppState s, Widget child) => AppScope(
   state: s,

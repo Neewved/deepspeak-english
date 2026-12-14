@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../ui/backup_actions.dart';
 import '../ui/widgets.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -262,6 +263,42 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SectionTitle('Dữ liệu'),
           Card(
+            key: const Key('backup-card'),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Sao lưu tiến độ',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Lưu điểm, sổ từ, thời gian học và cài đặt ra một file. '
+                    'Khi cài lại app hay đổi máy, mở file đó để học tiếp. '
+                    '${lastBackupText(app.progress.lastBackup)}.',
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    key: const Key('backup-save'),
+                    onPressed: () => backupNow(context),
+                    icon: const Icon(Icons.save_alt),
+                    label: const Text('Sao lưu ra file'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    key: const Key('backup-restore'),
+                    onPressed: () => restoreFlow(context),
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Khôi phục từ file'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
             child: ListTile(
               leading: const Icon(Icons.delete_outline, color: bad),
               title: const Text('Xóa toàn bộ tiến độ'),
@@ -297,7 +334,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Text(
                 'DeepSpeak học theo tinh thần "học bằng tai": nghe nhiều, lặp sâu một bài trong nhiều ngày, '
                 'mini-story hỏi đáp để luyện phản xạ, nghe câu chuyện ở góc nhìn và thì khác, học cụm từ thay vì từ rời. '
-                'Mọi bài học trong app là nội dung tự viết, không sao chép bài của khóa học nào. '
+                'Các bài có sẵn là nội dung tự viết. Phần Effortless English dùng bài và giọng đọc của AJ Hoge, chỉ để học cá nhân. '
                 'Điểm phát âm là mức máy nhận giọng nói nghe hiểu bạn, không phải chấm từng âm như giáo viên.',
               ),
             ),

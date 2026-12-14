@@ -9,6 +9,7 @@ import '../logic/xp.dart';
 import '../models/progress.dart';
 import '../ui/charts.dart';
 import '../ui/widgets.dart';
+import 'report_screen.dart';
 import 'self_check_screen.dart';
 import 'word_book_screen.dart';
 
@@ -61,6 +62,16 @@ class ProgressScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Tiến bộ'),
+          actions: [
+            IconButton(
+              key: const Key('open-report'),
+              tooltip: 'Báo cáo tuần',
+              icon: const Icon(Icons.insights),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ReportScreen()),
+              ),
+            ),
+          ],
           bottom: const TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,

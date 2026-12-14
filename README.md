@@ -55,6 +55,13 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.7: sao lưu, âm hay nhầm, báo cáo tuần, màn chào
+
+- **Sao lưu và khôi phục:** Cài đặt > Dữ liệu > "Sao lưu ra file" lưu toàn bộ tiến độ (XP, chuỗi ngày, sổ từ, kỷ lục, cài đặt) vào một file `deepspeak-sao-luu-NGÀY.json` ở nơi bạn chọn. "Khôi phục từ file" cho xem file gồm bao nhiêu ngày học, XP, thẻ rồi mới thay. Nên sao lưu trước khi gỡ app để cài bản mới. Trợ lý nhắc sao lưu nếu đã hơn 7 ngày chưa lưu.
+- **Âm hay nhầm:** mỗi câu trả lời ở trò Cặp âm dễ nhầm được ghi theo âm (l và r, i ngắn và i dài, th và s...). Âm nào đúng dưới 80% sau ít nhất 3 lần hiện ở khu trò chơi, kèm nút "Luyện riêng các âm này" chỉ ra các cặp từ của những âm đó. Trợ lý cũng gợi ý âm yếu nhất.
+- **Báo cáo tuần:** nút biểu đồ ở trang Tiến bộ. Thẻ thành tích có phút học, XP, số ngày học, chuỗi ngày, biểu đồ 7 ngày, kỹ năng mạnh nhất, ngày chăm nhất; lưu được thành ảnh PNG để chia sẻ. Bên dưới là so sánh với tuần trước và gợi ý cho tuần tới. Chủ nhật và thứ Hai trợ lý nhắc xem báo cáo.
+- **Màn chào lần đầu:** giới thiệu cách học, chọn mục tiêu mỗi ngày (10 đến 60 phút), chọn giọng đọc, bật nhắc học lúc 20:00. Có nút khôi phục bản sao lưu ngay từ đầu. Người đã dùng bản cũ không thấy màn này.
+
 ## Bản 1.6: khu trò chơi
 
 Mở từ thẻ "Khu trò chơi" ở trang Hôm nay. Mọi trò dùng câu và từ trong bài của bạn.

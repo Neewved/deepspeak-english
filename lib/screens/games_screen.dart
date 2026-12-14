@@ -114,6 +114,7 @@ class _GamesScreenState extends State<GamesScreen> {
             ),
           ),
           const SizedBox(height: 12),
+          const WeakSoundsCard(),
           for (final (i, g) in gameInfos.indexed) ...[
             Entrance(
               index: i,
@@ -135,6 +136,113 @@ class _GamesScreenState extends State<GamesScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The sounds most often mixed up in the minimal pairs game, with a button
+/// to practise just those. Shows nothing until a few have been tried.
+class WeakSoundsCard extends StatelessWidget {
+  const WeakSoundsCard({super.key, this.bottom = 12});
+  final double bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final scores = soundScores(app.progress.soundStats);
+    if (scores.isEmpty) return const SizedBox.shrink();
+    final weak = weakSounds(app.progress.soundStats);
+    final cs = Theme.of(context).colorScheme;
+    final shown = (weak.isEmpty ? scores.reversed.toList() : weak).take(3);
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottom),
+      child: Card(
+        key: const Key('weak-sounds'),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                weak.isEmpty ? '👂 Tai bạn đã nghe chắc' : '👂 Âm bạn hay nhầm',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                weak.isEmpty
+                    ? 'Mọi âm đã luyện đều đúng từ 80% trở lên.'
+                    : 'Tính từ các lượt chơi Cặp âm dễ nhầm.',
+                style: TextStyle(color: cs.onSurfaceVariant),
+              ),
+              const SizedBox(height: 10),
+              for (final w in shown)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              w.focus,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '${w.accuracy}% · ${w.total} lần',
+                            style: TextStyle(
+                              color: w.accuracy < 60
+                                  ? bad
+                                  : w.accuracy < 80
+                                  ? warn
+                                  : good,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: w.accuracy / 100,
+                          minHeight: 6,
+                          color: w.accuracy < 60
+                              ? bad
+                              : w.accuracy < 80
+                              ? warn
+                              : good,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (weak.isNotEmpty)
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const Key('practice-weak'),
+                    onPressed: () => _open(
+                      context,
+                      GamePlayScreen(
+                        game: GameId.pairs,
+                        focuses: {for (final w in weak.take(3)) w.focus},
+                      ),
+                    ),
+                    icon: const Icon(Icons.hearing),
+                    label: const Text('Luyện riêng các âm này'),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -219,8 +327,12 @@ class GameHost {
     required this.next,
     required this.end,
     required this.bonus,
+    this.focuses,
   });
   final GameSession session;
+
+  /// Sounds to practise in the minimal pairs game, or null for all.
+  final Set<String>? focuses;
   final math.Random random;
 
   /// Counts an answer; returns the points it earned.
@@ -238,8 +350,16 @@ class GameHost {
 
 /// One play of a game: the header, the game itself, then the result.
 class GamePlayScreen extends StatefulWidget {
-  const GamePlayScreen({super.key, required this.game, this.seed});
+  const GamePlayScreen({
+    super.key,
+    required this.game,
+    this.seed,
+    this.focuses,
+  });
   final String game;
+
+  /// Only these sounds, in the minimal pairs game.
+  final Set<String>? focuses;
 
   /// Fixed seed for tests.
   final int? seed;
@@ -318,6 +438,7 @@ class _GamePlayScreenState extends State<GamePlayScreen>
       next: _next,
       end: _end,
       bonus: (pts) => setState(() => _session.addBonus(pts)),
+      focuses: widget.focuses,
     );
     final result = _result;
     return Scaffold(
@@ -1059,7 +1180,11 @@ class _PairsGameState extends State<_PairsGame> {
   @override
   void initState() {
     super.initState();
-    _rounds = pairRounds(widget.host.random, n: widget.host.session.rounds);
+    _rounds = pairRounds(
+      widget.host.random,
+      n: widget.host.session.rounds,
+      focuses: widget.host.focuses,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => _play(0.85));
   }
 
@@ -1071,6 +1196,7 @@ class _PairsGameState extends State<_PairsGame> {
   void _choose(bool b) {
     if (_choseB != null) return;
     final ok = b == _round.saysB;
+    AppScope.read(context).noteSound(_round.pair.focus, ok);
     final pts = widget.host.answered(ok);
     setState(() {
       _choseB = b;

@@ -112,6 +112,10 @@ class Settings {
   /// Daily reminder time in minutes after midnight, or null when off.
   int? reminderMinutes;
 
+  /// Whether the welcome screens were seen. Saved settings from before 1.7
+  /// count as seen.
+  bool onboarded = false;
+
   Map<String, dynamic> toJson() => {
     'accent': accent,
     'listenSpeed': listenSpeed,
@@ -121,6 +125,7 @@ class Settings {
     'theme': theme,
     'meaning': meaning,
     'reminder': reminderMinutes,
+    'onboarded': onboarded,
   };
 
   void load(Map<String, dynamic> j) {
@@ -132,6 +137,7 @@ class Settings {
     theme = j['theme'] as String? ?? theme;
     meaning = j['meaning'] as String? ?? meaning;
     reminderMinutes = j['reminder'] as int?;
+    onboarded = j['onboarded'] as bool? ?? true;
   }
 }
 
@@ -200,6 +206,17 @@ class Progress {
   Map<String, int> gamePlays = {};
 
   int get totalGamePlays => gamePlays.values.fold(0, (a, b) => a + b);
+
+  /// Minimal-pair answers per sound (the pair's focus): [right, wrong].
+  Map<String, List<int>> soundStats = {};
+
+  void noteSound(String focus, bool right) {
+    final s = soundStats.putIfAbsent(focus, () => [0, 0]);
+    s[right ? 0 : 1]++;
+  }
+
+  /// When the progress was last saved to a backup file.
+  DateTime? lastBackup;
 
   /// A per-day counter.
   int count(DateTime day, String key) => dayCounts[dayKey(day)]?[key] ?? 0;
@@ -336,6 +353,8 @@ class Progress {
     if (seenAwards != null) 'seenAwards': seenAwards!.toList(),
     'gameBest': gameBest,
     'gamePlays': gamePlays,
+    'sounds': soundStats,
+    if (lastBackup != null) 'backupAt': lastBackup!.millisecondsSinceEpoch,
   };
 
   factory Progress.fromJson(Map<String, dynamic> j) {
@@ -406,6 +425,12 @@ class Progress {
     (j['gamePlays'] as Map<String, dynamic>?)?.forEach((k, v) {
       p.gamePlays[k] = (v as num).toInt();
     });
+    (j['sounds'] as Map<String, dynamic>?)?.forEach((k, v) {
+      final l = (v as List).map((x) => (x as num).toInt()).toList();
+      if (l.length == 2) p.soundStats[k] = l;
+    });
+    final at = j['backupAt'] as int?;
+    if (at != null) p.lastBackup = DateTime.fromMillisecondsSinceEpoch(at);
     return p;
   }
 

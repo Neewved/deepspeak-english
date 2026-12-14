@@ -7,6 +7,7 @@ import '../models/progress.dart';
 import 'insights.dart';
 import 'quests.dart';
 import 'srs.dart';
+import 'games.dart';
 import 'xp.dart';
 
 /// Where a tip's button leads.
@@ -21,6 +22,9 @@ enum TipAction {
   talk,
   selfCheck,
   lessons,
+  sounds,
+  report,
+  backup,
 }
 
 class Tip {
@@ -123,6 +127,53 @@ List<Tip> coachTips(
         '${s.name} đang ở ${s.value.round()} điểm, thấp nhất trong các kỹ năng của bạn.',
         cta,
         60,
+      ),
+    );
+  }
+
+  final weak = weakSounds(p.soundStats);
+  if (weak.isNotEmpty) {
+    final w = weak.first;
+    tips.add(
+      Tip(
+        TipAction.sounds,
+        '👂',
+        'Luyện âm "${w.focus}"',
+        'Bạn mới nghe đúng ${w.accuracy}% ở âm này. Vài phút luyện riêng giúp tai phân biệt rõ hơn.',
+        'Luyện âm',
+        58,
+      ),
+    );
+  }
+
+  final weekend =
+      now.weekday == DateTime.sunday || now.weekday == DateTime.monday;
+  if (weekend && p.studyDays >= 2) {
+    tips.add(
+      const Tip(
+        TipAction.report,
+        '📊',
+        'Xem báo cáo tuần',
+        'Tuần qua bạn học bao lâu, tiến bộ ở đâu, kèm thẻ thành tích lưu được thành ảnh.',
+        'Xem báo cáo',
+        45,
+      ),
+    );
+  }
+
+  final saved = p.lastBackup;
+  if (p.studyDays >= 2 &&
+      (saved == null || now.difference(saved).inDays >= 7)) {
+    tips.add(
+      Tip(
+        TipAction.backup,
+        '💾',
+        'Sao lưu tiến độ',
+        saved == null
+            ? 'Bạn chưa sao lưu lần nào. Lưu ra file để khi cài bản mới không mất XP, từ đã học và chuỗi ngày.'
+            : 'Lần sao lưu gần nhất đã hơn 7 ngày. Lưu bản mới để giữ tiến độ của tuần này.',
+        'Sao lưu',
+        40,
       ),
     );
   }

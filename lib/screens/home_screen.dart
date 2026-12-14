@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../logic/coach.dart';
+import '../logic/games.dart';
 import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../logic/study_plan.dart';
 import '../models/progress.dart';
+import '../ui/backup_actions.dart';
 import '../ui/effects.dart';
 import '../ui/widgets.dart';
 import 'aj_screens.dart';
@@ -17,6 +19,7 @@ import 'lesson_screen.dart';
 import 'listen_screen.dart';
 import 'ministory_screen.dart';
 import 'peak_screen.dart';
+import 'report_screen.dart';
 import 'settings_screen.dart';
 import 'self_check_screen.dart';
 import 'shadow_screen.dart';
@@ -428,6 +431,10 @@ class HomeScreen extends StatelessWidget {
   }
 
   void _onTip(BuildContext context, AppState app, Tip t) {
+    if (t.action == TipAction.backup) {
+      backupNow(context);
+      return;
+    }
     final u = app.currentAjUnit;
     final lesson = app.currentLesson;
     Widget? lessonPage(Widget builtIn) =>
@@ -442,6 +449,14 @@ class HomeScreen extends StatelessWidget {
       TipAction.dictation => lessonPage(DictationScreen(lesson: lesson)),
       TipAction.mini => lessonPage(MiniStoryScreen(lesson: lesson)),
       TipAction.talk => FreeTalkScreen(lesson: lesson),
+      TipAction.sounds => GamePlayScreen(
+        game: GameId.pairs,
+        focuses: {
+          for (final w in weakSounds(app.progress.soundStats).take(3)) w.focus,
+        },
+      ),
+      TipAction.report => const ReportScreen(),
+      TipAction.backup => null,
     };
     if (page != null) {
       _push(context, page);

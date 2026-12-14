@@ -5,6 +5,7 @@ import 'app_state.dart';
 import 'logic/xp.dart';
 import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/review_screen.dart';
 import 'services/background_audio.dart';
@@ -59,7 +60,9 @@ class DeepSpeakApp extends StatelessWidget {
             'dark' => ThemeMode.dark,
             _ => ThemeMode.system,
           },
-          home: const Shell(),
+          home: state.settings.onboarded
+              ? const Shell()
+              : const OnboardingScreen(),
         ),
       ),
     );
