@@ -11,84 +11,22 @@ const warn = Color(0xFFE59A12);
 const bad = Color(0xFFE0483E);
 
 ThemeData buildTheme(Brightness b) {
-  final dark = b == Brightness.dark;
-  final scheme = ColorScheme.fromSeed(
-    seedColor: brandA,
-    brightness: b,
-    surface: dark ? const Color(0xFF111218) : const Color(0xFFF7F7FC),
-  );
-  final radius = BorderRadius.circular(20);
+  final scheme = ColorScheme.fromSeed(seedColor: brandA, brightness: b);
   return ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
-    fontFamily: 'BeVietnamPro',
-    scaffoldBackgroundColor: scheme.surface,
-    appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
-      surfaceTintColor: Colors.transparent,
-      scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(
-        fontFamily: 'BeVietnamPro',
-        fontSize: 18,
-        fontWeight: FontWeight.w800,
-        color: scheme.onSurface,
-      ),
-    ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: dark ? scheme.surfaceContainer : Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: radius,
-        side: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: dark ? 0.25 : 0.6),
-        ),
-      ),
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       margin: EdgeInsets.zero,
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      height: 68,
-      backgroundColor: dark ? scheme.surfaceContainerLow : Colors.white,
-      indicatorColor: scheme.primaryContainer,
-      surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (s) => TextStyle(
-          fontFamily: 'BeVietnamPro',
-          fontSize: 12,
-          fontWeight: s.contains(WidgetState.selected)
-              ? FontWeight.w800
-              : FontWeight.w500,
-        ),
-      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(
-          fontFamily: 'BeVietnamPro',
-          fontWeight: FontWeight.w700,
-        ),
       ),
     ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    ),
-    chipTheme: ChipThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    ),
-    listTileTheme: ListTileThemeData(
-      shape: RoundedRectangleBorder(borderRadius: radius),
-    ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      showDragHandle: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-    ),
-    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
   );
 }
 
@@ -104,65 +42,24 @@ class HeroBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(24),
         gradient: LinearGradient(
-          colors: colors ?? const [brandA, Color(0xFF7B4DFF), brandB],
+          colors: colors ?? const [brandA, brandB],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: (colors?.first ?? brandA).withValues(alpha: 0.28),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
-      child: Stack(
-        children: [
-          // Soft circles for depth.
-          Positioned(
-            right: -40,
-            top: -50,
-            child: _Glow(size: 160, alpha: 0.14),
-          ),
-          Positioned(
-            left: -30,
-            bottom: -60,
-            child: _Glow(size: 130, alpha: 0.10),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: Colors.white),
-              child: IconTheme.merge(
-                data: const IconThemeData(color: Colors.white),
-                child: child,
-              ),
-            ),
-          ),
-        ],
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(color: Colors.white),
+        child: IconTheme.merge(
+          data: const IconThemeData(color: Colors.white),
+          child: child,
+        ),
       ),
     );
   }
-}
-
-class _Glow extends StatelessWidget {
-  const _Glow({required this.size, required this.alpha});
-  final double size;
-  final double alpha;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: Colors.white.withValues(alpha: alpha),
-    ),
-  );
 }
 
 /// Circular progress with a label in the middle.
