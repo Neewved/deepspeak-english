@@ -136,6 +136,19 @@ class _WordSheetState extends State<_WordSheet> {
               ),
             ],
           ),
+          if (e != null) ...[
+            const SizedBox(height: 10),
+            FilledButton.tonalIcon(
+              onPressed: saved
+                  ? null
+                  : () {
+                      app.addWordCard(e);
+                      setState(() => _saved = true);
+                    },
+              icon: Icon(saved ? Icons.check : Icons.bookmark_add_outlined),
+              label: Text(saved ? 'Đã thêm vào ôn tập' : 'Thêm vào ôn tập'),
+            ),
+          ],
           const SizedBox(height: 12),
           if (e == null)
             const Text('Từ điển chưa có từ này.')
@@ -176,19 +189,6 @@ class _WordSheetState extends State<_WordSheet> {
                   ),
                 ),
             ],
-          if (e != null) ...[
-            const SizedBox(height: 16),
-            FilledButton.tonalIcon(
-              onPressed: saved
-                  ? null
-                  : () {
-                      app.addWordCard(e);
-                      setState(() => _saved = true);
-                    },
-              icon: Icon(saved ? Icons.check : Icons.bookmark_add_outlined),
-              label: Text(saved ? 'Đã thêm vào ôn tập' : 'Thêm vào ôn tập'),
-            ),
-          ],
         ],
       ),
     );
