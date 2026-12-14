@@ -100,6 +100,11 @@ List<Award> badges(Progress p, DateTime now) {
       .toDouble();
   final fast = p.listeningWpm;
   final looked = p.lookups.length.toDouble();
+  final plays = p.totalGamePlays.toDouble();
+  final topScore = p.gameBest.values
+      .fold<int>(0, (a, b) => a > b ? a : b)
+      .toDouble();
+  final allGames = p.gamePlays.values.where((n) => n > 0).length.toDouble();
   return [
     Award('🔥', 'Khởi động', 'Học 3 ngày liền', streak, 3),
     Award('📅', 'Một tuần đều đặn', 'Học 7 ngày liền', streak, 7),
@@ -120,6 +125,15 @@ List<Award> badges(Progress p, DateTime now) {
       'Trả lời 500 lượt ôn tập',
       p.answers.toDouble(),
       500,
+    ),
+    Award('🎮', 'Ham chơi ham học', 'Chơi đủ cả 4 trò chơi', allGames, 4),
+    Award('🕹️', 'Game thủ', 'Chơi 30 lượt trò chơi', plays, 30),
+    Award(
+      '👑',
+      'Kỷ lục gia',
+      'Đạt 300 điểm trong một lượt chơi',
+      topScore,
+      300,
     ),
   ];
 }

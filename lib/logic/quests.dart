@@ -20,6 +20,7 @@ class QuestMetric {
   static const combo = 'combo';
   static const newCards = 'newCards';
   static const lookups = 'lookups';
+  static const games = 'games';
 }
 
 class Quest {
@@ -113,6 +114,14 @@ List<Quest> dailyQuests(Progress p, DateTime day) {
       title: 'Đạt từ 85% trở lên ${t(1)} lần',
       metric: QuestMetric.good,
       target: t(1),
+      reward: 20,
+    ),
+    Quest(
+      id: 'games',
+      icon: '🎮',
+      title: 'Chơi ${t(2)} lượt trò chơi',
+      metric: QuestMetric.games,
+      target: t(2),
       reward: 20,
     ),
   ];

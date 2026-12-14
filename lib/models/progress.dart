@@ -193,6 +193,14 @@ class Progress {
 
   static const maxFreezes = 2;
 
+  /// Best score per game (see GameId in games.dart).
+  Map<String, int> gameBest = {};
+
+  /// Plays finished per game.
+  Map<String, int> gamePlays = {};
+
+  int get totalGamePlays => gamePlays.values.fold(0, (a, b) => a + b);
+
   /// A per-day counter.
   int count(DateTime day, String key) => dayCounts[dayKey(day)]?[key] ?? 0;
 
@@ -326,6 +334,8 @@ class Progress {
     'frozen': frozenDays.toList(),
     'freezeAt': freezeAwardedAt,
     if (seenAwards != null) 'seenAwards': seenAwards!.toList(),
+    'gameBest': gameBest,
+    'gamePlays': gamePlays,
   };
 
   factory Progress.fromJson(Map<String, dynamic> j) {
@@ -390,6 +400,12 @@ class Progress {
     p.freezeAwardedAt = j['freezeAt'] as int? ?? 0;
     final seen = j['seenAwards'] as List?;
     p.seenAwards = seen?.cast<String>().toSet();
+    (j['gameBest'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.gameBest[k] = (v as num).toInt();
+    });
+    (j['gamePlays'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.gamePlays[k] = (v as num).toInt();
+    });
     return p;
   }
 

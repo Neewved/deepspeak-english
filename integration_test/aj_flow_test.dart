@@ -580,6 +580,63 @@ void main() {
     await t.tap(find.text('Tuyệt'));
     await pumpFor(t, const Duration(seconds: 3));
 
+    // The game center.
+    await t.scrollUntilVisible(
+      find.byKey(const Key('home-games')),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.byKey(const Key('home-games')));
+    await pumpFor(t, const Duration(seconds: 2));
+    expect(find.byKey(const Key('games-hub')), findsOneWidget);
+    await shot(t, '25-games-hub');
+
+    await t.tap(find.byKey(const Key('game-order')));
+    await pumpFor(t, const Duration(seconds: 3));
+    await shot(t, '26-order');
+    var tile = 0;
+    while (find.byKey(Key('order-tok-$tile')).evaluate().isNotEmpty &&
+        find.byKey(const Key('game-feedback')).evaluate().isEmpty) {
+      await t.tap(find.byKey(Key('order-tok-$tile')));
+      await pumpFor(t, const Duration(milliseconds: 400));
+      tile++;
+    }
+    await pumpFor(t, const Duration(seconds: 1));
+    await shot(t, '27-order-right');
+    step('order: ${find.text('Chính xác!').evaluate().length} right');
+    await back(t);
+
+    await t.tap(find.byKey(const Key('game-pick')));
+    await pumpFor(t, const Duration(seconds: 3));
+    await shot(t, '28-pick');
+    await t.tap(find.byKey(const Key('pick-opt-0')));
+    await pumpFor(t, const Duration(seconds: 1));
+    await shot(t, '29-pick-answer');
+    await back(t);
+
+    await t.tap(find.byKey(const Key('game-pairs')));
+    await pumpFor(t, const Duration(seconds: 3));
+    await t.tap(find.byKey(const Key('pairs-a')));
+    await pumpFor(t, const Duration(seconds: 1));
+    await shot(t, '30-pairs');
+    await back(t);
+
+    await t.tap(find.byKey(const Key('game-match')));
+    await pumpFor(t, const Duration(seconds: 2));
+    await t.tap(find.byKey(const Key('match-en-0')));
+    await pumpFor(t, const Duration(milliseconds: 500));
+    await t.tap(find.byKey(const Key('match-vi-0')));
+    await pumpFor(t, const Duration(milliseconds: 500));
+    await t.tap(find.byKey(const Key('match-en-1')));
+    await pumpFor(t, const Duration(seconds: 1));
+    await shot(t, '31-match');
+    step(
+      'match: score ${find.byKey(const Key('game-score')).evaluate().length}',
+    );
+    await back(t);
+    await back(t);
+
     // Dark theme on the home screen.
     state.settings.theme = 'dark';
     state.changed();

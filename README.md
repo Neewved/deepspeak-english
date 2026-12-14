@@ -55,6 +55,17 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.6: khu trò chơi
+
+Mở từ thẻ "Khu trò chơi" ở trang Hôm nay. Mọi trò dùng câu và từ trong bài của bạn.
+
+- **Xếp câu:** nghe một câu kèm nghĩa tiếng Việt, chạm các từ theo đúng thứ tự. Chạm sai 2 lần là mất lượt đó.
+- **Nghe chọn đúng:** nghe câu rồi chọn đúng câu giữa 3 câu chỉ khác nhau một âm hoặc một từ (he/she, in/on, think/sink, có hay không có -s, -ed). Không dùng các cặp đồng âm như there/their.
+- **Cặp âm dễ nhầm:** 66 cặp từ người Việt hay nhầm (ship/sheep, light/right, think/sink, bike/bite, có hay không âm cuối). Chọn đúng xong có thể nói lại từ đó, máy nghe đúng thì được thêm 5 điểm.
+- **Ghép từ nhanh:** 60 giây ghép từ tiếng Anh với nghĩa, lấy từ sổ từ của bạn trước rồi đến cụm từ trong bài. Sai bị trừ 3 giây, xong một bảng được cộng 5 giây.
+
+Mỗi lượt 10 câu và 3 mạng. Trả lời đúng liền nhau được thêm điểm (combo). Điểm đổi ra XP (2 đến 40 XP một lượt), phá kỷ lục được thêm 10 XP. Có nhiệm vụ ngày "Chơi N lượt trò chơi" và 3 huy hiệu mới: Ham chơi ham học, Game thủ, Kỷ lục gia.
+
 ## Bản 1.3: song ngữ, tra từ, nghe nền
 
 - **Song ngữ Anh Việt:** mỗi câu trong lời bài có nghĩa tiếng Việt, xem theo 3 chế độ: chỉ tiếng Anh, nhấn giữ câu để xem nghĩa, song ngữ. Khi bật "ẩn lời ở lượt nghe đầu", nghĩa chỉ hiện sau lượt nghe đầu tiên. Bản dịch do máy dịch (VietAI EnViT5) trên GitHub Actions, gói sẵn trong `assets/vi.json` nên dùng được không cần mạng; có thể chưa sát nghĩa ở vài câu.

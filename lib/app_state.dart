@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'logic/games.dart';
 import 'logic/insights.dart';
 import 'logic/quests.dart';
 import 'logic/srs.dart';
@@ -251,6 +252,27 @@ class AppState extends ChangeNotifier {
         celebrate(e.value.icon, 'Huy hiệu mới: ${e.key}', e.value.detail);
       }
     }
+  }
+
+  /// Records a finished play of a game: XP, the record and the quest.
+  GameResult finishGame(String game, GameSession s) {
+    final before = progress.gameBest[game] ?? 0;
+    final record = s.score > before;
+    if (record) progress.gameBest[game] = s.score;
+    progress.gamePlays[game] = (progress.gamePlays[game] ?? 0) + 1;
+    progress.bump(QuestMetric.games);
+    if (s.right + s.wrong >= 5 && s.accuracy >= 85) {
+      progress.bump(QuestMetric.good);
+    }
+    final xp = gameXp(s.score) + (record && before > 0 ? recordBonusXp : 0);
+    _gain(xp);
+    changed();
+    return GameResult(
+      score: s.score,
+      best: progress.gameBest[game] ?? 0,
+      previousBest: before,
+      xp: xp,
+    );
   }
 
   /// The reminder's line: what to study today.
@@ -638,11 +660,29 @@ class AppState extends ChangeNotifier {
       ..frozenDays.clear()
       ..freezeAwardedAt = 0
       ..seenAwards = null
+      ..gameBest.clear()
+      ..gamePlays.clear()
       ..currentLessonId = null
       ..dictationSpeed = 0.8;
     progress.settings = s;
     changed();
   }
+}
+
+class GameResult {
+  const GameResult({
+    required this.score,
+    required this.best,
+    required this.previousBest,
+    required this.xp,
+  });
+  final int score;
+  final int best;
+  final int previousBest;
+  final int xp;
+
+  /// A new record that beats an earlier play (not the very first).
+  bool get newRecord => score > previousBest && previousBest > 0;
 }
 
 /// A cheer the shell shows on top of any screen.

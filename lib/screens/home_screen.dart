@@ -11,6 +11,7 @@ import '../ui/widgets.dart';
 import 'aj_screens.dart';
 import 'dictation_screen.dart';
 import 'free_talk_screen.dart';
+import 'games_screen.dart';
 import 'home_extras.dart';
 import 'lesson_screen.dart';
 import 'listen_screen.dart';
@@ -238,8 +239,10 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 12),
+            const Entrance(index: 4, child: GamesHomeCard()),
+            const SizedBox(height: 12),
             Entrance(
-              index: 4,
+              index: 5,
               child: _AjContinueCard(
                 onOpen: () => _push(
                   context,
