@@ -236,8 +236,11 @@ void main() {
     // First course -> "A Kiss".
     final course = lib.courses.first;
     await tapText(t, course.title);
+    step('course tapped');
     await pumpFor(t, const Duration(seconds: 1));
+    step('course shown');
     await shot(t, '03-course');
+    step('course screenshot taken');
     final unit = course.units.firstWhere(
       (u) => u.title.toLowerCase().contains('kiss'),
     );

@@ -128,9 +128,9 @@ class _BulkDownloadCardState extends State<BulkDownloadCard> {
                 }
                 final missing = snap.data;
                 if (missing == null) {
-                  return const SizedBox(
-                    height: 40,
-                    child: Center(child: LinearProgressIndicator()),
+                  return Text(
+                    'Đang xem bài nào đã có trên máy...',
+                    style: TextStyle(color: cs.onSurfaceVariant),
                   );
                 }
                 final all = widget.tracks.where((t) => t.url != null).length;
