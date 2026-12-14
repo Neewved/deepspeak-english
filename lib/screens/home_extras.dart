@@ -117,7 +117,9 @@ class QuestsCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Còn ${left.inHours} giờ ${left.inMinutes % 60} phút',
+                  left.inHours >= 1
+                      ? 'Còn ${left.inHours} giờ'
+                      : 'Còn ${left.inMinutes + 1} phút',
                   style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
               ],
@@ -207,7 +209,7 @@ class _QuestRow extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           SizedBox(
-            width: 84,
+            width: 88,
             child: claimed
                 ? const Icon(Icons.check_circle, color: good, size: 28)
                 : done
@@ -228,7 +230,10 @@ class _QuestRow extends StatelessWidget {
                           showXpFloat(context, quest.reward);
                         }
                       },
-                      child: Text('Nhận +${quest.reward}'),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text('Nhận +${quest.reward}', maxLines: 1),
+                      ),
                     ),
                   )
                 : Text(
@@ -509,7 +514,7 @@ class _WordOfDayCardState extends State<WordOfDayCard> {
         Text(
           back ? c.front : c.back,
           style: TextStyle(
-            fontSize: back ? 17 : 22,
+            fontSize: back ? 17 : (c.back.length > 18 ? 18 : 22),
             fontWeight: FontWeight.w900,
             color: back ? cs.primary : null,
           ),

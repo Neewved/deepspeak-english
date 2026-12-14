@@ -699,7 +699,7 @@ class _RulesCard extends StatelessWidget {
   }
 }
 
-/// "Cấp 3 · 45 XP hôm nay", with a thin bar to the next level.
+/// "Cấp 3 · +45 XP" (XP today), with a thin bar to the next level.
 class _LevelPill extends StatelessWidget {
   const _LevelPill({
     required this.level,
@@ -732,7 +732,7 @@ class _LevelPill extends StatelessWidget {
               const SizedBox(width: 3),
               Flexible(
                 child: Text(
-                  'Cấp ${level.level} · $today XP hôm nay',
+                  'Cấp ${level.level} · +$today XP',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
