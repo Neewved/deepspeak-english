@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../logic/scoring.dart';
 import '../logic/srs.dart';
+import '../logic/xp.dart';
 import '../ui/widgets.dart';
+import 'self_check_screen.dart';
+import 'word_book_screen.dart';
 
 /// Spaced review of phrases and of words that were hard to pronounce.
 class ReviewScreen extends StatefulWidget {
@@ -60,7 +63,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
     app.grade(_card!, g);
     _doneNow++;
     if (_doneNow % 10 == 0) {
-      app.addSeconds(DateTime.now().difference(_started!).inSeconds);
+      app.addSeconds(
+        DateTime.now().difference(_started!).inSeconds,
+        skill: Skill.vocab,
+      );
       _started = DateTime.now();
     }
     setState(() => _pick(app));
@@ -78,7 +84,32 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final cs = Theme.of(context).colorScheme;
     final total = app.progress.cards.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Ôn tập')),
+      appBar: AppBar(
+        title: const Text('Ôn tập'),
+        actions: [
+          IconButton(
+            key: const Key('review-self-check'),
+            tooltip: 'Tự kiểm tra trí nhớ',
+            onPressed: total == 0
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SelfCheckScreen(),
+                    ),
+                  ),
+            icon: const Icon(Icons.psychology_alt),
+          ),
+          TextButton.icon(
+            key: const Key('review-word-book'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WordBookScreen()),
+            ),
+            icon: const Icon(Icons.menu_book),
+            label: Text('Sổ từ $total'),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: _card == null
           ? Center(
               child: Padding(

@@ -58,7 +58,8 @@ void main() {
     expect(find.text('The Wrong Coffee'), findsOneWidget);
     await tester.tap(find.text('Tiến bộ').last);
     await tester.pumpAndSettle();
-    expect(find.text('Tổng thời gian luyện'), findsOneWidget);
+    expect(find.byKey(const Key('level-title')), findsOneWidget);
+    expect(find.text('Người mới bắt đầu'), findsOneWidget);
     await tester.tap(find.text('Ôn tập').last);
     await tester.pumpAndSettle();
     expect(find.textContaining('Chưa có thẻ'), findsOneWidget);

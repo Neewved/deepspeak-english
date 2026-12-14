@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/text_tools.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
@@ -19,6 +20,9 @@ class FreeTalkScreen extends StatefulWidget {
 }
 
 class _FreeTalkScreenState extends State<FreeTalkScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.speak;
+
   static const seconds = 60;
   int _prompt = 0;
   bool _running = false;

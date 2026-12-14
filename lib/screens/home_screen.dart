@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../logic/study_plan.dart';
 import '../models/progress.dart';
@@ -177,13 +178,11 @@ class HomeScreen extends StatelessWidget {
                                   : 'Còn ${goal - minutes} phút để đủ mục tiêu.',
                               style: const TextStyle(fontSize: 14),
                             ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              'Nghe nhiều, lặp sâu, nói to và thoải mái.',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Colors.white70,
-                              ),
+                            const SizedBox(height: 8),
+                            _LevelPill(
+                              level: app.level,
+                              today: p.xpOn(now),
+                              onTap: () => onOpenTab(3),
                             ),
                           ],
                         ),
@@ -665,4 +664,65 @@ class _RulesCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "Cấp 3 · 45 XP hôm nay", with a thin bar to the next level.
+class _LevelPill extends StatelessWidget {
+  const _LevelPill({
+    required this.level,
+    required this.today,
+    required this.onTap,
+  });
+  final LevelInfo level;
+  final int today;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    key: const Key('home-level'),
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(14),
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(10, 6, 10, 7),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.bolt, size: 16),
+              const SizedBox(width: 3),
+              Flexible(
+                child: Text(
+                  'Cấp ${level.level} · $today XP hôm nay',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          SizedBox(
+            width: 140,
+            child: LinearProgressIndicator(
+              value: level.progress,
+              minHeight: 4,
+              color: Colors.white,
+              backgroundColor: Colors.white24,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

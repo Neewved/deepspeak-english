@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/answer_check.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
@@ -48,6 +49,9 @@ class MiniStoryScreen extends StatefulWidget {
 }
 
 class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.speak;
+
   late final List<MiniItem> _items =
       widget.onlyItems ?? widget.lesson.miniStory;
   final List<_Turn> _turns = [];

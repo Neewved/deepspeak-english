@@ -72,6 +72,15 @@ python3 -I tool/build_meanings.py <thư mục out-*.json> assets/vi.json
 python3 -I tool/build_dictionary.py EVDatabase.db tool/mt_sentences.json assets/dict.json
 ```
 
+## Bản 1.4: điểm, thống kê, sổ từ, tự kiểm tra
+
+- **XP và cấp độ:** mỗi phút luyện 2 XP, nghe trọn bài 10 XP, mỗi bài kiểm tra 5 đến 15 XP tùy điểm, mỗi lượt ôn 1 đến 4 XP, thêm một từ 2 XP. Cấp n cần 50·n·(n−1) XP. Dữ liệu cũ được quy đổi ra XP khi mở bản mới (`lib/logic/xp.dart`).
+- **Huy hiệu và bản đồ kỹ năng:** 14 huy hiệu, sáu kỹ năng 0 đến 100 tính từ các bài kiểm tra gần nhất (`lib/logic/insights.dart`).
+- **Thống kê giờ học:** giờ học ghi theo kỹ năng (nghe, nói, phát âm, nghe chép, từ vựng) và theo giờ trong ngày; xem theo 7 ngày, 30 ngày, 12 tháng, lịch 18 tuần.
+- **Sổ từ:** mọi từ, cụm từ, câu đã lưu, kèm mức nhớ lúc này (90% vào ngày đến hạn ôn, giảm dần sau đó), giai đoạn Mới, Đang học, Đã nhớ, Thuộc lòng, và mục hay quên. Có từ đã tra.
+- **Tự kiểm tra:** lật thẻ Anh → Việt, Việt → Anh hoặc trộn, tự chấm nhớ hay chưa (vuốt hoặc bấm). Mục chưa nhớ quay lại ôn sau 10 phút.
+- **Lưu cả câu:** khi tra một từ trong bài, lưu luôn câu chứa nó cùng nghĩa tiếng Việt; từ được lưu kèm câu đó làm ví dụ.
+
 ## Kiểm thử
 
 - `flutter test`: kiểm thử tự động (catalog thật, các màn hình, lời chạy theo audio, giọng gốc).

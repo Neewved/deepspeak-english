@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'logic/srs.dart';
 import 'logic/study_plan.dart';
 import 'logic/text_tools.dart';
+import 'logic/xp.dart';
 import 'models/aj.dart';
 import 'models/imported.dart';
 import 'models/lesson.dart';
@@ -79,7 +80,8 @@ class AppState extends ChangeNotifier {
       }, onError: (Object _) => null);
 
   /// Puts a looked-up word into spaced review (once).
-  bool addWordCard(DictEntry e) {
+  /// [example] is the lesson sentence the word was met in, if any.
+  bool addWordCard(DictEntry e, {String? example}) {
     final id = 'w:${e.word}';
     if (progress.cards.containsKey(id)) return false;
     progress.cards[id] = SrsCard(
@@ -87,14 +89,60 @@ class AppState extends ChangeNotifier {
       kind: 'vocab',
       front: e.shortMeaning,
       back: e.word,
-      example: e.senses
-          .expand((s) => s.examples)
-          .map((x) => x.$1)
-          .firstWhere((_) => true, orElse: () => ''),
+      example:
+          example ??
+          e.senses
+              .expand((s) => s.examples)
+              .map((x) => x.$1)
+              .firstWhere((_) => true, orElse: () => ''),
     );
+    _gain(Xp.newCard);
     changed();
     return true;
   }
+
+  /// Saves a whole sentence (with its Vietnamese meaning) for review.
+  /// Returns false when it is already saved or has no meaning to show.
+  bool addSentenceCard(String sentence, {String example = ''}) {
+    final text = sentence.trim();
+    final id = 's:${Meanings.key(text)}';
+    if (text.isEmpty || progress.cards.containsKey(id)) return false;
+    final vi = meanings?.of(text) ?? '';
+    if (vi.isEmpty) return false;
+    progress.cards[id] = SrsCard(
+      id: id,
+      kind: 'vocab',
+      front: vi,
+      back: text,
+      example: example,
+    );
+    _gain(Xp.newCard);
+    changed();
+    return true;
+  }
+
+  bool hasSentenceCard(String sentence) =>
+      progress.cards.containsKey('s:${Meanings.key(sentence.trim())}');
+
+  /// Counts a dictionary look-up, for the word book.
+  void noteLookup(String word) {
+    if (word.isEmpty) return;
+    progress.lookups[word] = (progress.lookups[word] ?? 0) + 1;
+    changed();
+  }
+
+  /// Level before the last XP gain; the shell shows a level-up when it rises.
+  final ValueNotifier<int?> levelUp = ValueNotifier<int?>(null);
+
+  void _gain(int xp) {
+    if (xp <= 0) return;
+    final before = levelFor(progress.totalXp).level;
+    progress.addXp(xp);
+    final after = levelFor(progress.totalXp).level;
+    if (after > before) levelUp.value = after;
+  }
+
+  LevelInfo get level => levelFor(progress.totalXp);
 
   /// The reminder's line: what to study today.
   String reminderText() {
@@ -175,6 +223,7 @@ class AppState extends ChangeNotifier {
     progress.dailyActivities
         .putIfAbsent(dayKey(DateTime.now()), () => {})
         .add(ajAct(t.kind));
+    _gain(Xp.fullListen);
     markActivity(t.kind == AjKind.pov ? Act.pov : Act.listen);
   }
 
@@ -266,6 +315,7 @@ class AppState extends ChangeNotifier {
   void recordImportedListen(String lessonId) {
     final lp = progress.lesson(lessonId);
     lp.listens++;
+    _gain(Xp.fullListen);
     lp.listenDays.add(dayKey(DateTime.now()));
     markActivity(Act.listen);
   }
@@ -298,11 +348,18 @@ class AppState extends ChangeNotifier {
   Future<void> applyVoiceSettings() =>
       voice.configure(accent: settings.accent, pitch: settings.pitch);
 
-  void addSeconds(int s) {
+  void addSeconds(int s, {String skill = Skill.listen}) {
     if (s <= 0) return;
-    final k = dayKey(DateTime.now());
-    progress.dailySeconds[k] =
-        (progress.dailySeconds[k] ?? 0) + s.clamp(0, 1800);
+    final now = DateTime.now();
+    final k = dayKey(now);
+    final add = s.clamp(0, 1800);
+    final before = progress.dailySeconds[k] ?? 0;
+    progress.dailySeconds[k] = before + add;
+    final per = progress.skillSeconds.putIfAbsent(k, () => {});
+    per[skill] = (per[skill] ?? 0) + add;
+    progress.hourSeconds[now.hour] += add;
+    // XP for each full minute the day's total crosses.
+    _gain((before + add) ~/ 60 * Xp.perMinute - before ~/ 60 * Xp.perMinute);
     changed();
   }
 
@@ -323,11 +380,13 @@ class AppState extends ChangeNotifier {
       lp.listens++;
       lp.listenDays.add(dayKey(DateTime.now()));
     }
+    _gain(Xp.fullListen);
     markActivity(pov ? Act.pov : Act.listen);
   }
 
   void record(ScoreEntry e) {
     progress.history.add(e);
+    _gain(Xp.forEntry(e.kind, e.value, e.wpm));
     if (progress.history.length > 3000) {
       progress.history.removeRange(0, progress.history.length - 3000);
     }
@@ -364,6 +423,7 @@ class AppState extends ChangeNotifier {
         example: v.example,
         lessonId: l.id,
       );
+      _gain(Xp.newCard);
       added = true;
     }
     if (added) changed();
@@ -401,7 +461,33 @@ class AppState extends ChangeNotifier {
 
   void grade(SrsCard c, Grade g) {
     review(c, g, DateTime.now());
+    progress.answers++;
+    _gain(Xp.review(g.index));
     markActivity(Act.review);
+  }
+
+  /// The learner's own answer to "do I remember this?". A miss sends the
+  /// card back to the start; a hit moves a due or new card on, and leaves
+  /// one that isn't due yet where it is.
+  void selfAssess(SrsCard c, {required bool remembered}) {
+    final now = DateTime.now();
+    if (!remembered) {
+      review(c, Grade.again, now);
+      c.log.last = (now, logSelfForgot);
+    } else if (c.isDue(now) || c.lastReviewed == null) {
+      review(c, Grade.good, now);
+      c.log.last = (now, logSelfRemembered);
+    } else {
+      c.note(logSelfRemembered, now);
+    }
+    progress.answers++;
+    _gain(Xp.selfCheck + (remembered ? Xp.selfRemembered : 0));
+    markActivity(Act.review);
+  }
+
+  void removeCard(SrsCard c) {
+    progress.cards.remove(c.id);
+    changed();
   }
 
   void resetAll() {
@@ -412,6 +498,11 @@ class AppState extends ChangeNotifier {
       ..dailySeconds.clear()
       ..dailyActivities.clear()
       ..cards.clear()
+      ..dailyXp.clear()
+      ..skillSeconds.clear()
+      ..hourSeconds = List<int>.filled(24, 0)
+      ..lookups.clear()
+      ..answers = 0
       ..currentLessonId = null
       ..dictationSpeed = 0.8;
     progress.settings = s;
@@ -435,6 +526,9 @@ mixin PracticeClock<T extends StatefulWidget> on State<T> {
   final DateTime _openedAt = DateTime.now();
   AppState? _app;
 
+  /// The skill this screen's time counts under.
+  String get practiceSkill => Skill.listen;
+
   /// The app state, safe to use in [dispose].
   AppState get appState => _app!;
 
@@ -449,7 +543,10 @@ mixin PracticeClock<T extends StatefulWidget> on State<T> {
     final secs = DateTime.now().difference(_openedAt).inSeconds;
     final app = _app;
     // Notify after the tree has finished unmounting this screen.
-    if (app != null) scheduleMicrotask(() => app.addSeconds(secs));
+    final skill = practiceSkill;
+    if (app != null) {
+      scheduleMicrotask(() => app.addSeconds(secs, skill: skill));
+    }
     super.dispose();
   }
 }

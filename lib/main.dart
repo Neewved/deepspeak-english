@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
+import 'logic/xp.dart';
 import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/progress_screen.dart';
@@ -73,6 +74,93 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _tab = 0;
+  AppState? _app;
+  OverlayEntry? _toast;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final app = AppScope.read(context);
+    if (!identical(app, _app)) {
+      _app?.levelUp.removeListener(_onLevelUp);
+      _app = app..levelUp.addListener(_onLevelUp);
+    }
+  }
+
+  @override
+  void dispose() {
+    _app?.levelUp.removeListener(_onLevelUp);
+    _toast?.remove();
+    super.dispose();
+  }
+
+  /// A short banner on top of whatever screen is open; it takes no taps.
+  void _onLevelUp() {
+    final level = _app?.levelUp.value;
+    if (level == null || !mounted) return;
+    _app!.levelUp.value = null;
+    _toast?.remove();
+    final overlay = Navigator.of(context).overlay;
+    if (overlay == null) return;
+    final title = levelFor(xpForLevel(level)).title;
+    late final OverlayEntry entry;
+    entry = OverlayEntry(
+      builder: (context) => Positioned(
+        top: MediaQuery.of(context).padding.top + 12,
+        left: 16,
+        right: 16,
+        child: IgnorePointer(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 3200),
+            onEnd: () {
+              if (_toast == entry) _toast = null;
+              entry.remove();
+            },
+            builder: (context, t, child) {
+              // Slide in, stay, fade out.
+              final o = t < 0.1 ? t / 0.1 : (t > 0.85 ? (1 - t) / 0.15 : 1.0);
+              return Opacity(
+                opacity: o.clamp(0, 1),
+                child: Transform.translate(
+                  offset: Offset(0, -20 * (1 - o)),
+                  child: child,
+                ),
+              );
+            },
+            child: Material(
+              color: Colors.transparent,
+              child: HeroBanner(
+                child: Row(
+                  children: [
+                    const Text('🎉', style: TextStyle(fontSize: 30)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Lên cấp $level!',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(title),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    _toast = entry;
+    overlay.insert(entry);
+  }
 
   @override
   Widget build(BuildContext context) {

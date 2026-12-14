@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
@@ -25,6 +26,9 @@ class ShadowScreen extends StatefulWidget {
 }
 
 class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.pron;
+
   bool _paragraphMode = false;
   final Set<String> _revealed = {};
   int _index = 0;

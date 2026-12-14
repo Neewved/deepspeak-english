@@ -39,8 +39,13 @@ class _WordTextState extends State<WordText> {
         spans.add(TextSpan(text: part));
         continue;
       }
+      final at = m.start;
       final tap = TapGestureRecognizer()
-        ..onTap = () => showWordSheet(context, part);
+        ..onTap = () => showWordSheet(
+          context,
+          part,
+          sentence: sentenceAround(widget.text, at),
+        );
       _taps.add(tap);
       spans.add(
         TextSpan(
@@ -59,24 +64,51 @@ class _WordTextState extends State<WordText> {
   }
 }
 
+final _sentenceEnd = RegExp(r'[.!?]+["”’]?(?=\s|$)');
+
+/// The sentence of [text] that holds the character at [offset].
+String sentenceAround(String text, int offset) {
+  var start = 0;
+  for (final m in _sentenceEnd.allMatches(text)) {
+    if (m.end <= offset) {
+      start = m.end;
+    } else {
+      return text.substring(start, m.end).trim();
+    }
+  }
+  return text.substring(start).trim();
+}
+
 /// Bottom sheet with a word's meanings, its sound and a button to review it.
-Future<void> showWordSheet(BuildContext context, String word) async {
+/// With [sentence], the word is saved with that sentence as its example,
+/// and the whole sentence can be saved too.
+Future<void> showWordSheet(
+  BuildContext context,
+  String word, {
+  String? sentence,
+}) async {
   final app = AppScope.read(context);
   final dict = await app.loadDictionary(DefaultAssetBundle.of(context));
   if (!context.mounted) return;
   final entry = dict?.lookUp(word);
+  app.noteLookup(entry?.word ?? Dictionary.clean(word));
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _WordSheet(word: Dictionary.clean(word), entry: entry),
+    builder: (_) => _WordSheet(
+      word: Dictionary.clean(word),
+      entry: entry,
+      sentence: sentence,
+    ),
   );
 }
 
 class _WordSheet extends StatefulWidget {
-  const _WordSheet({required this.word, required this.entry});
+  const _WordSheet({required this.word, required this.entry, this.sentence});
   final String word;
   final DictEntry? entry;
+  final String? sentence;
 
   @override
   State<_WordSheet> createState() => _WordSheetState();
@@ -84,6 +116,7 @@ class _WordSheet extends StatefulWidget {
 
 class _WordSheetState extends State<_WordSheet> {
   bool _saved = false;
+  bool _sentenceSaved = false;
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +125,13 @@ class _WordSheetState extends State<_WordSheet> {
     final e = widget.entry;
     final saved =
         _saved || (e != null && app.progress.cards.containsKey('w:${e.word}'));
+    final sentence = widget.sentence;
+    final canSaveSentence =
+        sentence != null &&
+        sentence.split(' ').length > 1 &&
+        (app.meanings?.of(sentence) ?? '').isNotEmpty;
+    final sentenceSaved =
+        _sentenceSaved || (sentence != null && app.hasSentenceCard(sentence));
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.5,
@@ -142,11 +182,27 @@ class _WordSheetState extends State<_WordSheet> {
               onPressed: saved
                   ? null
                   : () {
-                      app.addWordCard(e);
+                      app.addWordCard(e, example: sentence);
                       setState(() => _saved = true);
                     },
               icon: Icon(saved ? Icons.check : Icons.bookmark_add_outlined),
               label: Text(saved ? 'Đã thêm vào ôn tập' : 'Thêm vào ôn tập'),
+            ),
+          ],
+          if (canSaveSentence) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const Key('save-sentence'),
+              onPressed: sentenceSaved
+                  ? null
+                  : () {
+                      app.addSentenceCard(sentence);
+                      setState(() => _sentenceSaved = true);
+                    },
+              icon: Icon(
+                sentenceSaved ? Icons.check : Icons.format_quote_outlined,
+              ),
+              label: Text(sentenceSaved ? 'Đã lưu cả câu' : 'Lưu cả câu để ôn'),
             ),
           ],
           const SizedBox(height: 12),

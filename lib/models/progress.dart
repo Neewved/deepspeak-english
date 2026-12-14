@@ -1,5 +1,6 @@
 import '../logic/srs.dart';
 import '../logic/text_tools.dart';
+import '../logic/xp.dart';
 
 /// Days of listening that make a lesson "deep" (the method's repetition).
 const int deepDaysTarget = 7;
@@ -154,6 +155,61 @@ class Progress {
   /// Adaptive dictation speed: rises when the learner hears well.
   double dictationSpeed = 0.8;
 
+  /// XP earned per day.
+  Map<String, int> dailyXp = {};
+
+  /// Seconds per day per [Skill].
+  Map<String, Map<String, int>> skillSeconds = {};
+
+  /// Seconds practised in each hour of the day (0..23), all time.
+  List<int> hourSeconds = List<int>.filled(24, 0);
+
+  /// Words looked up in the dictionary, with how many times.
+  Map<String, int> lookups = {};
+
+  /// Review and self-check answers, all time.
+  int answers = 0;
+
+  int get totalXp => dailyXp.values.fold(0, (a, b) => a + b);
+
+  int xpOn(DateTime day) => dailyXp[dayKey(day)] ?? 0;
+
+  void addXp(int n, [DateTime? when]) {
+    if (n <= 0) return;
+    final k = dayKey(when ?? DateTime.now());
+    dailyXp[k] = (dailyXp[k] ?? 0) + n;
+  }
+
+  /// Seconds on a day under one skill.
+  int skillOn(DateTime day, String skill) =>
+      skillSeconds[dayKey(day)]?[skill] ?? 0;
+
+  /// Days with at least a minute of practice.
+  int get studyDays => dailySeconds.values.where((s) => s >= 60).length;
+
+  /// Longest run of days with at least a minute of practice.
+  int get longestStreak {
+    final days =
+        dailySeconds.entries
+            .where((e) => e.value >= 60)
+            .map((e) => DateTime.tryParse(e.key))
+            .whereType<DateTime>()
+            .map((d) => DateTime(d.year, d.month, d.day))
+            .toSet()
+            .toList()
+          ..sort();
+    var best = 0, run = 0;
+    DateTime? prev;
+    for (final d in days) {
+      run = prev != null && d.difference(prev).inHours.round() <= 25
+          ? run + 1
+          : 1;
+      if (run > best) best = run;
+      prev = d;
+    }
+    return best;
+  }
+
   LessonProgress lesson(String id) =>
       lessons.putIfAbsent(id, LessonProgress.new);
 
@@ -218,6 +274,11 @@ class Progress {
     'ajUnit': ajUnitId,
     'ajTracks': ajTrackListens,
     'dictSpeed': dictationSpeed,
+    'xp': dailyXp,
+    'skills': skillSeconds,
+    'hours': hourSeconds,
+    'lookups': lookups,
+    'answers': answers,
   };
 
   factory Progress.fromJson(Map<String, dynamic> j) {
@@ -247,6 +308,44 @@ class Progress {
       p.ajTrackListens[k] = (v as num).toInt();
     });
     p.dictationSpeed = (j['dictSpeed'] as num?)?.toDouble() ?? 0.8;
+    final xp = j['xp'] as Map<String, dynamic>?;
+    if (xp != null) {
+      xp.forEach((k, v) => p.dailyXp[k] = (v as num).toInt());
+    } else {
+      p._backfillXp();
+    }
+    (j['skills'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.skillSeconds[k] = {
+        for (final e in (v as Map<String, dynamic>).entries)
+          e.key: (e.value as num).toInt(),
+      };
+    });
+    final hours = j['hours'] as List?;
+    if (hours != null && hours.length == 24) {
+      p.hourSeconds = [for (final h in hours) (h as num).toInt()];
+    }
+    (j['lookups'] as Map<String, dynamic>?)?.forEach((k, v) {
+      p.lookups[k] = (v as num).toInt();
+    });
+    p.answers = j['answers'] as int? ?? 0;
     return p;
+  }
+
+  /// Progress saved before XP existed: give credit for what was done.
+  void _backfillXp() {
+    dailySeconds.forEach((k, v) {
+      if (v >= 60) dailyXp[k] = (dailyXp[k] ?? 0) + v ~/ 60 * Xp.perMinute;
+    });
+    for (final e in history) {
+      addXp(Xp.forEntry(e.kind, e.value, e.wpm), e.time);
+    }
+    for (final l in lessons.values) {
+      final n = l.listens + l.povListens;
+      if (n == 0) continue;
+      final day = l.listenDays.isEmpty
+          ? null
+          : DateTime.tryParse(l.listenDays.first);
+      addXp(n * Xp.fullListen, day);
+    }
   }
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../models/lesson.dart';
 import '../ui/widgets.dart';
@@ -14,6 +15,9 @@ class VocabScreen extends StatefulWidget {
 }
 
 class _VocabScreenState extends State<VocabScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.vocab;
+
   final Map<int, double> _scores = {};
   int? _active;
 

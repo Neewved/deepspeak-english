@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../models/aj.dart';
 import '../models/progress.dart';
 import '../services/speech.dart';
@@ -21,6 +22,9 @@ class AjGapScreen extends StatefulWidget {
 }
 
 class _AjGapScreenState extends State<AjGapScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.dict;
+
   late List<GapItem> _items;
   int _i = 0;
   int _right = 0;

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../logic/text_tools.dart';
 import '../models/lesson.dart';
@@ -23,6 +24,9 @@ class DictationScreen extends StatefulWidget {
 }
 
 class _DictationScreenState extends State<DictationScreen> with PracticeClock {
+  @override
+  String get practiceSkill => Skill.dict;
+
   late final List<String> _items = widget.lesson.dictationSentences;
   final _input = TextEditingController();
   bool _speakMode = false;

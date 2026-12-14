@@ -481,6 +481,66 @@ void main() {
     expect(await state.ajAudio.has(track), isFalse);
     step('download removed');
 
+    // Points, study time, the word book and a self-check.
+    final dict = await state.loadDictionary(rootBundle);
+    for (final w in ['city', 'beautiful', 'kiss', 'go', 'happy']) {
+      final e = dict?.lookUp(w);
+      if (e != null) state.addWordCard(e);
+    }
+    final sentence = track.cues
+        .map((c) => c.text)
+        .firstWhere((x) => state.meanings?.of(x) != null, orElse: () => '');
+    if (sentence.isNotEmpty) state.addSentenceCard(sentence);
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .popUntil((r) => r.isFirst);
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.text('Tiến bộ').last);
+    await pumpFor(t, const Duration(seconds: 2));
+    expect(find.byKey(const Key('level-title')), findsOneWidget);
+    expect(state.progress.totalXp, greaterThan(0));
+    await shot(t, '17-progress');
+    step(
+      'progress: level ${state.level.level}, ${state.progress.totalXp} XP, '
+      '${state.progress.totalMinutes} min',
+    );
+    await t.tap(find.widgetWithText(Tab, 'Thời gian'));
+    await pumpFor(t, const Duration(seconds: 2));
+    expect(find.byKey(const Key('time-total')), findsOneWidget);
+    await shot(t, '18-time');
+    step('time tab shown');
+    await t.tap(find.widgetWithText(Tab, 'Từ vựng'));
+    await pumpFor(t, const Duration(seconds: 2));
+    await shot(t, '19-vocab');
+    await t.tap(find.byKey(const Key('open-word-book')));
+    await pumpFor(t, const Duration(seconds: 2));
+    expect(find.textContaining('mục trong sổ'), findsOneWidget);
+    await shot(t, '20-word-book');
+    step('word book: ${state.progress.cards.length} items');
+    await t.tap(find.byKey(const Key('self-check-fab')));
+    await pumpFor(t, const Duration(seconds: 1));
+    await t.tap(find.byKey(const Key('self-check-start')));
+    await pumpFor(t, const Duration(seconds: 1));
+    for (
+      var i = 0;
+      i < 15 && find.byKey(const Key('self-check-result')).evaluate().isEmpty;
+      i++
+    ) {
+      await t.tap(find.byKey(const Key('self-check-reveal')));
+      await pumpFor(t, const Duration(milliseconds: 600));
+      await t.tap(
+        find.byKey(
+          Key(i.isEven ? 'self-check-remembered' : 'self-check-forgot'),
+        ),
+      );
+      await pumpFor(t, const Duration(milliseconds: 600));
+    }
+    expect(find.byKey(const Key('self-check-result')), findsOneWidget);
+    await shot(t, '21-self-check');
+    step('self-check: ${state.progress.entries('self').last.value.round()}%');
+    await back(t);
+    await back(t);
+
     // Dark theme on the home screen.
     state.settings.theme = 'dark';
     state.changed();

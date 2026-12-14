@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../logic/xp.dart';
 import '../ui/widgets.dart';
 
 /// One minute to get into a strong, happy state before learning.
@@ -16,6 +17,9 @@ class PeakScreen extends StatefulWidget {
 
 class _PeakScreenState extends State<PeakScreen>
     with SingleTickerProviderStateMixin, PracticeClock {
+  @override
+  String get practiceSkill => Skill.speak;
+
   static const steps = [
     (
       'Đứng dậy',

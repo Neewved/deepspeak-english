@@ -142,4 +142,34 @@ void main() {
     await _settle(t);
     expect(find.text('go'), findsWidgets);
   });
+
+  testWidgets('a tapped word can save its whole sentence', (t) async {
+    final s = _state()
+      ..meanings = Meanings({Meanings.key('I went home.'): 'Tôi đã về nhà.'});
+    await t.runAsync(() => s.loadDictionary(rootBundle));
+    await t.pumpWidget(_wrap(s, const WordText('Hi there. I went home.')));
+    final rich = t.widget<RichText>(find.byType(RichText).first);
+    final spans = <InlineSpan>[];
+    rich.text.visitChildren((sp) {
+      spans.add(sp);
+      return true;
+    });
+    final went = spans.whereType<TextSpan>().firstWhere(
+      (sp) => sp.text == 'went',
+    );
+    (went.recognizer! as TapGestureRecognizer).onTap!();
+    await _settle(t);
+    expect(s.progress.lookups['go'], 1);
+    await t.tap(find.text('Thêm vào ôn tập'));
+    await t.pumpAndSettle();
+    expect(s.progress.cards['w:go']!.example, 'I went home.');
+    await t.tap(find.byKey(const Key('save-sentence')));
+    await t.pumpAndSettle();
+    expect(find.text('Đã lưu cả câu'), findsOneWidget);
+    final card = s.progress.cards.values.firstWhere(
+      (c) => c.group == 'sentence',
+    );
+    expect(card.front, 'Tôi đã về nhà.');
+    expect(card.back, 'I went home.');
+  });
 }
