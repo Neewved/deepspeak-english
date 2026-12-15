@@ -24,9 +24,11 @@ rows = []
 for f in sorted(glob.glob(f'{IN}/*.wav')):
     name = os.path.basename(f)[:-4]
     key = name.rsplit('-', 1)[1]
+    if key not in texts:
+        texts[key] = open(f[:-4] + '.txt').read() if os.path.exists(f[:-4] + '.txt') else ''
     a, sr = sf.read(f)
     secs = len(a) / sr
-    wpm = len(texts[key].split()) / secs * 60
+    wpm = len(texts[key].split()) / secs * 60 if texts[key] else 0
     segs, _ = asr.transcribe(f, language='en')
     heard = ' '.join(s.text.strip() for s in segs)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f, '-ac', '1', '-b:a', '64k',
