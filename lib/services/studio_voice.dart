@@ -79,7 +79,12 @@ class StudioVoice implements Voice {
   StudioVoice({required this.fallback, this.library, this.enabled = true}) {
     // While the phone reads, its word and state show through this voice.
     fallback.wordRange.addListener(() {
-      if (_usingFallback) _range.value = fallback.wordRange.value;
+      final r = fallback.wordRange.value;
+      if (_usingFallback) {
+        _range.value = r;
+      } else if (_partAt != null && r != null) {
+        _range.value = (_partAt! + r.$1, _partAt! + r.$2);
+      }
     });
     fallback.speaking.addListener(() {
       if (_usingFallback) _speaking.value = fallback.speaking.value;
@@ -117,6 +122,13 @@ class StudioVoice implements Voice {
 
   bool _usingFallback = false;
 
+  /// How many recorded clips played to the end (for checks on a phone).
+  int playedClips = 0;
+
+  /// Where the line the phone is reading starts, when it reads one line in
+  /// the middle of recorded ones.
+  int? _partAt;
+
   @override
   ValueListenable<(int, int)?> get wordRange => _range;
 
@@ -130,27 +142,28 @@ class StudioVoice implements Voice {
   Future<void> configure({required String accent, double pitch = 1.0}) =>
       fallback.configure(accent: accent, pitch: pitch);
 
-  /// The recorded clips that together say [text], or null when some part was
-  /// not recorded. Each comes with where its text starts in [text].
-  List<(StudioClip, int, String)>? plan(String text) {
+  /// The recorded clips that together say [text], each with where its text
+  /// starts in [text]. A line that was not recorded has no clip: the phone
+  /// reads just that line. Null when nothing of [text] was recorded.
+  List<(StudioClip?, int, String)>? plan(String text) {
     final lib = library;
     if (!enabled || lib == null) return null;
     final whole = lib[text];
     if (whole != null) return [(whole, 0, text)];
-    final out = <(StudioClip, int, String)>[];
+    final out = <(StudioClip?, int, String)>[];
     var from = 0;
     for (final p in pieces(text)) {
-      final c = lib[p];
-      if (c == null) return null;
       final at = text.indexOf(p, from);
       final start = at < 0 ? from : at;
-      out.add((c, start, p));
+      out.add((lib[p], start, p));
       from = start + p.length;
     }
-    return out.isEmpty ? null : out;
+    return out.any((s) => s.$1 != null) ? out : null;
   }
 
-  bool hasRecording(String text) => plan(text) != null;
+  /// Whether every line of [text] was recorded.
+  bool hasRecording(String text) =>
+      plan(text)?.every((s) => s.$1 != null) ?? false;
 
   Future<AudioPlayer> _player(int file) async {
     while (_players.length <= file) {
@@ -186,6 +199,15 @@ class StudioVoice implements Voice {
     try {
       for (final (clip, offset, part) in steps) {
         if (run != _run) break;
+        if (clip == null) {
+          _partAt = offset;
+          try {
+            await fallback.speak(part, speed: speed);
+          } finally {
+            _partAt = null;
+          }
+          continue;
+        }
         final ok = await _play(clip, offset, part, speed, run);
         if (!ok) {
           // The recording could not play: let the phone read the rest.
@@ -253,6 +275,7 @@ class StudioVoice implements Voice {
         await s.cancel();
       }
       if (run == _run) await p.pause();
+      if (done.isCompleted) playedClips++;
       return true;
     } catch (_) {
       return false;

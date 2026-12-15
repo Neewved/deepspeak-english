@@ -48,7 +48,7 @@ jobs:
 
   assemble:
     needs: [lines, words]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

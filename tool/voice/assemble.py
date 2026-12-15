@@ -51,6 +51,8 @@ for kind in ['lines', 'words']:
                     '-ac', '1', '-ar', str(SR), '-c:a', 'aac', '-b:a', '40k',
                     '-movflags', '+faststart', path], check=True)
     print(kind, len(takes), 'clips,', round(len(audio) / SR / 60, 1), 'min')
+if not items:
+    sys.exit('no takes found, nothing written')
 json.dump({'files': files, 'items': items},
           open('assets/voice/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 report.sort(reverse=True)

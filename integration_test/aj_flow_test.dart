@@ -14,6 +14,7 @@ import 'package:deepspeak/services/aj_voice.dart';
 import 'package:deepspeak/services/clip_voice.dart';
 import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
+import 'package:deepspeak/services/studio_voice.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -197,7 +198,11 @@ void main() {
     t,
   ) async {
     final ear = FakeEar();
-    final voice = TimedVoice(DeviceVoice());
+    final studio = StudioVoice(
+      fallback: DeviceVoice(),
+      library: await StudioLibrary.load(rootBundle),
+    );
+    final voice = TimedVoice(studio);
     late SpyPlayer player;
     lessonPlayerFactory = () => player = SpyPlayer(DeviceLessonPlayer());
     ajClipFactory = (track, source, fallback) =>
@@ -241,6 +246,28 @@ void main() {
     }
     await shot(t, '01-home');
     step('home screen shown');
+
+    // The natural recorded voice is bundled and plays on the phone.
+    {
+      expect(studio.library, isNotNull, reason: 'assets/voice/index.json');
+      final line = state.lessons.first.sentences.first;
+      expect(studio.hasRecording(line), isTrue, reason: line);
+      final ranges = <(int, int)>[];
+      void track() {
+        final r = studio.wordRange.value;
+        if (r != null) ranges.add(r);
+      }
+
+      studio.wordRange.addListener(track);
+      await studio.speak(line).timeout(const Duration(seconds: 20));
+      studio.wordRange.removeListener(track);
+      expect(studio.playedClips, greaterThan(0));
+      expect(ranges, isNotEmpty);
+      step(
+        'studio voice: "$line" played, ${ranges.length} word steps, '
+        '${studio.lastDuration.inMilliseconds} ms',
+      );
+    }
 
     // Lessons tab -> AJ library.
     await t.tap(find.text('Bài học').last);

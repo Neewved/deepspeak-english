@@ -55,6 +55,13 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.8: giọng đọc tự nhiên
+
+- **Giọng thu sẵn có ngữ điệu:** câu và đoạn văn của 6 bài có sẵn, truyện hỏi đáp, câu ví dụ, câu trò chơi và lời nhắc trong app giờ được đọc bằng giọng thu sẵn có nhấn nhá (Chatterbox, mô hình mã nguồn mở), không còn giọng máy của điện thoại. Từ đơn trong sổ từ, từ điển chạm và trò chơi dùng giọng Kokoro rõ chữ. Chữ vẫn sáng theo từng từ khi nghe.
+- **Máy nghe lại từng câu:** mỗi câu sau khi thu được Whisper nghe lại; câu nghe sai được thu lại tối đa 3 lần, câu nào vẫn sai thì để điện thoại đọc thay.
+- **Bật tắt:** Cài đặt > Giọng đọc > "Giọng đọc tự nhiên". Giọng điện thoại vẫn dùng cho câu chưa thu sẵn và để nghe bạn nói. Bài của AJ Hoge vẫn là giọng thật của thầy.
+- Cách thu lại: chạy `flutter test tool/voice/dump_texts_test.dart` để cập nhật `tool/voice/texts.json`, rồi chạy workflow **Voice gen** trên GitHub Actions; kết quả nằm ở `assets/voice/`.
+
 ## Bản 1.7: sao lưu, âm hay nhầm, báo cáo tuần, màn chào
 
 - **Sao lưu và khôi phục:** Cài đặt > Dữ liệu > "Sao lưu ra file" lưu toàn bộ tiến độ (XP, chuỗi ngày, sổ từ, kỷ lục, cài đặt) vào một file `deepspeak-sao-luu-NGÀY.json` ở nơi bạn chọn. "Khôi phục từ file" cho xem file gồm bao nhiêu ngày học, XP, thẻ rồi mới thay. Nên sao lưu trước khi gỡ app để cài bản mới. Trợ lý nhắc sao lưu nếu đã hơn 7 ngày chưa lưu.
