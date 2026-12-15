@@ -75,7 +75,7 @@ List<(int, int)> wordSpans(String text) {
 /// A natural recorded voice for the app's own lessons, words and games.
 /// Lines that were recorded play from the bundled audio, with the spoken word
 /// highlighted; anything else is read by [fallback], the phone's voice.
-class StudioVoice implements Voice {
+class StudioVoice implements Voice, FlowVoice {
   StudioVoice({required this.fallback, this.library, this.enabled = true}) {
     // While the phone reads, its word and state show through this voice.
     fallback.wordRange.addListener(() {
@@ -218,6 +218,114 @@ class StudioVoice implements Voice {
           break;
         }
       }
+    } finally {
+      if (run == _run) {
+        _speaking.value = false;
+        _range.value = null;
+      }
+      _last = sw.elapsed;
+    }
+  }
+
+  /// The take of a whole paragraph made of [sentences], with where each
+  /// sentence's first word sits in it. Null when there is none.
+  (StudioClip, List<int>)? flowPlan(List<String> sentences) {
+    final lib = library;
+    if (!enabled || lib == null || sentences.isEmpty) return null;
+    final clip = lib[sentences.join(' ')];
+    if (clip == null) return null;
+    final firsts = <int>[];
+    var n = 0;
+    for (final s in sentences) {
+      firsts.add(n);
+      n += normalizeWords(s).length;
+    }
+    // The take's words must be the paragraph's words, one for one.
+    if (n != clip.words.length) return null;
+    return (clip, firsts);
+  }
+
+  @override
+  Future<bool> speakFlow(
+    List<String> sentences,
+    int from, {
+    double speed = 1.0,
+    void Function(int sentence)? onSentence,
+  }) async {
+    final plan = flowPlan(sentences);
+    if (plan == null || from < 0 || from >= sentences.length) return false;
+    final (clip, firsts) = plan;
+    await stop();
+    _usingFallback = false;
+    final run = ++_run;
+    final sw = Stopwatch()..start();
+    _speaking.value = true;
+    final spans = [for (final s in sentences) wordSpans(s)];
+    // Start a little before the sentence's first word, never inside the
+    // word before it.
+    final first = clip.words[firsts[from]];
+    final prev = firsts[from] > 0 ? clip.words[firsts[from] - 1] : 0;
+    final skip = from == 0 ? 0 : (first - 120).clamp(prev + 1, first);
+    var current = -1;
+    try {
+      final p = await _player(clip.file);
+      if (run != _run) return true;
+      _current = p;
+      await p.setClip(
+        start: Duration(milliseconds: clip.start + skip),
+        end: Duration(milliseconds: clip.end),
+      );
+      await p.setSpeed(speed.clamp(0.5, 2.0));
+      await p.seek(Duration.zero);
+      void at(int ms) {
+        var i = -1;
+        for (var k = 0; k < clip.words.length; k++) {
+          if (clip.words[k] <= ms) i = k;
+        }
+        if (i < firsts[from]) i = firsts[from];
+        var s = from;
+        while (s + 1 < sentences.length && firsts[s + 1] <= i) {
+          s++;
+        }
+        if (s != current) {
+          current = s;
+          onSentence?.call(s);
+        }
+        final w = i - firsts[s];
+        if (w >= 0 && w < spans[s].length) _range.value = spans[s][w];
+      }
+
+      at(skip);
+      final done = Completer<void>();
+      final subs = <StreamSubscription<dynamic>>[
+        p.processingStateStream.listen((st) {
+          if (st == ProcessingState.completed && !done.isCompleted) {
+            done.complete();
+          }
+        }),
+        p.positionStream.listen((pos) {
+          if (run == _run) at(skip + pos.inMilliseconds);
+        }),
+      ];
+      unawaited(p.play());
+      final limit = Duration(
+        milliseconds:
+            ((clip.end - clip.start - skip) / speed.clamp(0.5, 2.0)).round() +
+            8000,
+      );
+      await done.future.timeout(limit, onTimeout: () {});
+      for (final s in subs) {
+        await s.cancel();
+      }
+      if (run == _run) await p.pause();
+      if (done.isCompleted) playedClips++;
+      return true;
+    } catch (_) {
+      if (run == _run) {
+        _speaking.value = false;
+        _range.value = null;
+      }
+      return false;
     } finally {
       if (run == _run) {
         _speaking.value = false;

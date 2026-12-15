@@ -7,9 +7,9 @@ import '../models/aj.dart';
 import '../models/imported.dart' show Cue;
 import '../services/aj_voice.dart';
 import '../services/lesson_player.dart';
+import '../ui/ipa_text.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
-import '../ui/word_lookup.dart';
 import 'dictation_screen.dart';
 import 'imported_lesson_screen.dart' show lessonPlayerFactory;
 import 'shadow_screen.dart';
@@ -345,7 +345,10 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        actions: [if (_t.hasText) const MeaningModeButton()],
+        actions: [
+          if (_t.hasText) const IpaModeButton(),
+          if (_t.hasText) const MeaningModeButton(),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -430,8 +433,9 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                WordText(
+                                EnglishText(
                                   _t.text[i],
+                                  lookup: true,
                                   style: const TextStyle(
                                     fontSize: 16,
                                     height: 1.5,
@@ -559,24 +563,15 @@ class _AjTrackScreenState extends State<AjTrackScreen> with PracticeClock {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (_lookup)
-                        WordText(
-                          _t.cues[i].text,
-                          style: TextStyle(
-                            fontSize: 16,
-                            height: 1.45,
-                            fontWeight: i == _cue ? FontWeight.w700 : null,
-                          ),
-                        )
-                      else
-                        Text(
-                          _t.cues[i].text,
-                          style: TextStyle(
-                            fontSize: 16,
-                            height: 1.45,
-                            fontWeight: i == _cue ? FontWeight.w700 : null,
-                          ),
+                      EnglishText(
+                        _t.cues[i].text,
+                        lookup: _lookup,
+                        style: TextStyle(
+                          fontSize: 16,
+                          height: 1.45,
+                          fontWeight: i == _cue ? FontWeight.w700 : null,
                         ),
+                      ),
                       MeaningText(
                         _t.cues[i].text,
                         revealed: _revealed.contains(i),

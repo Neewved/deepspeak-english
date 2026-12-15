@@ -2,7 +2,7 @@
 
     python tool/voice/generate.py ENGINE KIND SHARD SHARDS OUT_DIR
 
-ENGINE is kokoro or chatterbox, KIND is lines or words (from
+ENGINE is kokoro or chatterbox, KIND is lines, words or paras (from
 tool/voice/texts.json, written by tool/voice/dump_texts_test.dart). Each
 line is spoken, then Whisper listens to it: when it hears different words,
 the line is spoken again (other seed, a little slower) and the best take is
@@ -12,6 +12,7 @@ word start times (ms) and how many words Whisper got wrong.
 import difflib
 import json
 import os
+import re
 import sys
 import time
 
@@ -68,11 +69,42 @@ def say_chatterbox():
     return say
 
 
-say = say_kokoro() if ENGINE == 'kokoro' else say_chatterbox()
+def say_qwen():
+    """Qwen3-TTS (Apache 2.0): the Base model clones one designed reference
+    voice (REF, a wav with a .txt beside it) so every line sounds the same."""
+    import torch
+    import torchaudio.functional as F
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base',
+                                          device_map='cpu', dtype=torch.float32)
+    ref = os.environ['REF']
+    prompt = model.create_voice_clone_prompt(
+        ref_audio=ref, ref_text=open(ref[:-4] + '.txt').read().strip())
+
+    def say(text, attempt):
+        torch.manual_seed(1000 + attempt)
+        wavs, sr = model.generate_voice_clone(text=text, language='English',
+                                              voice_clone_prompt=prompt, max_new_tokens=2048)
+        w = torch.as_tensor(wavs[0], dtype=torch.float32)
+        if sr != SR:
+            w = F.resample(w, sr, SR)
+        return w.numpy()
+    return say
+
+
+say = {'kokoro': say_kokoro, 'chatterbox': say_chatterbox, 'qwen': say_qwen}[ENGINE]()
 
 from faster_whisper import WhisperModel  # noqa: E402
 asr = WhisperModel('small.en', device='cpu', compute_type='int8',
                    cpu_threads=os.cpu_count())
+
+
+def to16k(a):
+    """The take as 16 kHz samples for Whisper, so it needs no audio decoder
+    (qwen-tts pins a PyAV that faster-whisper's decoder can't open)."""
+    from scipy.signal import resample_poly
+    return resample_poly(np.asarray(a, dtype=np.float32), 2, 3).astype(np.float32)
 
 
 def trim(a):
@@ -86,10 +118,9 @@ def trim(a):
 
 def listen(a, want, text):
     """Word start times (ms) for the key's words, and the share heard wrong."""
-    sf.write('/tmp/check.wav', a, SR)
-    segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
+    segs, _ = asr.transcribe(to16k(a), language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
-                             initial_prompt=text if ONLY else None)
+                             initial_prompt=text if (ONLY or KIND == 'paras' or ENGINE == 'qwen') else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
              for n in normalize_words(w.word)]
     hw = [w for w, _ in heard]
@@ -119,6 +150,32 @@ def listen(a, want, text):
     return times, wrong / max(1, len(want))
 
 
+PAUSE = np.zeros(int(0.32 * SR), np.float32)
+
+
+def chunks(text, limit=330):
+    """A long paragraph in two parts that each end at a sentence, as even as
+    possible, so that no part runs past what the model reads well in one go."""
+    sents = [x for x in re.split(r'(?<=[.!?])\s+|(?<=[.!?]["\u201d\'])\s+', text) if x]
+    if len(text) <= limit or len(sents) < 2:
+        return [text]
+    best = min(range(1, len(sents)),
+               key=lambda k: max(len(' '.join(sents[:k])), len(' '.join(sents[k:]))))
+    return [' '.join(sents[:best]), ' '.join(sents[best:])]
+
+
+def read(text, attempt):
+    """The whole text in one take; a long paragraph as a few takes in the
+    same voice and mood, joined with a short breath between them."""
+    parts = chunks(text) if KIND == 'paras' and ENGINE != 'qwen' else [text]
+    audio = []
+    for k, part in enumerate(parts):
+        if k:
+            audio.append(PAUSE)
+        audio.append(trim(say(part, attempt).astype(np.float32)))
+    return np.concatenate(audio)
+
+
 out = {}
 t0 = time.time()
 for n, (text, key) in enumerate(mine):
@@ -126,7 +183,7 @@ for n, (text, key) in enumerate(mine):
     best = None
     tries = 1 if KIND == 'words' else (5 if ONLY else 3)
     for attempt in range(tries):
-        a = trim(say(text, attempt).astype(np.float32))
+        a = read(text, attempt)
         if KIND == 'words':
             step = len(a) / SR * 1000 / max(1, len(want))
             times, err = [int(i * step) for i in range(len(want))], 0.0

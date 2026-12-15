@@ -153,9 +153,18 @@ class _WordSheetState extends State<_WordSheet> {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    if (e != null && e.ipa.isNotEmpty)
+                    if ((app.ipa?[e?.word ?? widget.word] ?? e?.ipa ?? '')
+                        .isNotEmpty)
                       Text(
-                        '/${e.ipa}/',
+                        'Mỹ /${app.ipa?[e?.word ?? widget.word] ?? e!.ipa}/',
+                        key: const Key('word-ipa'),
+                        style: TextStyle(color: cs.onSurfaceVariant),
+                      ),
+                    if (widget.word.toLowerCase() !=
+                            (e?.word ?? widget.word).toLowerCase() &&
+                        app.ipa?[widget.word] != null)
+                      Text(
+                        '"${widget.word}" /${app.ipa![widget.word]}/',
                         style: TextStyle(color: cs.onSurfaceVariant),
                       ),
                     if (e != null && e.word != widget.word)

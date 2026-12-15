@@ -15,6 +15,7 @@ import 'package:deepspeak/services/clip_voice.dart';
 import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
 import 'package:deepspeak/services/studio_voice.dart';
+import 'package:deepspeak/ui/ipa_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +26,7 @@ import '../test/fakes.dart';
 
 /// The phone's voice, with a time limit so a missing voice engine can't
 /// hang the test, counting what it was asked to say.
-class TimedVoice implements Voice {
+class TimedVoice implements Voice, FlowVoice {
   TimedVoice(this.inner);
   final Voice inner;
   final said = <String>[];
@@ -51,6 +52,24 @@ class TimedVoice implements Voice {
     if (late) timedOut++;
     debugPrint(
       '[phone voice] ${sw.elapsedMilliseconds} ms${late ? ' TIMED OUT' : ''}: $text',
+    );
+  }
+
+  @override
+  Future<bool> speakFlow(
+    List<String> sentences,
+    int from, {
+    double speed = 1.0,
+    void Function(int sentence)? onSentence,
+  }) async {
+    final v = inner;
+    if (v is! FlowVoice) return false;
+    said.add(sentences.skip(from).join(' '));
+    return (v as FlowVoice).speakFlow(
+      sentences,
+      from,
+      speed: speed,
+      onSentence: onSentence,
     );
   }
 
@@ -217,6 +236,7 @@ void main() {
     );
     await state.applyVoiceSettings();
     await state.loadMeanings(rootBundle);
+    await state.loadIpa(rootBundle);
     await BackgroundAudio.init();
     await voice.speak('Hello, this is a test.');
     step(
@@ -265,6 +285,23 @@ void main() {
       expect(ranges, isNotEmpty);
       step(
         'studio voice: "$line" played, ${ranges.length} word steps, '
+        '${studio.lastDuration.inMilliseconds} ms',
+      );
+
+      // A story paragraph plays in one take, the highlight moving from
+      // sentence to sentence.
+      final para = splitSentences(state.lessons.first.paragraphs.first);
+      expect(studio.flowPlan(para), isNotNull, reason: para.join(' '));
+      final seen = <int>[];
+      final from = para.length > 2 ? para.length - 2 : 0;
+      final played = await studio
+          .speakFlow(para, from, onSentence: seen.add)
+          .timeout(const Duration(seconds: 60));
+      expect(played, isTrue);
+      expect(seen.first, from);
+      expect(seen.last, para.length - 1);
+      step(
+        'paragraph in one take: sentences $seen of ${para.length}, '
         '${studio.lastDuration.inMilliseconds} ms',
       );
     }
@@ -342,8 +379,28 @@ void main() {
     if (track.hasCues) {
       // Tapping a sentence jumps there.
       final cue = track.cues[track.cues.length ~/ 2];
-      await scrollTo(t, find.text(cue.text));
-      await t.tap(find.text(cue.text).first);
+      // The sentence is drawn word by word with IPA under it.
+      final sentence = find.byWidgetPredicate(
+        (w) => w is EnglishText && w.text == cue.text,
+      );
+      await scrollTo(t, sentence);
+      expect(
+        find.descendant(
+          of: sentence.first,
+          matching: find.textContaining(
+            RegExp(r'^/[^/]+/'),
+            findRichText: true,
+          ),
+        ),
+        findsWidgets,
+        reason: 'IPA under the words of the sentence',
+      );
+      // Tap a word, not the gap between two words.
+      await t.tap(
+        find
+            .descendant(of: sentence.first, matching: find.byType(RichText))
+            .first,
+      );
       await waitFor(
         t,
         () =>

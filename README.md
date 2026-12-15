@@ -55,6 +55,14 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.9: IPA từng từ, mẹo nối âm, giọng đọc liền đoạn
+
+- **IPA dưới từng từ:** mọi câu tiếng Anh do app tự có (bài đọc, góc nhìn, câu ví dụ, truyện hỏi đáp, luyện nói, ôn từ, bài AJ Hoge) hiện phiên âm Mỹ kiểu Cambridge dưới từng từ, có dấu nhấn âm. Từ điển phiên âm có 9.912 từ (CMUdict qua misaki, từ lạ thì dùng espeak).
+- **Nối âm có tô sáng:** chỗ hai từ đọc dính vào nhau được gạch chân màu cam và có dấu ‿ trong IPA. Chạm nút "‿ N" cạnh câu để mở bảng "Phát âm câu": IPA khi đọc liền cả câu, từng mẹo nối âm bằng tiếng Việt (phụ âm nối nguyên âm, R nối, T đọc nhẹ thành "đ", hòa âm /j/ /w/, hai âm giống nhau, nuốt t/d, t+y thành "ch", bỏ âm h) và các từ đọc nhẹ (the, to, and, a, of...). Có nút nghe thường và nghe chậm.
+- **Bật tắt:** nút IPA trên thanh tiêu đề: "Hiện IPA dưới từng từ" và "Tô sáng chỗ nối âm".
+- **Giọng kể chuyện mới:** bản 1.8 thu và phát từng câu riêng, đọc nhanh nên nghe rời rạc. Giờ toàn bộ câu và đoạn văn của app (49 đoạn, 554 câu) được thu lại bằng một giọng nam Anh ấm, kể chuyện tự nhiên (Qwen3-TTS, mã nguồn mở Apache 2.0: tạo giọng từ mô tả một lần, rồi dùng đúng giọng đó cho mọi câu), nhanh hơn bản mẫu 1,05 lần. Mỗi đoạn văn được đọc liền trong một lần, màn Nghe phát liền cả đoạn; chữ vẫn sáng theo từ và câu. Chọn "lặp mỗi câu" nhiều lần thì vẫn phát từng câu. Whisper nghe lại đúng tất cả. Từ đơn vẫn dùng giọng Kokoro.
+- Cách thu lại: workflow **Voice qwen** (giọng mẫu lấy từ lần chạy **Voice lab 3**), các giọng thử ở nhánh `voice-samples-2`, `voice-samples-3`, `voice-samples-4`.
+
 ## Bản 1.8: giọng đọc tự nhiên
 
 - **Giọng thu sẵn có ngữ điệu:** câu và đoạn văn của 6 bài có sẵn, truyện hỏi đáp, câu ví dụ, câu trò chơi và lời nhắc trong app giờ được đọc bằng giọng thu sẵn có nhấn nhá (Chatterbox, mô hình mã nguồn mở), không còn giọng máy của điện thoại. Từ đơn trong sổ từ, từ điển chạm và trò chơi dùng giọng Kokoro rõ chữ. Chữ vẫn sáng theo từng từ khi nghe.

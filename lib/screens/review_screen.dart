@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/scoring.dart';
 import '../logic/srs.dart';
 import '../logic/xp.dart';
+import '../ui/ipa_text.dart';
 import '../ui/effects.dart';
 import '../ui/widgets.dart';
 import 'self_check_screen.dart';
@@ -227,9 +228,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                           ),
                           if (_revealed) ...[
                             const Divider(height: 28),
-                            Text(
+                            EnglishText(
                               _card!.back,
-                              textAlign: TextAlign.center,
+                              center: true,
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
@@ -238,9 +239,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                             ),
                             if (_card!.example.isNotEmpty) ...[
                               const SizedBox(height: 6),
-                              Text(
+                              EnglishText(
                                 _card!.example,
-                                textAlign: TextAlign.center,
+                                center: true,
                                 style: const TextStyle(
                                   fontStyle: FontStyle.italic,
                                 ),

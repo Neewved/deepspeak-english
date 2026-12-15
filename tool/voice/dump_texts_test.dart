@@ -22,6 +22,9 @@ void main() {
     ];
     final lines = <String>{};
     final words = <String>{};
+    // Whole story paragraphs, each read in one go so that the voice carries
+    // the story from sentence to sentence (the Listen screen plays these).
+    final paras = <String>{};
     // Short lines are recorded whole, for their natural flow; longer ones
     // sentence by sentence, which the app plays one after another.
     void line(String s) {
@@ -33,6 +36,9 @@ void main() {
     }
 
     for (final l in lessons) {
+      for (final p in [...l.paragraphs, ...l.pov.paragraphs]) {
+        if (normalizeWords(p).isNotEmpty) paras.add(p.trim());
+      }
       l.sentences.forEach(line);
       l.pov.sentences.forEach(line);
       l.dictationSentences.forEach(line);
@@ -77,12 +83,16 @@ void main() {
     final taken = <String>{};
     final lineList = keyed(lines, taken);
     final wordList = keyed(words.map((w) => w.trim()), taken);
+    final paraList = keyed(paras, <String>{});
     Directory('build').createSync(recursive: true);
     File('tool/voice/texts.json').writeAsStringSync(
       const JsonEncoder.withIndent(' ')
-          .convert({'lines': lineList, 'words': wordList}),
+          .convert({'lines': lineList, 'words': wordList, 'paras': paraList}),
     );
     // ignore: avoid_print
-    print('lines ${lineList.length}, words ${wordList.length}');
+    print(
+      'lines ${lineList.length}, words ${wordList.length}, '
+      'paras ${paraList.length}',
+    );
   });
 }

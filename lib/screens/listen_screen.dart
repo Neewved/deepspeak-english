@@ -4,9 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../models/lesson.dart';
+import '../services/speech.dart';
+import '../ui/ipa_text.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
-import '../ui/word_lookup.dart';
 
 /// Plays the main story (or the point-of-view story) sentence by sentence,
 /// highlighting each word as it is spoken.
@@ -84,6 +85,38 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
     setState(() => _playing = true);
     while (_playing && mounted) {
       _ensureVisible(_index);
+      // A paragraph recorded in one take plays in one go, the way a person
+      // tells a story; the highlight follows sentence by sentence.
+      final voice = app.voice;
+      if (_repeatEach == 1 && voice is FlowVoice) {
+        final para = _paragraphStarts.firstWhere(
+          (p) => p.contains(_index),
+          orElse: () => [_index],
+        );
+        final start = para.indexOf(_index);
+        final played = await (voice as FlowVoice).speakFlow(
+          [for (final i in para) _sentences[i]],
+          start,
+          speed: _speed,
+          onSentence: (k) {
+            if (!mounted || !_playing) return;
+            for (var j = para[start]; j < para[k]; j++) {
+              _heard.add(j);
+            }
+            if (para[k] != _index) {
+              setState(() => _index = para[k]);
+              _ensureVisible(_index);
+            }
+          },
+        );
+        if (played) {
+          if (!_playing || !mounted) break;
+          _heard.addAll(para.skip(start));
+          _index = para.last;
+          if (!await _next(app, pause: 700)) break;
+          continue;
+        }
+      }
       for (var r = 0; r < _repeatEach && _playing; r++) {
         await app.voice.speak(_sentences[_index], speed: _speed);
         if (r < _repeatEach - 1) {
@@ -92,19 +125,25 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
       }
       if (!_playing || !mounted) break;
       _heard.add(_index);
-      if (_index < _sentences.length - 1) {
-        setState(() => _index++);
-        await Future.delayed(const Duration(milliseconds: 250));
-      } else {
-        _finishPass(app);
-        if (_loop) {
-          setState(() => _index = 0);
-          await Future.delayed(const Duration(milliseconds: 1200));
-        } else {
-          setState(() => _playing = false);
-        }
-      }
+      if (!await _next(app, pause: 250)) break;
     }
+  }
+
+  /// Moves on after [_index] was heard. False when playing stops here.
+  Future<bool> _next(AppState app, {required int pause}) async {
+    if (_index < _sentences.length - 1) {
+      setState(() => _index++);
+      await Future.delayed(Duration(milliseconds: pause));
+      return true;
+    }
+    _finishPass(app);
+    if (_loop) {
+      setState(() => _index = 0);
+      await Future.delayed(const Duration(milliseconds: 1200));
+      return true;
+    }
+    setState(() => _playing = false);
+    return false;
   }
 
   void _finishPass(AppState app) {
@@ -155,6 +194,7 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          const IpaModeButton(),
           IconButton(
             tooltip: showText ? 'Ẩn chữ' : 'Hiện chữ',
             icon: Icon(showText ? Icons.visibility : Icons.visibility_off),
@@ -367,33 +407,11 @@ class _SentenceView extends StatelessWidget {
   }
 
   Widget _english(AppState app, TextStyle style, ColorScheme cs) {
-    if (lookup && !playing) return WordText(text, style: style);
-    return !playing
-        ? Text(text, style: style)
-        : ValueListenableBuilder<(int, int)?>(
-            valueListenable: app.voice.wordRange,
-            builder: (context, r, _) {
-              if (r == null || r.$2 > text.length || r.$1 >= r.$2) {
-                return Text(text, style: style);
-              }
-              return Text.rich(
-                TextSpan(
-                  style: style,
-                  children: [
-                    TextSpan(text: text.substring(0, r.$1)),
-                    TextSpan(
-                      text: text.substring(r.$1, r.$2),
-                      style: TextStyle(
-                        backgroundColor: brandA.withValues(alpha: 0.25),
-                        color: cs.primary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    TextSpan(text: text.substring(r.$2)),
-                  ],
-                ),
-              );
-            },
-          );
+    if (!playing) return EnglishText(text, style: style, lookup: lookup);
+    return ValueListenableBuilder<(int, int)?>(
+      valueListenable: app.voice.wordRange,
+      builder: (context, r, _) =>
+          EnglishText(text, style: style, range: r, linkButton: false),
+    );
   }
 }

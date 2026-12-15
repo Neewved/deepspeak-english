@@ -34,6 +34,7 @@ Future<void> main() async {
   await BackgroundAudio.init();
   runApp(DeepSpeakApp(state: state));
   state.loadMeanings(rootBundle).ignore();
+  state.loadIpa(rootBundle).ignore();
   if (progress.ajUnitId != null) {
     state.loadAj(rootBundle).then((_) => state.refreshReminder()).ignore();
   } else {
