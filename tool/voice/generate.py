@@ -69,7 +69,31 @@ def say_chatterbox():
     return say
 
 
-say = say_kokoro() if ENGINE == 'kokoro' else say_chatterbox()
+def say_qwen():
+    """Qwen3-TTS (Apache 2.0): the Base model clones one designed reference
+    voice (REF, a wav with a .txt beside it) so every line sounds the same."""
+    import torch
+    import torchaudio.functional as F
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base',
+                                          device_map='cpu', dtype=torch.float32)
+    ref = os.environ['REF']
+    prompt = model.create_voice_clone_prompt(
+        ref_audio=ref, ref_text=open(ref[:-4] + '.txt').read().strip())
+
+    def say(text, attempt):
+        torch.manual_seed(1000 + attempt)
+        wavs, sr = model.generate_voice_clone(text=text, language='English',
+                                              voice_clone_prompt=prompt, max_new_tokens=2048)
+        w = torch.as_tensor(wavs[0], dtype=torch.float32)
+        if sr != SR:
+            w = F.resample(w, sr, SR)
+        return w.numpy()
+    return say
+
+
+say = {'kokoro': say_kokoro, 'chatterbox': say_chatterbox, 'qwen': say_qwen}[ENGINE]()
 
 from faster_whisper import WhisperModel  # noqa: E402
 asr = WhisperModel('small.en', device='cpu', compute_type='int8',
@@ -90,7 +114,7 @@ def listen(a, want, text):
     sf.write('/tmp/check.wav', a, SR)
     segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
-                             initial_prompt=text if (ONLY or KIND == 'paras') else None)
+                             initial_prompt=text if (ONLY or KIND == 'paras' or ENGINE == 'qwen') else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
              for n in normalize_words(w.word)]
     hw = [w for w, _ in heard]
@@ -137,7 +161,7 @@ def chunks(text, limit=330):
 def read(text, attempt):
     """The whole text in one take; a long paragraph as a few takes in the
     same voice and mood, joined with a short breath between them."""
-    parts = chunks(text) if KIND == 'paras' else [text]
+    parts = chunks(text) if KIND == 'paras' and ENGINE != 'qwen' else [text]
     audio = []
     for k, part in enumerate(parts):
         if k:
