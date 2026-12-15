@@ -4,9 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       ref: {description: 'Reference voice wav in the repo (a .txt beside it)', default: 'tool/voice/ref/narrator.wav'}
+      ref_run: {description: 'Or: run id whose artifact holds the reference wav (voice 5: Voice lab 3)', default: '49606741951'}
+      ref_artifact: {description: 'That artifact name', default: 'qwen3'}
+      ref_file: {description: 'The wav in it', default: 'qwen-british-warm-tree.wav'}
+      ref_text_key: {description: 'Its text: key in tool/voice/lab2_texts.json', default: 'tree'}
+      tempo: {description: 'Speed after recording (1.05 = 5% faster)', default: '1.05'}
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   record:
@@ -24,6 +30,19 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -q qwen-tts faster-whisper soundfile
+      - uses: actions/download-artifact@v4
+        if: inputs.ref_run != ''
+        with:
+          name: ${{ inputs.ref_artifact }}
+          path: refsrc
+          run-id: ${{ inputs.ref_run }}
+          github-token: ${{ github.token }}
+      - name: Reference voice from that run
+        if: inputs.ref_run != ''
+        run: |
+          cp "refsrc/${{ inputs.ref_file }}" tool/voice/ref/narrator.wav
+          python -c "import json;open('tool/voice/ref/narrator.txt','w').write(json.load(open('tool/voice/lab2_texts.json'))['${{ inputs.ref_text_key }}'])"
+          cat tool/voice/ref/narrator.txt
       - name: Record
         env: {REF: '${{ inputs.ref }}'}
         run: |
@@ -45,7 +64,11 @@ jobs:
       - run: pip install -q numpy soundfile
       - uses: actions/download-artifact@v4
         with: {path: takes, merge-multiple: true}
-      - run: python tool/voice/assemble.py takes | tee assemble.log
+      - run: sudo apt-get install -y -q ffmpeg && ffmpeg -hide_banner -filters | grep rubberband
+      - name: Speed
+        env: {PAUSES: '0'}
+        run: python tool/voice/pace.py takes paced ${{ inputs.tempo }}
+      - run: python tool/voice/assemble.py paced | tee assemble.log
       - name: Commit the recordings
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
