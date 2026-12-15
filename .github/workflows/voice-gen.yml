@@ -1,0 +1,67 @@
+name: Voice gen (record the app's lines with a natural voice)
+
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['tool/voice/generate.py', 'tool/voice/assemble.py', 'tool/voice/texts.json', '.github/workflows/voice-gen.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lines:
+    # Sentences and paragraphs: Chatterbox, the most expressive voice in the
+    # lab (voice-samples branch). Slow on CPU, so the work is split 20 ways.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q chatterbox-tts faster-whisper soundfile
+      - run: python tool/voice/generate.py chatterbox lines ${{ matrix.shard }} 20 out
+        env: {EXAGGERATION: '0.8', CFG: '0.3'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lines-${{ matrix.shard }}', path: out}
+
+  words:
+    # Single words: Kokoro, clear and fast.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0,1,2,3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
+      - run: pip install -q "kokoro>=0.9.4" faster-whisper soundfile
+      - run: python tool/voice/generate.py kokoro words ${{ matrix.shard }} 4 out
+        env: {VOICE: am_fenrir}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'words-${{ matrix.shard }}', path: out}
+
+  assemble:
+    needs: [lines, words]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy soundfile
+      - uses: actions/download-artifact@v4
+        with: {path: takes, merge-multiple: true}
+      - run: mkdir -p assets/voice && python tool/voice/assemble.py takes | tee assemble.log
+      - name: Commit the recordings
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add assets/voice
+          git commit -q -m "Natural voice recordings for the app's own lines and words" || exit 0
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:voice-lab

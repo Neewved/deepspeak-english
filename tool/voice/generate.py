@@ -1,0 +1,140 @@
+"""Records the app's own lines with a natural voice, checks each one by ear.
+
+    python tool/voice/generate.py ENGINE KIND SHARD SHARDS OUT_DIR
+
+ENGINE is kokoro or chatterbox, KIND is lines or words (from
+tool/voice/texts.json, written by tool/voice/dump_texts_test.dart). Each
+line is spoken, then Whisper listens to it: when it hears different words,
+the line is spoken again (other seed, a little slower) and the best take is
+kept. Writes OUT_DIR/KIND-SHARD.json with, for every text, the wav file, the
+word start times (ms) and how many words Whisper got wrong.
+"""
+import difflib
+import json
+import os
+import sys
+import time
+
+import numpy as np
+import soundfile as sf
+
+sys.path.insert(0, os.path.dirname(__file__))
+from norm import normalize_words  # noqa: E402
+
+ENGINE, KIND, SHARD, SHARDS, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+SR = 24000
+VOICE = os.environ.get('VOICE', 'am_michael')
+EXAGGERATION = float(os.environ.get('EXAGGERATION', '0.7'))
+CFG = float(os.environ.get('CFG', '0.4'))
+
+items = json.load(open('tool/voice/texts.json'))[KIND]
+mine = [it for i, it in enumerate(items) if i % SHARDS == SHARD]
+os.makedirs(f'{OUT}/wav', exist_ok=True)
+
+
+def say_kokoro():
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code=VOICE[0])
+
+    def say(text, attempt):
+        speed = [1.0, 0.95, 0.9][min(attempt, 2)]
+        parts = [r.audio.numpy() for r in pipe(text, voice=VOICE, speed=speed)]
+        return np.concatenate(parts) if parts else np.zeros(1, np.float32)
+    return say
+
+
+def say_chatterbox():
+    import torch
+    import torchaudio.functional as F
+    from chatterbox.tts import ChatterboxTTS
+    model = ChatterboxTTS.from_pretrained(device='cpu')
+    ref = os.environ.get('VOICE_REF')
+
+    def say(text, attempt):
+        torch.manual_seed(1000 + attempt)
+        ex = max(0.4, EXAGGERATION - 0.1 * attempt)
+        wav = model.generate(text, exaggeration=ex, cfg_weight=CFG,
+                             audio_prompt_path=ref or None)
+        if model.sr != SR:
+            wav = F.resample(wav, model.sr, SR)
+        return wav.squeeze(0).numpy()
+    return say
+
+
+say = say_kokoro() if ENGINE == 'kokoro' else say_chatterbox()
+
+from faster_whisper import WhisperModel  # noqa: E402
+asr = WhisperModel('small.en', device='cpu', compute_type='int8',
+                   cpu_threads=os.cpu_count())
+
+
+def trim(a):
+    """Cuts silence at both ends, keeping 60 ms."""
+    loud = np.where(np.abs(a) > 0.01)[0]
+    if len(loud) == 0:
+        return a
+    pad = int(0.06 * SR)
+    return a[max(0, loud[0] - pad):min(len(a), loud[-1] + pad)]
+
+
+def listen(a, want):
+    """Word start times (ms) for the key's words, and the share heard wrong."""
+    sf.write('/tmp/check.wav', a, SR)
+    segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
+                             word_timestamps=True, vad_filter=False,
+                             initial_prompt=None)
+    heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
+             for n in normalize_words(w.word)]
+    hw = [w for w, _ in heard]
+    sm = difflib.SequenceMatcher(a=want, b=hw, autojunk=False)
+    times = [None] * len(want)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            times[blk.a + k] = heard[blk.b + k][1]
+    # Words Whisper missed: spread them between their neighbours.
+    total = int(len(a) / SR * 1000)
+    known = [(i, t) for i, t in enumerate(times) if t is not None]
+    if not known:
+        step = total / max(1, len(want))
+        times = [int(i * step) for i in range(len(want))]
+    else:
+        for i in range(len(want)):
+            if times[i] is not None:
+                continue
+            before = max([k for k in known if k[0] < i], default=(-1, 0))
+            after = min([k for k in known if k[0] > i], default=(len(want), total))
+            frac = (i - before[0]) / (after[0] - before[0])
+            times[i] = int(before[1] + frac * (after[1] - before[1]))
+    for i in range(1, len(times)):
+        times[i] = max(times[i], times[i - 1])
+    ops = [op for op in sm.get_opcodes() if op[0] != 'equal']
+    wrong = sum(max(i2 - i1, j2 - j1) for _, i1, i2, j1, j2 in ops)
+    return times, wrong / max(1, len(want))
+
+
+out = {}
+t0 = time.time()
+for n, (text, key) in enumerate(mine):
+    want = key.split(' ')
+    best = None
+    tries = 1 if KIND == 'words' else 3
+    for attempt in range(tries):
+        a = trim(say(text, attempt).astype(np.float32))
+        if KIND == 'words':
+            step = len(a) / SR * 1000 / max(1, len(want))
+            times, err = [int(i * step) for i in range(len(want))], 0.0
+        else:
+            times, err = listen(a, want)
+        if best is None or err < best[2]:
+            best = (a, times, err)
+        if err <= 0.05:
+            break
+    a, times, err = best
+    name = f'{KIND}-{SHARD}-{n}.wav'
+    sf.write(f'{OUT}/wav/{name}', a, SR)
+    out[text] = {'key': key, 'wav': name, 'words': times, 'err': round(err, 3)}
+    if n % 25 == 0:
+        print(f'{n}/{len(mine)} {time.time() - t0:.0f}s err={err:.2f} {text[:60]}', flush=True)
+json.dump(out, open(f'{OUT}/{KIND}-{SHARD}.json', 'w'), ensure_ascii=False)
+bad = [t for t, v in out.items() if v['err'] > 0.2]
+print(f'done {len(out)} in {time.time() - t0:.0f}s, {len(bad)} still off:', bad[:20])

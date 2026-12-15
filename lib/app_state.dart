@@ -20,6 +20,7 @@ import 'services/bulk_download.dart';
 import 'services/dictionary.dart';
 import 'services/meanings.dart';
 import 'services/reminders.dart';
+import 'services/studio_voice.dart';
 import 'services/speech.dart';
 
 /// Activity ids used for the daily plan.
@@ -507,8 +508,11 @@ class AppState extends ChangeNotifier {
     changed();
   }
 
-  Future<void> applyVoiceSettings() =>
-      voice.configure(accent: settings.accent, pitch: settings.pitch);
+  Future<void> applyVoiceSettings() {
+    final v = voice;
+    if (v is StudioVoice) v.enabled = settings.studioVoice;
+    return voice.configure(accent: settings.accent, pitch: settings.pitch);
+  }
 
   void addSeconds(int s, {String skill = Skill.listen}) {
     if (s <= 0) return;

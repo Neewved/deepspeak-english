@@ -1,8 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../services/speech.dart';
+import '../services/studio_voice.dart';
 import '../ui/backup_actions.dart';
 import '../ui/widgets.dart';
+
+/// The phone's own voice, under the recorded one.
+Voice phoneVoice(AppState app) {
+  final v = app.voice;
+  return v is StudioVoice ? v.fallback : v;
+}
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -159,8 +167,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 12),
           const SectionTitle('Giọng đọc và nhận giọng'),
           Card(
+            child: SwitchListTile(
+              key: const Key('studio-voice'),
+              value: s.studioVoice,
+              title: const Text('Giọng đọc tự nhiên'),
+              subtitle: const Text(
+                'Bài có sẵn, từ vựng và trò chơi dùng giọng thu sẵn, có ngữ '
+                'điệu và nhấn nhá. Tắt để dùng giọng của máy. Bài AJ Hoge '
+                'luôn dùng giọng thật của AJ.',
+              ),
+              onChanged: (v) async {
+                s.studioVoice = v;
+                app.changed();
+                await app.applyVoiceSettings();
+                app.voice.speak('Hello! This is how I sound.');
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
             child: Column(
               children: [
+                const ListTile(
+                  dense: true,
+                  title: Text(
+                    'Giọng của máy, dùng cho câu chưa thu sẵn và để nhận giọng bạn nói',
+                  ),
+                ),
                 for (final e in accents.entries)
                   ListTile(
                     leading: Icon(
@@ -177,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       s.accent = e.key;
                       app.changed();
                       await app.applyVoiceSettings();
-                      app.voice.speak('Hello! This is how I sound.');
+                      phoneVoice(app).speak('Hello! This is how I sound.');
                     },
                   ),
               ],

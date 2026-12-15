@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../ui/backup_actions.dart';
 import '../ui/effects.dart';
 import '../ui/widgets.dart';
+import 'settings_screen.dart' show phoneVoice;
 
 /// The welcome screens on first launch: the method, a daily goal, a voice.
 class OnboardingScreen extends StatefulWidget {
@@ -225,8 +226,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Bài Effortless English luôn dùng giọng thật của AJ Hoge. '
-          'Giọng này dùng cho các câu máy đọc.',
+          'Bài Effortless English dùng giọng thật của AJ Hoge, các bài '
+          'khác dùng giọng thu sẵn tự nhiên. Giọng bạn chọn dùng cho câu '
+          'máy đọc và để nhận giọng bạn nói.',
           textAlign: TextAlign.center,
           style: TextStyle(color: cs.onSurfaceVariant),
         ),
@@ -248,7 +250,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 setState(() => _accent = code);
                 app.settings.accent = code;
                 await app.applyVoiceSettings();
-                app.voice.speak('Hello! Nice to meet you.');
+                phoneVoice(app).speak('Hello! Nice to meet you.');
               },
             ),
           ),

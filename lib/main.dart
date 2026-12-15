@@ -10,6 +10,7 @@ import 'screens/progress_screen.dart';
 import 'screens/review_screen.dart';
 import 'services/background_audio.dart';
 import 'services/speech.dart';
+import 'services/studio_voice.dart';
 import 'ui/effects.dart';
 import 'ui/widgets.dart';
 
@@ -20,7 +21,11 @@ Future<void> main() async {
   final courses = await AppState.loadCourses();
   final state = AppState(
     courses: courses,
-    voice: DeviceVoice(),
+    voice: StudioVoice(
+      fallback: DeviceVoice(),
+      library: await StudioLibrary.load(rootBundle),
+      enabled: progress.settings.studioVoice,
+    ),
     ear: DeviceEar(),
     lessons: lessons,
     progress: progress,

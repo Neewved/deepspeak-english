@@ -116,6 +116,10 @@ class Settings {
   /// count as seen.
   bool onboarded = false;
 
+  /// Read the app's own lessons with the recorded natural voice (true) or
+  /// the phone's voice (false).
+  bool studioVoice = true;
+
   Map<String, dynamic> toJson() => {
     'accent': accent,
     'listenSpeed': listenSpeed,
@@ -126,6 +130,7 @@ class Settings {
     'meaning': meaning,
     'reminder': reminderMinutes,
     'onboarded': onboarded,
+    'studio': studioVoice,
   };
 
   void load(Map<String, dynamic> j) {
@@ -138,6 +143,7 @@ class Settings {
     meaning = j['meaning'] as String? ?? meaning;
     reminderMinutes = j['reminder'] as int?;
     onboarded = j['onboarded'] as bool? ?? true;
+    studioVoice = j['studio'] as bool? ?? true;
   }
 }
 
