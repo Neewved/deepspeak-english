@@ -1,0 +1,38 @@
+{
+ "chatterbox-ex0.5-story": {
+  "seconds": 84.31,
+  "audio": 8.16
+ },
+ "chatterbox-ex0.5-ministory": {
+  "seconds": 80.74,
+  "audio": 8.68
+ },
+ "chatterbox-ex0.5-coach": {
+  "seconds": 79.9,
+  "audio": 8.68
+ },
+ "chatterbox-ex0.8-story": {
+  "seconds": 65.04,
+  "audio": 6.88
+ },
+ "chatterbox-ex0.8-ministory": {
+  "seconds": 71.09,
+  "audio": 7.56
+ },
+ "chatterbox-ex0.8-coach": {
+  "seconds": 73.81,
+  "audio": 8.04
+ },
+ "chatterbox-ex1.1-story": {
+  "seconds": 73.76,
+  "audio": 8.04
+ },
+ "chatterbox-ex1.1-ministory": {
+  "seconds": 77.1,
+  "audio": 8.36
+ },
+ "chatterbox-ex1.1-coach": {
+  "seconds": 75.09,
+  "audio": 8.16
+ }
+}

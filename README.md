@@ -1,0 +1,35 @@
+| sample | WER | pitch range (st) | pitch sd | loudness sd | gen s | audio s |
+|---|---|---|---|---|---|---|
+| [chatterbox-ex0.5-coach](chatterbox-ex0.5-coach.mp3) | 0.0 | 16.7 | 5.47 | 14.35 | 79.9 | 8.68 |
+| [chatterbox-ex0.5-ministory](chatterbox-ex0.5-ministory.mp3) | 0.0 | 16.1 | 5.58 | 14.52 | 80.74 | 8.68 |
+| [chatterbox-ex0.5-story](chatterbox-ex0.5-story.mp3) | 0.0 | 15.8 | 5.02 | 11.53 | 84.31 | 8.16 |
+| [chatterbox-ex0.8-coach](chatterbox-ex0.8-coach.mp3) | 0.0 | 18.0 | 6.22 | 14.68 | 73.81 | 8.04 |
+| [chatterbox-ex0.8-ministory](chatterbox-ex0.8-ministory.mp3) | 0.0 | 18.9 | 5.7 | 11.93 | 71.09 | 7.56 |
+| [chatterbox-ex0.8-story](chatterbox-ex0.8-story.mp3) | 0.0 | 15.9 | 5.58 | 12.27 | 65.04 | 6.88 |
+| [chatterbox-ex1.1-coach](chatterbox-ex1.1-coach.mp3) | 0.083 | 18.1 | 5.01 | 9.89 | 75.09 | 8.16 |
+| [chatterbox-ex1.1-ministory](chatterbox-ex1.1-ministory.mp3) | 0.0 | 17.7 | 5.12 | 8.51 | 77.1 | 8.36 |
+| [chatterbox-ex1.1-story](chatterbox-ex1.1-story.mp3) | 0.0 | 19.9 | 5.77 | 11.18 | 73.76 | 8.04 |
+| [kokoro-af_bella-coach](kokoro-af_bella-coach.mp3) | 0.0 | 8.2 | 2.43 | 22.5 | 2.91 | 10.1 |
+| [kokoro-af_bella-ministory](kokoro-af_bella-ministory.mp3) | 0.0 | 7.1 | 2.31 | 22.05 | 2.91 | 11.12 |
+| [kokoro-af_bella-story](kokoro-af_bella-story.mp3) | 0.0 | 8.3 | 2.57 | 22.05 | 4.34 | 11.03 |
+| [kokoro-af_heart-coach](kokoro-af_heart-coach.mp3) | 0.0 | 8.9 | 2.64 | 20.9 | 2.72 | 9.62 |
+| [kokoro-af_heart-ministory](kokoro-af_heart-ministory.mp3) | 0.0 | 8.6 | 2.8 | 20.65 | 2.86 | 10.12 |
+| [kokoro-af_heart-story](kokoro-af_heart-story.mp3) | 0.0 | 8.8 | 2.97 | 20.6 | 3.54 | 10.68 |
+| [kokoro-am_echo-coach](kokoro-am_echo-coach.mp3) | 0.0 | 15.8 | 4.32 | 19.5 | 2.55 | 8.97 |
+| [kokoro-am_echo-ministory](kokoro-am_echo-ministory.mp3) | 0.0 | 17.0 | 4.55 | 18.95 | 2.61 | 9.05 |
+| [kokoro-am_echo-story](kokoro-am_echo-story.mp3) | 0.0 | 16.3 | 4.04 | 19.3 | 3.49 | 9.4 |
+| [kokoro-am_fenrir-coach](kokoro-am_fenrir-coach.mp3) | 0.0 | 18.6 | 5.62 | 19.47 | 2.88 | 9.75 |
+| [kokoro-am_fenrir-ministory](kokoro-am_fenrir-ministory.mp3) | 0.0 | 16.9 | 5.13 | 18.53 | 2.91 | 10.07 |
+| [kokoro-am_fenrir-story](kokoro-am_fenrir-story.mp3) | 0.0 | 21.6 | 5.72 | 19.28 | 3.37 | 10.32 |
+| [kokoro-am_michael-coach](kokoro-am_michael-coach.mp3) | 0.0 | 15.7 | 4.18 | 19.44 | 2.73 | 10.88 |
+| [kokoro-am_michael-ministory](kokoro-am_michael-ministory.mp3) | 0.0 | 10.3 | 3.15 | 19.47 | 3.19 | 11.4 |
+| [kokoro-am_michael-story](kokoro-am_michael-story.mp3) | 0.0 | 15.3 | 4.11 | 19.17 | 5.01 | 11.55 |
+| [kokoro-am_puck-coach](kokoro-am_puck-coach.mp3) | 0.0 | 18.5 | 5.3 | 17.09 | 2.67 | 9.5 |
+| [kokoro-am_puck-ministory](kokoro-am_puck-ministory.mp3) | 0.0 | 23.5 | 5.77 | 16.51 | 2.78 | 9.78 |
+| [kokoro-am_puck-story](kokoro-am_puck-story.mp3) | 0.0 | 22.1 | 5.48 | 16.56 | 4.4 | 10.28 |
+| [kokoro-bm_fable-coach](kokoro-bm_fable-coach.mp3) | 0.0 | 18.2 | 5.62 | 15.05 | 2.63 | 9.2 |
+| [kokoro-bm_fable-ministory](kokoro-bm_fable-ministory.mp3) | 0.0 | 18.7 | 5.04 | 14.58 | 2.68 | 9.38 |
+| [kokoro-bm_fable-story](kokoro-bm_fable-story.mp3) | 0.0 | 18.5 | 5.34 | 14.94 | 3.54 | 9.47 |
+| [kokoro-bm_george-coach](kokoro-bm_george-coach.mp3) | 0.0 | 13.6 | 3.93 | 21.23 | 2.64 | 10.35 |
+| [kokoro-bm_george-ministory](kokoro-bm_george-ministory.mp3) | 0.0 | 10.2 | 3.06 | 21.79 | 3.11 | 11.03 |
+| [kokoro-bm_george-story](kokoro-bm_george-story.mp3) | 0.0 | 12.5 | 3.52 | 21.42 | 4.15 | 11.05 |

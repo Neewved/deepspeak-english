@@ -1,0 +1,98 @@
+{
+ "kokoro-am_michael-story": {
+  "seconds": 5.01,
+  "audio": 11.55
+ },
+ "kokoro-am_michael-ministory": {
+  "seconds": 3.19,
+  "audio": 11.4
+ },
+ "kokoro-am_michael-coach": {
+  "seconds": 2.73,
+  "audio": 10.88
+ },
+ "kokoro-am_fenrir-story": {
+  "seconds": 3.37,
+  "audio": 10.32
+ },
+ "kokoro-am_fenrir-ministory": {
+  "seconds": 2.91,
+  "audio": 10.07
+ },
+ "kokoro-am_fenrir-coach": {
+  "seconds": 2.88,
+  "audio": 9.75
+ },
+ "kokoro-am_puck-story": {
+  "seconds": 4.4,
+  "audio": 10.28
+ },
+ "kokoro-am_puck-ministory": {
+  "seconds": 2.78,
+  "audio": 9.78
+ },
+ "kokoro-am_puck-coach": {
+  "seconds": 2.67,
+  "audio": 9.5
+ },
+ "kokoro-am_echo-story": {
+  "seconds": 3.49,
+  "audio": 9.4
+ },
+ "kokoro-am_echo-ministory": {
+  "seconds": 2.61,
+  "audio": 9.05
+ },
+ "kokoro-am_echo-coach": {
+  "seconds": 2.55,
+  "audio": 8.97
+ },
+ "kokoro-af_heart-story": {
+  "seconds": 3.54,
+  "audio": 10.68
+ },
+ "kokoro-af_heart-ministory": {
+  "seconds": 2.86,
+  "audio": 10.12
+ },
+ "kokoro-af_heart-coach": {
+  "seconds": 2.72,
+  "audio": 9.62
+ },
+ "kokoro-af_bella-story": {
+  "seconds": 4.34,
+  "audio": 11.03
+ },
+ "kokoro-af_bella-ministory": {
+  "seconds": 2.91,
+  "audio": 11.12
+ },
+ "kokoro-af_bella-coach": {
+  "seconds": 2.91,
+  "audio": 10.1
+ },
+ "kokoro-bm_george-story": {
+  "seconds": 4.15,
+  "audio": 11.05
+ },
+ "kokoro-bm_george-ministory": {
+  "seconds": 3.11,
+  "audio": 11.03
+ },
+ "kokoro-bm_george-coach": {
+  "seconds": 2.64,
+  "audio": 10.35
+ },
+ "kokoro-bm_fable-story": {
+  "seconds": 3.54,
+  "audio": 9.47
+ },
+ "kokoro-bm_fable-ministory": {
+  "seconds": 2.68,
+  "audio": 9.38
+ },
+ "kokoro-bm_fable-coach": {
+  "seconds": 2.63,
+  "audio": 9.2
+ }
+}
