@@ -15,6 +15,7 @@ import 'package:deepspeak/services/clip_voice.dart';
 import 'package:deepspeak/services/lesson_player.dart';
 import 'package:deepspeak/services/speech.dart';
 import 'package:deepspeak/services/studio_voice.dart';
+import 'package:deepspeak/ui/ipa_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -378,8 +379,23 @@ void main() {
     if (track.hasCues) {
       // Tapping a sentence jumps there.
       final cue = track.cues[track.cues.length ~/ 2];
-      await scrollTo(t, find.text(cue.text));
-      await t.tap(find.text(cue.text).first);
+      // The sentence is drawn word by word with IPA under it.
+      final sentence = find.byWidgetPredicate(
+        (w) => w is EnglishText && w.text == cue.text,
+      );
+      await scrollTo(t, sentence);
+      expect(
+        find.descendant(
+          of: sentence.first,
+          matching: find.textContaining(
+            RegExp(r'^/[^/]+/'),
+            findRichText: true,
+          ),
+        ),
+        findsWidgets,
+        reason: 'IPA under the words of the sentence',
+      );
+      await t.tap(sentence.first);
       await waitFor(
         t,
         () =>
