@@ -1,0 +1,54 @@
+name: Voice qwen (record the lines and paragraphs in one designed voice)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref: {description: 'Reference voice wav in the repo (a .txt beside it)', default: 'tool/voice/ref/narrator.wav'}
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,
+              l0,l1,l2,l3,l4,l5,l6,l7,l8,l9,l10,l11,l12,l13,l14,l15,l16,l17,l18,l19,l20,l21,l22,l23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q qwen-tts faster-whisper soundfile
+      - name: Record
+        env: {REF: '${{ inputs.ref }}'}
+        run: |
+          j=${{ matrix.job }}
+          if [ "${j:0:1}" = p ]; then kind=paras; n=12; else kind=lines; n=24; fi
+          python tool/voice/generate.py qwen $kind ${j:1} $n out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'qwen-${{ matrix.job }}', path: out}
+
+  assemble:
+    needs: [record]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy soundfile
+      - uses: actions/download-artifact@v4
+        with: {path: takes, merge-multiple: true}
+      - run: python tool/voice/assemble.py takes | tee assemble.log
+      - name: Commit the recordings
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add assets/voice
+          git commit -q -m "Lines and paragraphs recorded in the designed narrator voice" || exit 0
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:${{ github.ref_name }}
