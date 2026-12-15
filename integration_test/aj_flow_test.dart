@@ -395,7 +395,12 @@ void main() {
         findsWidgets,
         reason: 'IPA under the words of the sentence',
       );
-      await t.tap(sentence.first);
+      // Tap a word, not the gap between two words.
+      await t.tap(
+        find
+            .descendant(of: sentence.first, matching: find.byType(RichText))
+            .first,
+      );
       await waitFor(
         t,
         () =>
