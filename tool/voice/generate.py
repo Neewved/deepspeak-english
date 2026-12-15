@@ -2,7 +2,7 @@
 
     python tool/voice/generate.py ENGINE KIND SHARD SHARDS OUT_DIR
 
-ENGINE is kokoro or chatterbox, KIND is lines or words (from
+ENGINE is kokoro or chatterbox, KIND is lines, words or paras (from
 tool/voice/texts.json, written by tool/voice/dump_texts_test.dart). Each
 line is spoken, then Whisper listens to it: when it hears different words,
 the line is spoken again (other seed, a little slower) and the best take is
@@ -12,6 +12,7 @@ word start times (ms) and how many words Whisper got wrong.
 import difflib
 import json
 import os
+import re
 import sys
 import time
 
@@ -89,7 +90,7 @@ def listen(a, want, text):
     sf.write('/tmp/check.wav', a, SR)
     segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
-                             initial_prompt=text if ONLY else None)
+                             initial_prompt=text if (ONLY or KIND == 'paras') else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
              for n in normalize_words(w.word)]
     hw = [w for w, _ in heard]
@@ -119,6 +120,32 @@ def listen(a, want, text):
     return times, wrong / max(1, len(want))
 
 
+PAUSE = np.zeros(int(0.32 * SR), np.float32)
+
+
+def chunks(text, limit=330):
+    """A long paragraph in two parts that each end at a sentence, as even as
+    possible, so that no part runs past what the model reads well in one go."""
+    sents = [x for x in re.split(r'(?<=[.!?])\s+|(?<=[.!?]["\u201d\'])\s+', text) if x]
+    if len(text) <= limit or len(sents) < 2:
+        return [text]
+    best = min(range(1, len(sents)),
+               key=lambda k: max(len(' '.join(sents[:k])), len(' '.join(sents[k:]))))
+    return [' '.join(sents[:best]), ' '.join(sents[best:])]
+
+
+def read(text, attempt):
+    """The whole text in one take; a long paragraph as a few takes in the
+    same voice and mood, joined with a short breath between them."""
+    parts = chunks(text) if KIND == 'paras' else [text]
+    audio = []
+    for k, part in enumerate(parts):
+        if k:
+            audio.append(PAUSE)
+        audio.append(trim(say(part, attempt).astype(np.float32)))
+    return np.concatenate(audio)
+
+
 out = {}
 t0 = time.time()
 for n, (text, key) in enumerate(mine):
@@ -126,7 +153,7 @@ for n, (text, key) in enumerate(mine):
     best = None
     tries = 1 if KIND == 'words' else (5 if ONLY else 3)
     for attempt in range(tries):
-        a = trim(say(text, attempt).astype(np.float32))
+        a = read(text, attempt)
         if KIND == 'words':
             step = len(a) / SR * 1000 / max(1, len(want))
             times, err = [int(i * step) for i in range(len(want))], 0.0
