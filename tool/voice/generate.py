@@ -100,6 +100,13 @@ asr = WhisperModel('small.en', device='cpu', compute_type='int8',
                    cpu_threads=os.cpu_count())
 
 
+def to16k(a):
+    """The take as 16 kHz samples for Whisper, so it needs no audio decoder
+    (qwen-tts pins a PyAV that faster-whisper's decoder can't open)."""
+    from scipy.signal import resample_poly
+    return resample_poly(np.asarray(a, dtype=np.float32), 2, 3).astype(np.float32)
+
+
 def trim(a):
     """Cuts silence at both ends, keeping 60 ms."""
     loud = np.where(np.abs(a) > 0.01)[0]
@@ -111,8 +118,7 @@ def trim(a):
 
 def listen(a, want, text):
     """Word start times (ms) for the key's words, and the share heard wrong."""
-    sf.write('/tmp/check.wav', a, SR)
-    segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
+    segs, _ = asr.transcribe(to16k(a), language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
                              initial_prompt=text if (ONLY or KIND == 'paras' or ENGINE == 'qwen') else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])

@@ -60,6 +60,13 @@ def quietest(a, lo, hi):
     return at
 
 
+def to16k(a):
+    """The take as 16 kHz samples for Whisper, so it needs no audio decoder
+    (qwen-tts pins a PyAV that faster-whisper's decoder can't open)."""
+    from scipy.signal import resample_poly
+    return resample_poly(np.asarray(a, dtype=np.float32), 2, 3).astype(np.float32)
+
+
 def stretch(a):
     sf.write('/tmp/pace-in.wav', a, SR)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/pace-in.wav',
@@ -81,8 +88,7 @@ except Exception:  # noqa: BLE001
 def heard_wrong(b, key, text):
     if asr is None:
         return 0.0
-    sf.write('/tmp/pace-check.wav', b, SR)
-    segs, _ = asr.transcribe('/tmp/pace-check.wav', language='en', beam_size=5,
+    segs, _ = asr.transcribe(to16k(b), language='en', beam_size=5,
                              initial_prompt=text)
     hw = [n for s in segs for n in normalize_words(s.text)]
     want = key.split(' ')
