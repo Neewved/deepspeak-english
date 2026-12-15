@@ -120,6 +120,12 @@ class Settings {
   /// the phone's voice (false).
   bool studioVoice = true;
 
+  /// Show American IPA under every English word.
+  bool showIpa = true;
+
+  /// Mark where words link in connected speech (nối âm).
+  bool showLinks = true;
+
   Map<String, dynamic> toJson() => {
     'accent': accent,
     'listenSpeed': listenSpeed,
@@ -131,6 +137,8 @@ class Settings {
     'reminder': reminderMinutes,
     'onboarded': onboarded,
     'studio': studioVoice,
+    'ipa': showIpa,
+    'links': showLinks,
   };
 
   void load(Map<String, dynamic> j) {
@@ -144,6 +152,8 @@ class Settings {
     reminderMinutes = j['reminder'] as int?;
     onboarded = j['onboarded'] as bool? ?? true;
     studioVoice = j['studio'] as bool? ?? true;
+    showIpa = j['ipa'] as bool? ?? true;
+    showLinks = j['links'] as bool? ?? true;
   }
 }
 

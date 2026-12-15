@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../models/lesson.dart';
+import '../ui/ipa_text.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
-import '../ui/word_lookup.dart';
 
 /// Plays the main story (or the point-of-view story) sentence by sentence,
 /// highlighting each word as it is spoken.
@@ -155,6 +155,7 @@ class _ListenScreenState extends State<ListenScreen> with PracticeClock {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          const IpaModeButton(),
           IconButton(
             tooltip: showText ? 'Ẩn chữ' : 'Hiện chữ',
             icon: Icon(showText ? Icons.visibility : Icons.visibility_off),
@@ -367,33 +368,11 @@ class _SentenceView extends StatelessWidget {
   }
 
   Widget _english(AppState app, TextStyle style, ColorScheme cs) {
-    if (lookup && !playing) return WordText(text, style: style);
-    return !playing
-        ? Text(text, style: style)
-        : ValueListenableBuilder<(int, int)?>(
-            valueListenable: app.voice.wordRange,
-            builder: (context, r, _) {
-              if (r == null || r.$2 > text.length || r.$1 >= r.$2) {
-                return Text(text, style: style);
-              }
-              return Text.rich(
-                TextSpan(
-                  style: style,
-                  children: [
-                    TextSpan(text: text.substring(0, r.$1)),
-                    TextSpan(
-                      text: text.substring(r.$1, r.$2),
-                      style: TextStyle(
-                        backgroundColor: brandA.withValues(alpha: 0.25),
-                        color: cs.primary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    TextSpan(text: text.substring(r.$2)),
-                  ],
-                ),
-              );
-            },
-          );
+    if (!playing) return EnglishText(text, style: style, lookup: lookup);
+    return ValueListenableBuilder<(int, int)?>(
+      valueListenable: app.voice.wordRange,
+      builder: (context, r, _) =>
+          EnglishText(text, style: style, range: r, linkButton: false),
+    );
   }
 }

@@ -8,6 +8,7 @@ import '../logic/scoring.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
 import '../services/speech.dart';
+import '../ui/ipa_text.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
 import '../ui/word_lookup.dart';
@@ -152,7 +153,7 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Nhại giọng & phát âm'),
-        actions: const [MeaningModeButton()],
+        actions: const [IpaModeButton(), MeaningModeButton()],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: Padding(
@@ -214,8 +215,9 @@ class _ShadowScreenState extends State<ShadowScreen> with PracticeClock {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _score == null
-                        ? WordText(
+                        ? EnglishText(
                             target,
+                            lookup: true,
                             style: TextStyle(
                               fontSize: _paragraphMode ? 18 : 24,
                               height: 1.4,

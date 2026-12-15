@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'logic/games.dart';
+import 'logic/pronunciation.dart';
 import 'logic/insights.dart';
 import 'logic/quests.dart';
 import 'logic/srs.dart';
@@ -65,6 +66,16 @@ class AppState extends ChangeNotifier {
   Future<void>? _meaningsLoading;
 
   /// Loads the Vietnamese meanings once, in the background.
+  /// American IPA for every word; null until loaded.
+  IpaDictionary? ipa;
+  Future<void>? _ipaLoading;
+
+  Future<void> loadIpa(AssetBundle bundle) =>
+      _ipaLoading ??= IpaDictionary.load(bundle).then((d) {
+        ipa = d;
+        notifyListeners();
+      }, onError: (Object _) {});
+
   Future<void> loadMeanings(AssetBundle bundle) =>
       _meaningsLoading ??= Meanings.load(bundle).then((m) {
         meanings = m;

@@ -8,6 +8,7 @@ import '../logic/answer_check.dart';
 import '../models/lesson.dart';
 import '../models/progress.dart';
 import '../services/speech.dart';
+import '../ui/ipa_text.dart';
 import '../ui/meaning.dart';
 import '../ui/widgets.dart';
 
@@ -236,6 +237,7 @@ class _MiniStoryScreenState extends State<MiniStoryScreen> with PracticeClock {
       appBar: AppBar(
         title: const Text('Mini-story'),
         actions: [
+          const IpaModeButton(),
           const MeaningModeButton(),
           Padding(
             padding: const EdgeInsets.only(right: 12),
@@ -489,7 +491,7 @@ class _Bubble extends StatelessWidget {
                       ),
                     ),
                   Flexible(
-                    child: Text(
+                    child: EnglishText(
                       turn.text,
                       style: TextStyle(
                         fontSize: 17,

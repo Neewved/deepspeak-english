@@ -78,6 +78,7 @@ flutter:
     - assets/vi.json
     - assets/dict.json
     - assets/voice/
+    - assets/ipa.json
   fonts:
     - family: BeVietnamPro
       fonts:

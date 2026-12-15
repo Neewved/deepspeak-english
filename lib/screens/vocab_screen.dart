@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../logic/xp.dart';
 import '../logic/scoring.dart';
 import '../models/lesson.dart';
+import '../ui/ipa_text.dart';
 import '../ui/widgets.dart';
 
 class VocabScreen extends StatefulWidget {
@@ -98,8 +99,9 @@ class _VocabScreenState extends State<VocabScreen> with PracticeClock {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
+                        child: EnglishText(
                           v.phrase,
+                          linkButton: false,
                           style: const TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w800,
@@ -117,8 +119,9 @@ class _VocabScreenState extends State<VocabScreen> with PracticeClock {
                   ),
                   Text(v.meaning, style: TextStyle(color: cs.primary)),
                   const SizedBox(height: 6),
-                  Text(
+                  EnglishText(
                     v.example,
+                    lookup: true,
                     style: const TextStyle(fontStyle: FontStyle.italic),
                   ),
                   const SizedBox(height: 6),

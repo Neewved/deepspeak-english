@@ -217,6 +217,7 @@ void main() {
     );
     await state.applyVoiceSettings();
     await state.loadMeanings(rootBundle);
+    await state.loadIpa(rootBundle);
     await BackgroundAudio.init();
     await voice.speak('Hello, this is a test.');
     step(
