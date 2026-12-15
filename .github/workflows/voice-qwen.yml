@@ -29,7 +29,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -q qwen-tts faster-whisper soundfile
+      - run: pip install -q qwen-tts faster-whisper soundfile scipy
       - uses: actions/download-artifact@v4
         if: inputs.ref_run != ''
         with:
