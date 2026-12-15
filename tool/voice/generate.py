@@ -29,6 +29,13 @@ CFG = float(os.environ.get('CFG', '0.4'))
 
 items = json.load(open('tool/voice/texts.json'))[KIND]
 mine = [it for i, it in enumerate(items) if i % SHARDS == SHARD]
+# ONLY: a JSON list of texts to record again (names Whisper heard wrong the
+# first time). The texts go in the prompt so Whisper knows how to spell them.
+ONLY = os.environ.get('ONLY')
+if ONLY:
+    want_texts = set(json.load(open(ONLY)))
+    mine = [it for it in items if it[0] in want_texts]
+TAG = 'fix' if ONLY else str(SHARD)
 os.makedirs(f'{OUT}/wav', exist_ok=True)
 
 
@@ -77,12 +84,12 @@ def trim(a):
     return a[max(0, loud[0] - pad):min(len(a), loud[-1] + pad)]
 
 
-def listen(a, want):
+def listen(a, want, text):
     """Word start times (ms) for the key's words, and the share heard wrong."""
     sf.write('/tmp/check.wav', a, SR)
     segs, _ = asr.transcribe('/tmp/check.wav', language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
-                             initial_prompt=None)
+                             initial_prompt=text if ONLY else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
              for n in normalize_words(w.word)]
     hw = [w for w, _ in heard]
@@ -117,24 +124,24 @@ t0 = time.time()
 for n, (text, key) in enumerate(mine):
     want = key.split(' ')
     best = None
-    tries = 1 if KIND == 'words' else 3
+    tries = 1 if KIND == 'words' else (5 if ONLY else 3)
     for attempt in range(tries):
         a = trim(say(text, attempt).astype(np.float32))
         if KIND == 'words':
             step = len(a) / SR * 1000 / max(1, len(want))
             times, err = [int(i * step) for i in range(len(want))], 0.0
         else:
-            times, err = listen(a, want)
+            times, err = listen(a, want, text)
         if best is None or err < best[2]:
             best = (a, times, err)
         if err <= 0.05:
             break
     a, times, err = best
-    name = f'{KIND}-{SHARD}-{n}.wav'
+    name = f'{KIND}-{TAG}-{n}.wav'
     sf.write(f'{OUT}/wav/{name}', a, SR)
     out[text] = {'key': key, 'wav': name, 'words': times, 'err': round(err, 3)}
     if n % 25 == 0:
         print(f'{n}/{len(mine)} {time.time() - t0:.0f}s err={err:.2f} {text[:60]}', flush=True)
-json.dump(out, open(f'{OUT}/{KIND}-{SHARD}.json', 'w'), ensure_ascii=False)
+json.dump(out, open(f'{OUT}/{KIND}-{TAG}.json', 'w'), ensure_ascii=False)
 bad = [t for t, v in out.items() if v['err'] > 0.2]
 print(f'done {len(out)} in {time.time() - t0:.0f}s, {len(bad)} still off:', bad[:20])

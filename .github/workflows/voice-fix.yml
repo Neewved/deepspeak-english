@@ -1,0 +1,41 @@
+name: Voice fix (record again the lines Whisper heard wrong)
+
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['tool/voice/redo.json', '.github/workflows/voice-fix.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GEN_RUN: '49447442891'
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q chatterbox-tts faster-whisper soundfile
+      - name: Takes from the first recording run
+        uses: actions/download-artifact@v4
+        with:
+          path: takes
+          merge-multiple: true
+          run-id: ${{ env.GEN_RUN }}
+          github-token: ${{ github.token }}
+      - run: python tool/voice/generate.py chatterbox lines 0 1 takes
+        env: {EXAGGERATION: '0.8', CFG: '0.3', ONLY: tool/voice/redo.json}
+      - run: mkdir -p assets/voice && python tool/voice/assemble.py takes
+      - name: Commit the recordings
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add assets/voice
+          git commit -q -m "Record again the lines Whisper heard wrong" || exit 0
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:voice-lab
