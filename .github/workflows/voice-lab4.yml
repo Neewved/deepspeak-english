@@ -1,0 +1,47 @@
+name: Voice lab 4 (voice 5, stronger, one voice for every line)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: {variant: [strong, power, deep]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q qwen-tts soundfile
+      - run: mkdir -p out && python tool/voice/lab4.py ${{ matrix.variant }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'q5-${{ matrix.variant }}', path: out}
+
+  publish:
+    needs: [qwen]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q soundfile faster-whisper
+      - uses: actions/download-artifact@v4
+        with: {path: takes, merge-multiple: true}
+      - run: python tool/voice/lab2_publish.py takes samples && cp takes/*-ref.wav takes/*-ref.txt samples/
+      - name: Put the samples on the voice-samples-4 branch
+        run: |
+          cd samples
+          git init -q -b voice-samples-4
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "Voice lab 4 samples"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:voice-samples-4
