@@ -1,0 +1,49 @@
+name: Voice lab 5 (livelier, energetic readers)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qwen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: {variant: [design, custom, orpheus]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile
+        if: matrix.variant != 'orpheus'
+      - run: pip install -q orpheus-cpp soundfile && pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+        if: matrix.variant == 'orpheus'
+      - run: mkdir -p out && python tool/voice/lab5.py ${{ matrix.variant }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lab5-${{ matrix.variant }}', path: out}
+
+  publish:
+    needs: [qwen]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q soundfile faster-whisper
+      - uses: actions/download-artifact@v4
+        with: {path: takes, merge-multiple: true}
+      - run: python tool/voice/lab2_publish.py takes samples
+      - name: Put the samples on the voice-samples-5 branch
+        run: |
+          cd samples
+          git init -q -b voice-samples-5
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "Voice lab 5 samples"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:voice-samples-5
