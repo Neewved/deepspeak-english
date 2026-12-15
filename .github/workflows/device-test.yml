@@ -11,6 +11,7 @@ on:
       - 'README.md'
       - '.github/workflows/transcribe.yml'
       - '.github/workflows/build-apk.yml'
+      - '.github/workflows/voice*.yml'
   workflow_dispatch:
 
 permissions:

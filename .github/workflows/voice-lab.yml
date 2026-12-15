@@ -1,0 +1,57 @@
+name: Voice lab (compare natural voices)
+
+on:
+  push:
+    branches: [voice-lab]
+    paths: ['tool/voice/lab_*', '.github/workflows/voice-lab.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kokoro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
+      - run: pip install -q "kokoro>=0.9.4" soundfile
+      - run: mkdir -p out && python tool/voice/lab_kokoro.py out
+      - uses: actions/upload-artifact@v4
+        with: {name: kokoro, path: out}
+
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q chatterbox-tts
+      - run: mkdir -p out && python tool/voice/lab_chatterbox.py out
+      - uses: actions/upload-artifact@v4
+        with: {name: chatterbox, path: out}
+
+  check:
+    needs: [kokoro, chatterbox]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - run: pip install -q faster-whisper librosa
+      - run: python tool/voice/lab_check.py all
+      - name: Publish samples on the voice-samples branch
+        run: |
+          cd all
+          for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -codec:a libmp3lame -b:a 96k "${f%.wav}.mp3" && rm "$f"; done
+          git init -q -b voice-samples
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "Voice samples"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-samples
