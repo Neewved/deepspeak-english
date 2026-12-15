@@ -655,6 +655,18 @@ void main() {
     step('weak sounds: practice opened');
     await back(t);
 
+    // The weak sounds card now sits above the tiles: scroll down to it.
+    await t.scrollUntilVisible(
+      find.byKey(const Key('game-match')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('games-hub')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await pumpFor(t, const Duration(milliseconds: 500));
     await t.tap(find.byKey(const Key('game-match')));
     await pumpFor(t, const Duration(seconds: 2));
     await t.tap(find.byKey(const Key('match-en-0')));
