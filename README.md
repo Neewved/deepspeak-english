@@ -60,7 +60,8 @@ Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ 
 - **IPA dưới từng từ:** mọi câu tiếng Anh do app tự có (bài đọc, góc nhìn, câu ví dụ, truyện hỏi đáp, luyện nói, ôn từ, bài AJ Hoge) hiện phiên âm Mỹ kiểu Cambridge dưới từng từ, có dấu nhấn âm. Từ điển phiên âm có 9.912 từ (CMUdict qua misaki, từ lạ thì dùng espeak).
 - **Nối âm có tô sáng:** chỗ hai từ đọc dính vào nhau được gạch chân màu cam và có dấu ‿ trong IPA. Chạm nút "‿ N" cạnh câu để mở bảng "Phát âm câu": IPA khi đọc liền cả câu, từng mẹo nối âm bằng tiếng Việt (phụ âm nối nguyên âm, R nối, T đọc nhẹ thành "đ", hòa âm /j/ /w/, hai âm giống nhau, nuốt t/d, t+y thành "ch", bỏ âm h) và các từ đọc nhẹ (the, to, and, a, of...). Có nút nghe thường và nghe chậm.
 - **Bật tắt:** nút IPA trên thanh tiêu đề: "Hiện IPA dưới từng từ" và "Tô sáng chỗ nối âm".
-- **Giọng đọc liền đoạn:** bản 1.8 thu và phát từng câu riêng nên nghe rời rạc. Giờ mỗi đoạn văn của 6 bài có sẵn và phần góc nhìn được thu trong một lần đọc liền, mức biểu cảm cao hơn, và màn Nghe phát liền cả đoạn; chữ vẫn sáng theo từ và câu. Chọn "lặp mỗi câu" nhiều lần thì vẫn phát từng câu như trước.
+- **Giọng kể chuyện mới:** bản 1.8 thu và phát từng câu riêng, đọc nhanh nên nghe rời rạc. Giờ toàn bộ câu và đoạn văn của app (49 đoạn, 554 câu) được thu lại bằng một giọng nam Anh ấm, kể chuyện tự nhiên (Qwen3-TTS, mã nguồn mở Apache 2.0: tạo giọng từ mô tả một lần, rồi dùng đúng giọng đó cho mọi câu), nhanh hơn bản mẫu 1,05 lần. Mỗi đoạn văn được đọc liền trong một lần, màn Nghe phát liền cả đoạn; chữ vẫn sáng theo từ và câu. Chọn "lặp mỗi câu" nhiều lần thì vẫn phát từng câu. Whisper nghe lại đúng tất cả. Từ đơn vẫn dùng giọng Kokoro.
+- Cách thu lại: workflow **Voice qwen** (giọng mẫu lấy từ lần chạy **Voice lab 3**), các giọng thử ở nhánh `voice-samples-2`, `voice-samples-3`, `voice-samples-4`.
 
 ## Bản 1.8: giọng đọc tự nhiên
 
