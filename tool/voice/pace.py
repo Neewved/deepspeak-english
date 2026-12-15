@@ -26,7 +26,7 @@ from norm import normalize_words  # noqa: E402
 SR = 24000
 IN, OUT = sys.argv[1], sys.argv[2]
 TEMPO = float(sys.argv[3]) if len(sys.argv) > 3 else 0.78
-STOP_MS, COMMA_MS = 300, 120
+STOP_MS, COMMA_MS = (300, 120) if os.environ.get('PAUSES', '1') == '1' else (0, 0)
 os.makedirs(f'{OUT}/wav', exist_ok=True)
 
 
