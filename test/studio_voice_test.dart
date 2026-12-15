@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deepspeak/app_state.dart';
+import 'package:deepspeak/logic/text_tools.dart';
 import 'package:deepspeak/models/lesson.dart';
 import 'package:deepspeak/models/progress.dart';
 import 'package:deepspeak/services/studio_voice.dart';
@@ -10,7 +11,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fakes.dart';
 
 StudioLibrary _lib() => StudioLibrary.fromJson({
-  'files': ['assets/voice/lines.m4a', 'assets/voice/words.m4a'],
+  'files': [
+    'assets/voice/lines.m4a',
+    'assets/voice/words.m4a',
+    'assets/voice/paras.m4a',
+  ],
   'items': {
     'was there a student': [
       0,
@@ -30,6 +35,12 @@ StudioLibrary _lib() => StudioLibrary.fromJson({
       4000,
       [0, 150, 300, 700, 900],
     ],
+    'yes there was city': [
+      2,
+      250,
+      3000,
+      [0, 300, 600, 1500],
+    ],
     'city': [
       1,
       250,
@@ -40,6 +51,35 @@ StudioLibrary _lib() => StudioLibrary.fromJson({
 });
 
 void main() {
+  test('a paragraph recorded in one take plays in one go', () {
+    final v = StudioVoice(fallback: FakeVoice(), library: _lib());
+    final (clip, firsts) = v.flowPlan(['Yes, there was.', 'City.'])!;
+    expect(clip.file, 2);
+    expect(firsts, [0, 3]);
+    // No take of the whole paragraph: sentence by sentence as before.
+    expect(v.flowPlan(['Was there a student?', 'No.']), isNull);
+    v.enabled = false;
+    expect(v.flowPlan(['Yes, there was.', 'City.']), isNull);
+  });
+
+  test('every story paragraph is its sentences, word for word', () {
+    final raw = jsonDecode(
+      File('assets/lessons.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    for (final l in (raw['lessons'] as List).cast<Map<String, dynamic>>()) {
+      final lesson = Lesson.fromJson(l);
+      for (final p in [...lesson.paragraphs, ...lesson.pov.paragraphs]) {
+        final parts = splitSentences(p);
+        expect(StudioLibrary.key(parts.join(' ')), StudioLibrary.key(p));
+        expect(
+          parts.length,
+          Lesson.fromParagraphCount(p),
+          reason: 'the Listen screen groups sentences the same way',
+        );
+      }
+    }
+  });
+
   test('the library finds lines by their words, whatever the punctuation', () {
     final lib = _lib();
     expect(lib['Was there a student?']?.end, 1400);

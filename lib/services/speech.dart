@@ -21,6 +21,21 @@ abstract class Voice {
   Future<void> stop();
 }
 
+/// A voice that can read a story paragraph in one take, so that it flows
+/// from sentence to sentence like a person telling the story.
+abstract class FlowVoice {
+  /// Reads [sentences] (one paragraph, in order) from [from] to the end in
+  /// one go. [onSentence] says which sentence is being read, and the word
+  /// range is given within that sentence. Returns false, having said
+  /// nothing, when the paragraph was not recorded in one take.
+  Future<bool> speakFlow(
+    List<String> sentences,
+    int from, {
+    double speed = 1.0,
+    void Function(int sentence)? onSentence,
+  });
+}
+
 class HeardSpeech {
   HeardSpeech({
     required this.text,
