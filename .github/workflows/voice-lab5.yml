@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: sudo apt-get update -q && sudo apt-get install -y -q sox libsox-dev
+      - run: (sudo apt-get update -q || true) && sudo apt-get install -y -q sox libsox-dev
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile
         if: matrix.variant != 'orpheus'
       - run: pip install -q orpheus-cpp soundfile && pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: (sudo apt-get update -q || true) && sudo apt-get install -y -q ffmpeg
       - run: pip install -q soundfile faster-whisper
       - uses: actions/download-artifact@v4
         with: {path: takes, merge-multiple: true}
