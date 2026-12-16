@@ -1,6 +1,10 @@
 """Joins the recorded takes into a few audio files and writes the index.
 
-    python tool/voice/assemble.py IN_DIR
+    python tool/voice/assemble.py IN_DIR [NARRATOR]
+
+With NARRATOR (ryan, dan, brit), the lines and paragraphs go to
+assets/voice/NARRATOR/ with their own index.json; the app lays that index
+over the shared one (single words) when the learner picks that narrator.
 
 Reads IN_DIR/*.json from generate.py and writes assets/voice/KIND.m4a for
 every kind that has takes (lines, words, paras), plus assets/voice/index.json.
@@ -20,9 +24,12 @@ import soundfile as sf
 
 SR = 24000
 GAP = np.zeros(int(0.25 * SR), np.float32)
-INDEX = 'assets/voice/index.json'
-PARAS = 'assets/voice/paras.m4a'
 d = sys.argv[1]
+NARRATOR = sys.argv[2] if len(sys.argv) > 2 else ''
+DIR = f'assets/voice/{NARRATOR}/' if NARRATOR else 'assets/voice/'
+os.makedirs(DIR, exist_ok=True)
+INDEX = DIR + 'index.json'
+PARAS = DIR + 'paras.m4a'
 
 old = json.load(open(INDEX)) if os.path.exists(INDEX) else {'files': [], 'items': {}}
 files = list(old['files'])
@@ -35,7 +42,7 @@ for kind in ['lines', 'words', 'paras']:
         takes.update(json.load(open(f)))
     if not takes:
         continue
-    path = f'assets/voice/{kind}.m4a'
+    path = f'{DIR}{kind}.m4a'
     if path not in files:
         files.append(path)
     idx = files.index(path)

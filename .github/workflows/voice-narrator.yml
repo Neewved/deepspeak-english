@@ -1,0 +1,83 @@
+name: Voice narrator (record every line and paragraph in one narrator)
+
+on:
+  workflow_dispatch:
+    inputs:
+      narrator: {description: 'ryan (Qwen Ryan), dan (Orpheus Dan) or brit (Qwen British, cloned)', default: 'ryan'}
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,
+              l0,l1,l2,l3,l4,l5,l6,l7,l8,l9,l10,l11,l12,l13,l14,l15,l16,l17,l18,l19,l20,l21,l22,l23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: (sudo apt-get update -q || true) && sudo apt-get install -y -q sox libsox-dev
+      - name: Qwen3-TTS
+        if: inputs.narrator != 'dan'
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts faster-whisper soundfile scipy
+      - name: Orpheus
+        if: inputs.narrator == 'dan'
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q orpheus-cpp faster-whisper soundfile scipy
+          pip install -q llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      # The British narrator is cloned from the lab 5 sample the user heard.
+      - uses: actions/download-artifact@v4
+        if: inputs.narrator == 'brit'
+        with:
+          name: lab5-design
+          path: refsrc
+          run-id: '49679915560'
+          github-token: ${{ github.token }}
+      - name: Reference voice
+        if: inputs.narrator == 'brit'
+        run: |
+          cp refsrc/design-british-tree.wav tool/voice/ref/narrator.wav
+          python -c "import json;open('tool/voice/ref/narrator.txt','w').write(json.load(open('tool/voice/lab2_texts.json'))['tree'])"
+      - name: Record
+        env: {REF: tool/voice/ref/narrator.wav, SPEAKER: Ryan, VOICE: dan}
+        run: |
+          case "${{ inputs.narrator }}" in ryan) e=qwen-custom;; dan) e=orpheus;; brit) e=qwen;; *) exit 1;; esac
+          j=${{ matrix.job }}
+          if [ "${j:0:1}" = p ]; then kind=paras; n=12; else kind=lines; n=24; fi
+          python tool/voice/generate.py $e $kind ${j:1} $n out
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ inputs.narrator }}-${{ matrix.job }}', path: out}
+
+  assemble:
+    needs: [record]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: (sudo apt-get update -q || true) && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy soundfile
+      - uses: actions/download-artifact@v4
+        with: {path: takes, merge-multiple: true}
+      - run: python tool/voice/assemble.py takes ${{ inputs.narrator }} | tee assemble.log
+      - name: Commit the recordings
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add assets/voice/${{ inputs.narrator }}
+          git commit -q -m "Narrator ${{ inputs.narrator }}: every line and paragraph" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin ${{ github.ref_name }} && \
+            git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:${{ github.ref_name }} && exit 0
+            sleep 15
+          done
+          exit 1

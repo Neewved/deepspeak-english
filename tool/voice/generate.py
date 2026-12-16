@@ -2,7 +2,8 @@
 
     python tool/voice/generate.py ENGINE KIND SHARD SHARDS OUT_DIR
 
-ENGINE is kokoro or chatterbox, KIND is lines, words or paras (from
+ENGINE is kokoro, chatterbox, qwen (clone of REF), qwen-custom (preset
+SPEAKER with an energetic instruction) or orpheus (Orpheus 3B, VOICE), KIND is lines, words or paras (from
 tool/voice/texts.json, written by tool/voice/dump_texts_test.dart). Each
 line is spoken, then Whisper listens to it: when it hears different words,
 the line is spoken again (other seed, a little slower) and the best take is
@@ -93,7 +94,52 @@ def say_qwen():
     return say
 
 
-say = {'kokoro': say_kokoro, 'chatterbox': say_chatterbox, 'qwen': say_qwen}[ENGINE]()
+ENERGY = ('He is full of energy and passion, like an inspiring English coach talking to a room of '
+          'students he loves: animated and enthusiastic, a wide, lively melody that rises and '
+          'falls, strong stress on the important words, real surprise and joy in the story, '
+          'questions that truly sound like questions, answers said with big conviction, '
+          'short dramatic pauses before key words, a confident medium pace.')
+
+
+def say_qwen_custom():
+    """Qwen3-TTS preset speaker (SPEAKER, default Ryan): one fixed voice,
+    told to read with energy (the user picked this in voice lab 5)."""
+    import torch
+    import torchaudio.functional as F
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count())
+    model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice',
+                                          device_map='cpu', dtype=torch.float32)
+    speaker = os.environ.get('SPEAKER', 'Ryan')
+
+    def say(text, attempt):
+        torch.manual_seed(7 + attempt)
+        wavs, sr = model.generate_custom_voice(
+            text=text, language='English', speaker=speaker,
+            instruct='Speak with great energy and passion. ' + ENERGY)
+        w = torch.as_tensor(wavs[0], dtype=torch.float32)
+        if sr != SR:
+            w = F.resample(w, sr, SR)
+        return w.numpy()
+    return say
+
+
+def say_orpheus():
+    """Orpheus 3B (llama.cpp on the CPU), preset VOICE (dan in voice lab 5).
+    Each try samples anew, so a take Whisper finds wrong comes out different."""
+    from orpheus_cpp import OrpheusCpp
+    tts = OrpheusCpp(lang='en', n_threads=os.cpu_count(), verbose=False)
+    voice = os.environ.get('VOICE', 'dan')
+
+    def say(text, attempt):
+        sr, a = tts.tts(text, options={'voice_id': voice, 'max_tokens': 6000})
+        assert sr == SR
+        return a.squeeze().astype(np.float32) / 32768
+    return say
+
+
+say = {'kokoro': say_kokoro, 'chatterbox': say_chatterbox, 'qwen': say_qwen,
+       'qwen-custom': say_qwen_custom, 'orpheus': say_orpheus}[ENGINE]()
 
 from faster_whisper import WhisperModel  # noqa: E402
 asr = WhisperModel('small.en', device='cpu', compute_type='int8',
@@ -120,7 +166,7 @@ def listen(a, want, text):
     """Word start times (ms) for the key's words, and the share heard wrong."""
     segs, _ = asr.transcribe(to16k(a), language='en', beam_size=5,
                              word_timestamps=True, vad_filter=False,
-                             initial_prompt=text if (ONLY or KIND == 'paras' or ENGINE == 'qwen') else None)
+                             initial_prompt=text if (ONLY or KIND == 'paras' or ENGINE.startswith('qwen') or ENGINE == 'orpheus') else None)
     heard = [(n, int(w.start * 1000)) for s in segs for w in (s.words or [])
              for n in normalize_words(w.word)]
     hw = [w for w, _ in heard]
@@ -153,7 +199,7 @@ def listen(a, want, text):
 PAUSE = np.zeros(int(0.32 * SR), np.float32)
 
 
-def chunks(text, limit=330):
+def chunks(text, limit=330 if ENGINE != 'orpheus' else 420):
     """A long paragraph in two parts that each end at a sentence, as even as
     possible, so that no part runs past what the model reads well in one go."""
     sents = [x for x in re.split(r'(?<=[.!?])\s+|(?<=[.!?]["\u201d\'])\s+', text) if x]
@@ -167,7 +213,7 @@ def chunks(text, limit=330):
 def read(text, attempt):
     """The whole text in one take; a long paragraph as a few takes in the
     same voice and mood, joined with a short breath between them."""
-    parts = chunks(text) if KIND == 'paras' and ENGINE != 'qwen' else [text]
+    parts = chunks(text) if KIND == 'paras' and not ENGINE.startswith('qwen') else [text]
     audio = []
     for k, part in enumerate(parts):
         if k:
