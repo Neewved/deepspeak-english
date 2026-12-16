@@ -55,6 +55,16 @@ python3 tool/build_ajhoge.py <thư mục repo tài liệu> filelist.txt tool/ajh
 
 Lời và mốc thời gian do máy nghe chép: chạy workflow **Transcribe AJ Hoge audio** (faster-whisper trên GitHub Actions, theo `tool/asr_manifest.json`), gom kết quả về nhánh `asr-data` (ghi số lần chạy vào `runs.txt` trên nhánh đó), rồi thêm thư mục kết quả làm đối số thứ 5 cho `tool/build_ajhoge.py`.
 
+## Bản 1.10: ba người đọc, chọn trong Cài đặt
+
+- **Ba giọng sôi nổi:** giọng kể chuyện bản 1.9 đọc đều, thiếu cảm xúc. Giờ toàn bộ câu và đoạn văn của app (49 đoạn, 554 câu) được thu bằng 3 giọng đọc hăng hái hơn, đều là mô hình mã nguồn mở chạy miễn phí:
+  - **Ryan** (mặc định): Qwen3-TTS, giọng có sẵn Ryan, được dặn đọc như một huấn luyện viên tiếng Anh đầy năng lượng.
+  - **Dan:** Orpheus 3B (chạy bằng llama.cpp), giọng Mỹ tự nhiên như đang trò chuyện.
+  - **Giọng Anh:** Qwen3-TTS, giọng Anh mô tả bằng lời rồi dùng đúng giọng đó cho mọi câu.
+- **Chọn người đọc:** Cài đặt > Giọng đọc và nhận giọng > "Người đọc". Chạm vào một giọng để nghe thử ngay. Từ đơn vẫn dùng chung giọng Kokoro.
+- Whisper nghe lại từng câu, câu nghe sai được thu lại tối đa 3 lần.
+- Cách thu lại: workflow **Voice narrator** với `narrator` là `ryan`, `dan` hoặc `brit`; mỗi giọng nằm ở `assets/voice/TÊN/`. Mẫu thử ở nhánh `voice-samples-5`.
+
 ## Bản 1.9: IPA từng từ, mẹo nối âm, giọng đọc liền đoạn
 
 - **IPA dưới từng từ:** mọi câu tiếng Anh do app tự có (bài đọc, góc nhìn, câu ví dụ, truyện hỏi đáp, luyện nói, ôn từ, bài AJ Hoge) hiện phiên âm Mỹ kiểu Cambridge dưới từng từ, có dấu nhấn âm. Từ điển phiên âm có 9.912 từ (CMUdict qua misaki, từ lạ thì dùng espeak).
