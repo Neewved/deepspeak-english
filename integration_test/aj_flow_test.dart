@@ -220,6 +220,7 @@ void main() {
     final studio = StudioVoice(
       fallback: DeviceVoice(),
       library: await StudioLibrary.load(rootBundle),
+      loader: (n) => StudioLibrary.load(rootBundle, narrator: n),
     );
     final voice = TimedVoice(studio);
     late SpyPlayer player;
@@ -304,6 +305,19 @@ void main() {
         'paragraph in one take: sentences $seen of ${para.length}, '
         '${studio.lastDuration.inMilliseconds} ms',
       );
+
+      // Every narrator the learner can pick plays its own recordings.
+      for (final (id, _, _) in narrators.reversed) {
+        await studio.useNarrator(id);
+        final clip = studio.library![line]!;
+        expect(studio.library!.files[clip.file], contains('/$id/'));
+        final before = studio.playedClips;
+        await studio.speak(line).timeout(const Duration(seconds: 20));
+        expect(studio.playedClips, greaterThan(before), reason: id);
+        expect(studio.flowPlan(para), isNotNull, reason: id);
+        step('narrator $id: ${studio.lastDuration.inMilliseconds} ms');
+      }
+      expect(studio.narrator, defaultNarrator);
     }
 
     // Lessons tab -> AJ library.

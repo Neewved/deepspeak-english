@@ -190,6 +190,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 const ListTile(
                   dense: true,
+                  title: Text('Người đọc bài có sẵn, mini-story và trò chơi'),
+                ),
+                for (final (id, name, about) in narrators)
+                  ListTile(
+                    key: Key('narrator-$id'),
+                    enabled: s.studioVoice,
+                    leading: Icon(
+                      s.narrator == id
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      color: s.narrator == id
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(name),
+                    subtitle: Text(about),
+                    trailing: const Icon(Icons.volume_up_outlined),
+                    onTap: () async {
+                      s.narrator = id;
+                      app.changed();
+                      await app.applyVoiceSettings();
+                      app.voice.speak('Hello! This is how I sound.');
+                    },
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                const ListTile(
+                  dense: true,
                   title: Text(
                     'Giọng của máy, dùng cho câu chưa thu sẵn và để nhận giọng bạn nói',
                   ),

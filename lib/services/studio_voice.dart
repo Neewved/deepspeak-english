@@ -20,6 +20,17 @@ class StudioClip {
   Duration get length => Duration(milliseconds: end - start);
 }
 
+/// The narrators the learner can pick in Settings: id, name, how it sounds.
+/// Each one has its own lines and paragraphs in assets/voice/ID/; single
+/// words are shared.
+const narrators = <(String, String, String)>[
+  ('ryan', 'Ryan', 'Giọng Mỹ sôi nổi, lên xuống giọng nhiều'),
+  ('dan', 'Dan', 'Giọng Mỹ tự nhiên như đang trò chuyện'),
+  ('brit', 'Giọng Anh', 'Giọng Anh hăng hái, nhấn mạnh từ quan trọng'),
+];
+
+const defaultNarrator = 'ryan';
+
 /// The recorded lines: an index from the line's words to its clip.
 class StudioLibrary {
   StudioLibrary(this.files, this.clips);
@@ -49,12 +60,43 @@ class StudioLibrary {
     });
   }
 
-  static Future<StudioLibrary?> load(AssetBundle bundle) async {
+  /// [over] laid on top of this library: its clips win, its files follow.
+  StudioLibrary merge(StudioLibrary over) {
+    final shift = files.length;
+    return StudioLibrary(
+      [...files, ...over.files],
+      {
+        ...clips,
+        for (final e in over.clips.entries)
+          e.key: StudioClip(
+            e.value.file + shift,
+            e.value.start,
+            e.value.end,
+            e.value.words,
+          ),
+      },
+    );
+  }
+
+  /// The shared recordings (single words) with [narrator]'s lines and
+  /// paragraphs on top. Without that narrator, the shared ones alone.
+  static Future<StudioLibrary?> load(
+    AssetBundle bundle, {
+    String narrator = defaultNarrator,
+  }) async {
+    StudioLibrary? base;
     try {
       final raw = await bundle.loadString('assets/voice/index.json');
-      return StudioLibrary.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      base = StudioLibrary.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {}
+    try {
+      final raw = await bundle.loadString('assets/voice/$narrator/index.json');
+      final own = StudioLibrary.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
+      return base == null ? own : base.merge(own);
     } catch (_) {
-      return null;
+      return base;
     }
   }
 }
@@ -76,7 +118,13 @@ List<(int, int)> wordSpans(String text) {
 /// Lines that were recorded play from the bundled audio, with the spoken word
 /// highlighted; anything else is read by [fallback], the phone's voice.
 class StudioVoice implements Voice, FlowVoice {
-  StudioVoice({required this.fallback, this.library, this.enabled = true}) {
+  StudioVoice({
+    required this.fallback,
+    this.library,
+    this.enabled = true,
+    this.narrator = defaultNarrator,
+    this.loader,
+  }) {
     // While the phone reads, its word and state show through this voice.
     fallback.wordRange.addListener(() {
       final r = fallback.wordRange.value;
@@ -93,6 +141,27 @@ class StudioVoice implements Voice, FlowVoice {
 
   final Voice fallback;
   StudioLibrary? library;
+
+  /// Who reads the recorded lines (an id from [narrators]).
+  String narrator;
+
+  /// Loads a narrator's library, for [useNarrator].
+  final Future<StudioLibrary?> Function(String narrator)? loader;
+
+  /// Switches to another narrator's recordings.
+  Future<void> useNarrator(String id) async {
+    final load = loader;
+    if (id == narrator || load == null) return;
+    final lib = await load(id);
+    await stop();
+    for (final p in _players) {
+      await p?.dispose();
+    }
+    _players.clear();
+    _loaded.clear();
+    narrator = id;
+    library = lib;
+  }
 
   /// Off: always use the phone's voice.
   bool enabled;

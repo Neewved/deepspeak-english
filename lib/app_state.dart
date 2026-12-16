@@ -519,9 +519,12 @@ class AppState extends ChangeNotifier {
     changed();
   }
 
-  Future<void> applyVoiceSettings() {
+  Future<void> applyVoiceSettings() async {
     final v = voice;
-    if (v is StudioVoice) v.enabled = settings.studioVoice;
+    if (v is StudioVoice) {
+      v.enabled = settings.studioVoice;
+      await v.useNarrator(settings.narrator);
+    }
     return voice.configure(accent: settings.accent, pitch: settings.pitch);
   }
 

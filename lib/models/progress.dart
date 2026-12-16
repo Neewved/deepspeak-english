@@ -120,6 +120,9 @@ class Settings {
   /// the phone's voice (false).
   bool studioVoice = true;
 
+  /// Who reads the recorded lines: ryan, dan or brit.
+  String narrator = 'ryan';
+
   /// Show American IPA under every English word.
   bool showIpa = true;
 
@@ -137,6 +140,7 @@ class Settings {
     'reminder': reminderMinutes,
     'onboarded': onboarded,
     'studio': studioVoice,
+    'narrator': narrator,
     'ipa': showIpa,
     'links': showLinks,
   };
@@ -152,6 +156,7 @@ class Settings {
     reminderMinutes = j['reminder'] as int?;
     onboarded = j['onboarded'] as bool? ?? true;
     studioVoice = j['studio'] as bool? ?? true;
+    narrator = j['narrator'] as String? ?? narrator;
     showIpa = j['ipa'] as bool? ?? true;
     showLinks = j['links'] as bool? ?? true;
   }

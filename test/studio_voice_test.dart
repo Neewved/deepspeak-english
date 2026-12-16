@@ -150,42 +150,144 @@ void main() {
     expect((Settings()..load({})).studioVoice, isTrue);
   });
 
-  test('every recorded line is in the index when the voice is bundled', () {
-    final f = File('assets/voice/index.json');
-    if (!f.existsSync()) return;
-    final lib = StudioLibrary.fromJson(
-      jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
+  test('a narrator lies on top of the shared words', () {
+    final base = StudioLibrary.fromJson({
+      'files': ['assets/voice/words.m4a'],
+      'items': {
+        'hello': [
+          0,
+          0,
+          500,
+          [0],
+        ],
+        'yes there was': [
+          0,
+          600,
+          900,
+          [0, 100, 200],
+        ],
+      },
+    });
+    final own = StudioLibrary.fromJson({
+      'files': ['assets/voice/dan/lines.m4a', 'assets/voice/dan/paras.m4a'],
+      'items': {
+        'yes there was': [
+          1,
+          10,
+          900,
+          [0, 300, 600],
+        ],
+      },
+    });
+    final lib = base.merge(own);
+    expect(lib.files.length, 3);
+    expect(lib['Hello']!.file, 0);
+    expect(lib['Yes, there was.']!.file, 2);
+    expect(lib['Yes, there was.']!.start, 10);
+  });
+
+  test('switching narrator loads its library and is saved', () async {
+    final loaded = <String>[];
+    final v = StudioVoice(
+      fallback: FakeVoice(),
+      library: _lib(),
+      loader: (n) async {
+        loaded.add(n);
+        return _lib();
+      },
     );
     final raw = jsonDecode(
       File('assets/lessons.json').readAsStringSync(),
     ) as Map<String, dynamic>;
-    final v = StudioVoice(fallback: FakeVoice(), library: lib);
-    final missing = <String>[];
-    var total = 0;
-    for (final l in (raw['lessons'] as List).cast<Map<String, dynamic>>()) {
-      final lesson = Lesson.fromJson(l);
-      for (final t in [
-        ...lesson.paragraphs,
-        ...lesson.sentences,
-        for (final m in lesson.miniStory) m.text,
-        for (final m in lesson.miniStory)
-          if (m.answer.isNotEmpty) m.answer,
-        for (final w in lesson.vocab) w.phrase,
-        for (final w in lesson.vocab) w.example,
-      ]) {
-        total++;
-        // Every text has its recording; a rare line Whisper could not
-        // confirm is read by the phone inside it.
-        expect(v.plan(t), isNotNull, reason: t);
-        if (!v.hasRecording(t)) missing.add(t);
+    final s = AppState(
+      voice: v,
+      ear: FakeEar(),
+      lessons: [
+        for (final l in (raw['lessons'] as List).cast<Map<String, dynamic>>())
+          Lesson.fromJson(l),
+      ],
+    );
+    expect(s.settings.narrator, defaultNarrator);
+    await s.applyVoiceSettings();
+    expect(loaded, isEmpty);
+    s.settings.narrator = 'brit';
+    await s.applyVoiceSettings();
+    expect(v.narrator, 'brit');
+    expect(loaded, ['brit']);
+    await s.applyVoiceSettings();
+    expect(loaded, ['brit']);
+    expect((Settings()..load(s.settings.toJson())).narrator, 'brit');
+    expect((Settings()..load({})).narrator, defaultNarrator);
+  });
+
+  StudioLibrary? bundled(String narrator) {
+    final f = File('assets/voice/index.json');
+    final own = File('assets/voice/$narrator/index.json');
+    if (!f.existsSync() || !own.existsSync()) return null;
+    StudioLibrary read(File x) => StudioLibrary.fromJson(
+      jsonDecode(x.readAsStringSync()) as Map<String, dynamic>,
+    );
+    return read(f).merge(read(own));
+  }
+
+  test('every narrator is bundled with its own lines and paragraphs', () {
+    for (final (id, _, _) in narrators) {
+      final lib = bundled(id);
+      expect(lib, isNotNull, reason: id);
+      for (final f in lib!.files) {
+        expect(File(f).existsSync(), isTrue, reason: f);
       }
+      // Single words come from the shared file, sentences from the narrator.
+      expect(lib.files[lib['Was there a student?']!.file], contains('/$id/'));
     }
-    expect(missing.length, lessThanOrEqualTo(total ~/ 50), reason: '$missing');
-    for (final c in lib.clips.values) {
-      expect(c.end, greaterThan(c.start));
-      for (var i = 1; i < c.words.length; i++) {
-        expect(c.words[i], greaterThanOrEqualTo(c.words[i - 1]));
-      }
+    final pub = File('pubspec.yaml').readAsStringSync();
+    for (final (id, _, _) in narrators) {
+      expect(pub, contains('assets/voice/$id/'));
     }
   });
+
+  for (final (narrator, _, _) in narrators) {
+    test(
+      'every recorded line is in the index when the voice is bundled ($narrator)',
+      () {
+        final lib = bundled(narrator);
+        if (lib == null) return;
+        final raw = jsonDecode(
+          File('assets/lessons.json').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        final v = StudioVoice(fallback: FakeVoice(), library: lib);
+        final missing = <String>[];
+        var total = 0;
+        for (final l in (raw['lessons'] as List).cast<Map<String, dynamic>>()) {
+          final lesson = Lesson.fromJson(l);
+          for (final t in [
+            ...lesson.paragraphs,
+            ...lesson.sentences,
+            for (final m in lesson.miniStory) m.text,
+            for (final m in lesson.miniStory)
+              if (m.answer.isNotEmpty) m.answer,
+            for (final w in lesson.vocab) w.phrase,
+            for (final w in lesson.vocab) w.example,
+          ]) {
+            total++;
+            // Every text has its recording; a rare line Whisper could not
+            // confirm is read by the phone inside it.
+            expect(v.plan(t), isNotNull, reason: t);
+            if (!v.hasRecording(t)) missing.add(t);
+          }
+        }
+        expect(
+          missing.length,
+          lessThanOrEqualTo(total ~/ 50),
+          reason: '$missing',
+        );
+        for (final c in lib.clips.values) {
+          expect(c.end, greaterThan(c.start));
+          for (var i = 1; i < c.words.length; i++) {
+            expect(c.words[i], greaterThanOrEqualTo(c.words[i - 1]));
+          }
+        }
+      },
+    );
+  }
 }

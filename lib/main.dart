@@ -23,8 +23,13 @@ Future<void> main() async {
     courses: courses,
     voice: StudioVoice(
       fallback: DeviceVoice(),
-      library: await StudioLibrary.load(rootBundle),
+      library: await StudioLibrary.load(
+        rootBundle,
+        narrator: progress.settings.narrator,
+      ),
       enabled: progress.settings.studioVoice,
+      narrator: progress.settings.narrator,
+      loader: (n) => StudioLibrary.load(rootBundle, narrator: n),
     ),
     ear: DeviceEar(),
     lessons: lessons,
